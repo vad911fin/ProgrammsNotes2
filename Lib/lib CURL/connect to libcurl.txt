@@ -1,0 +1,199 @@
+
+-- установка curl (2013 год)
+sudo apt-get install curl libcurl3 libcurl3-dev
+
+
+
+
+-- настройка CMAKE
+https://web-answers.ru/c/nastrojka-puti-biblioteki-curl-v-cmake.html
+
+
+ ...
+# Look for required libraries
+SET(requiredlibs)
+
+FIND_PACKAGE(CURL)
+IF(CURL_FOUND)
+INCLUDE_DIRECTORIES(${CURL_INCLUDE_DIR})
+SET(requiredlibs ${requiredlibs} ${CURL_LIBRARIES} )
+ELSE(CURL_FOUND)
+MESSAGE(FATAL_ERROR "Could not find the CURL library and development files.")
+ENDIF(CURL_FOUND)
+...
+
+
+
+
+set(CURL_LIBRARY "-lcurl")
+find_package(CURL REQUIRED)
+add_executable (curl-demo convert.cpp)
+include_directories(${CURL_INCLUDE_DIR})
+target_link_libraries(curl-demo ${CURL_LIBRARIES})
+
+
+
+https://stackoverflow.com/questions/60971350/linking-libcurl-with-cmake-on-windows
+
+
+cmake_minimum_required(VERSION 3.10)
+project(WebsiteGuardian CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CURL_INCLUDE_DIR ${CMAKE_SOURCE_DIR}/include)
+set(CURL_LIBRARY ${CMAKE_SOURCE_DIR}/lib/libcurl_a_debug.lib )
+set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MTd")
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MT")
+
+add_definitions(-DCURL_STATICLIB)
+
+find_package(CURL REQUIRED)
+include_directories(${CURL_INCLUDE_DIR})
+
+add_executable(WebsiteGuardian "src/main.cpp")
+target_link_libraries(WebsiteGuardian ${CURL_LIBRARY} wldap32 ws2_32 Crypt32.lib Wldap32 Normaliz)
+
+
+--  Установка и сипользование в Linux
+https://www.devdungeon.com/content/curl-tutorial
+
+
+-- примеры работы с CURL
+https://github.com/curl/curl  // -- git
+
+http://redgears.ru/%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-curl-%D0%B8-%D1%81-%D1%87%D0%B0%D1%81%D1%82%D1%8C-1/   // -как использовать
+https://gist.github.com/alghanmi/c5d7b761b2c9ab199157
+https://stackoverflow.com/questions/31628687/install-curl-in-dev-c
+https://mariusbancila.ro/blog/2018/03/13/using-curl-library-from-c-on-windows/
+
+https://www.cyberforum.ru/blogs/131347/blog1151.html
+
+// --------------- пример работы -------------------
+
+
+#include <iostream>
+#include <Data.h>
+
+#include <string>
+#include <filesystem>
+#include <cstdlib>      // для malloc
+
+#include <curl/curl.h>  // include lib CURL 
+
+
+// size_t read_write_function(void *data, size_t size, size_t n, void *buffer)
+// data - указатель на принимаемые данные.
+// size - размер принимаемого блока данных
+// n - общее количество блоков данных.
+// buffer - для опции CURLOPT_WRITEDATA определяет куда будет производится запись, 
+// а для опции CURLOPT_READFUNCTION определяет откуда будут считываться данные.
+
+
+static size_t Writer(char *buffer, size_t size, size_t nmemb, std::string *html)
+{
+ int result = 0;
+ 
+ if(buffer != NULL){
+ html->append(buffer, size*nmemb);
+ result = size*nmemb;
+ }
+ return result;
+}
+
+
+void read_function()
+{
+
+}
+
+
+int main ()
+{
+
+  
+
+    std::cout << "\nStart prog ...";
+    std::cout << "\n========================================";
+
+    // создаем указатель на объект типа CURL
+    CURL *curl;
+    std::string data;
+    std::string buffer_in;     //  buffer куда будут записываться данные
+    std::string buffer_out;    //  buffer откуда будут считываться данные         // буфер для входящих данных
+    std::string error_buffer;  //  куда будут записываться сообщения об ошибках.  // буфер для исходящих данных
+
+
+   
+    curl_global_init(CURL_GLOBAL_ALL);
+    // инициализация и открытие новой сессии, функция возвращает объект типа CURL или же NULL, если произошла какая то ошибка.
+    // curl - теперь имеет значащий указатель или NULL если ошибка
+    curl=curl_easy_init();
+
+    // проверим, что можем работать с CURL
+    if(curl == NULL)
+    {
+     std::cout << "\nCURL not initialized!";
+     return 1;
+    }
+
+    
+    curl_easy_setopt(curl, CURLOPT_URL, "http://yandex.ru");                 // CURLOPT_URL           - Опция с помощью которой мы задаем URL, с которым будем работать, например в параметре может быть google.com, http://google.com, ftp://example.com/ и т.д., можно указывать с протоколом например(http, ftp) можно и без протокола.
+    
+    curl_easy_setopt(curl, CURLOPT_HEADER, 1);                                // CURLOPT_HEADER       - Опция отображения http заголовка, если установлено в нулевое значение то headers не будет отображен в полученных данных, если же значение установлено в ненулевое значение, то заголовок будет отображен полученных данных. 
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, Writer);                    // CURLOPT_WRITEFUNCTION - Опция с помощью которой мы задаем функцию которая будет принимать данные, в качестве параметра мы передаем указатель на функцию(о данной функции ниже)
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &buffer_in);                    // CURLOPT_WRITEDATA     - C помощью данной опции мы указываем куда записать принимаемые данные.
+
+    
+    
+/*
+    //  здесь можно посмотреть другие опции: https://curl.se/libcurl/c/curl_easy_setopt.html
+    //---------------------Другие опции -------------------------------
+    
+    curl_easy_setopt(curl, CURLOPT_PROXY, "ip_proxy:80");                     // CURLOPT_PROXY        - Опция с помощью который мы задаем использовать прокси, в значение передаем ip-адрес прокси-сервера и порт через двоеточие.
+    curl_easy_setopt(curl, CURLOPT_HEADER, 1);                                // CURLOPT_HEADER       - Опция отображения http заголовка, если установлено в нулевое значение то headers не будет отображен в полученных данных, если же значение установлено в ненулевое значение, то заголовок будет отображен полученных данных. 
+    curl_easy_setopt(curl, CURLOPT_PROXY, "ip_proxy:8080");                   // CURLOPT_PROXY        - Опция с помощью который мы задаем использовать прокси, в значение передаем ip-адрес прокси-сервера и порт через двоеточие.
+    curl_easy_setopt(curl, CURLOPT_PROXYUSERPWD, "user_login:user_password"); // CURLOPT_PROXYUSERPWD - Опция с помощью которой мы задаем логин и пароль(через двоеточие) для аутентификации на прокси-сервере.
+    curl_easy_setopt(curl, CURLOPT_PORT, 8080);                               // CURLOPT_PORT         - С помощью этой опции мы задаем порт удаленного узла, если опция не задана то используются порты по умолчанию(для http - 80 порт, для ftp - 21 порт и т.д.)
+    curl_easy_setopt(curl, CURLOPT_READFUNCTION, read_function);              // CURLOPT_READFUNCTION - Опция аналогичная CURLOPT_WRITEFUNCTION, но только в качестве параметра задается функция для передачи данных.
+    curl_easy_setopt(curl, CURLOPT_READDATA, &buffer_out);                    // CURLOPT_READDATA     - Опция аналогичная CURLOPT_WRITEDATA, но только для передачи данных.
+    curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, error_buffer);                // CURLOPT_ERRORBUFFER  - С помощью данной опции мы можем указать куда будут записываться сообщения об ошибках.
+    curl_easy_setopt(curl, CURLOPT_USERNAME, "user_login");                   // CURLOPT_USERNAME     - Опция которая задает имя пользователя, например для аутентификации на ftp-сервере.
+    curl_easy_setopt(curl, CURLOPT_PASSWORD, "password");                     // CURLOPT_PASSWORD     - Опция которая задает пароль для аутентификации на сервере(например на ftp).
+    */
+
+
+
+    // вызываем функцию curl_easy_perform которая обработает все наши заданные опции и вернет результат, 
+    // если result будет равен 0 то начит всё прошло успешно, иначе возникла какая то ошибка.
+    CURLcode result = curl_easy_perform(curl);
+
+    if (result != 0)
+    {
+      std::cout << "\nCURL process is error!";
+      return 1;
+    }
+
+    
+    std::cout<<buffer_in<<std::endl;
+
+
+    // После завершения всех нужных нам операций, мы должны завершить текущую сессию при помощи функции void curl_easy_cleanup(CURL *curl)
+    curl_easy_cleanup(curl);
+    getchar();
+    return 0;
+
+
+
+
+
+
+
+    std::cout << "\nPress any kay to stop programm ...";
+    int val;
+    std::cin >> val;
+    std::cout << "\nStop  prog ...";
+    return 0;  
+}
+
+
+

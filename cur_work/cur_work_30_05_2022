@@ -1,0 +1,105 @@
+//--- 30.05.2022 ---
+
+
+./exporter_SQLite --load_onHDD  --path_load=/home/vadim/pic  --type_file=png   --cameraID=1 --rec_from=1 --rec_to=10 --config=config.json
+
+
+
+/home/vadim/Dataset/Factory_3camera
+compressedDB_2022-04-16_19_44_19.839455_1.db
+
+
+
+//--- удаление файлов из программы exporter_SQLite ---
+
+git rm middle_save_rawDataToSQLite_write.cpp 
+git rm middle_save_rawDataToSQLite_write.h 
+
+//--- --- 
+
+// --- удаление файлов из программы Saver удаление однопоточного saver---
+git rm app_saverSQLite.cpp
+git rm app_saverSQLite.h
+
+
+
+//--- include in single Saver
+
+lib saver
+
+#include <saverSQLite/app_saverSQLite.h>    < -- delete it
+#include <libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_options.h>  < -- dont delete it
+#include <libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLiteClass.h> 
+
+//--- include in multy Saver
+#include <libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_configReader.h>   
+#include <libsaver_RawDataToSQLiteDB/saver_Types.h> 
+
+#include <saverSQLite/app_saverSQLite_multiThread.h>
+#include <libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_options.h>
+#include <libsaver_RawDataToSQLiteDB/MultipleThreadMultiBufferWriter.h>
+
+
+
+src/tmk_saver_rawDataToSQLiteClass.cpp
+include/libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLiteClass.h
+
+git rm tmk_saver_rawDataToSQLiteClass.h
+git rm tmk_saver_rawDataToSQLiteClass.cpp
+
+
+// --- saver_RawDataToSQLite
+
+использование 
+./saver_RawDataToSQLite --load_onHDD  --path_load=/home/vadim/pic  --type_file=png   --cameraID=1 --rec_from=1 --rec_to=10 --config=config.json
+
+
+
+
+// ---
+
+#include <storage/sqlite_interop/SqlLiteReader.h>
+#include <storage/sqlite_interop/SqlLiteWriter.h>
+#include <storage/sqlite_interop/RawCameraFrameSqlWriter.h>
+
+
+
+
+git rm tmk_saver_rawDataToSQLite_load.h
+git rm tmk_saver_rawDataToSQLite_load.cpp
+
+git rm tmk_saver_rawDataToSQLite_write.h
+git rm tmk_saver_rawDataToSQLite_write.cpp
+
+
+git rm sqlite_RawData_read.h    // Done
+git rm sqlite_RawData_write.h   // Done
+
+
+           
+
+
+//------------------------------------
+создание buckup а
+
+pg_dump tmk_local > db.sql
+
+//-----------------------------------
+удаление файлов Saver  однопоточный
+
+git rm app_saverSQLite.cpp
+git rm app_saverSQLite.h
+//---------------------------------
+Удаление файлов которые относились к Saver  однопоточный
+
+git rm tmk_saver_rawDataToSQLiteClass.h
+git rm tmk_saver_rawDataToSQLiteClass.cpp
+
+//-------------------------------------
+удалить файлы в /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+git rm sqlite_RawData_read.cpp
+git rm sqlite_RawData_write.cpp
+
+
+

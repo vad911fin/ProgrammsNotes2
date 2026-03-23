@@ -1,0 +1,59 @@
+-- about this error
+-- https://bbs.archlinux.org/viewtopic.php?id=277219
+
+error:
+BFPT parsing failed. Please consider using SPI_NOR_SKIP_SFDP when declearing the flash.
+
+// --  Анализ SPI NOR в Linux (FSL-QUADSPI)
+https://russianblogs.com/article/5573617786/
+
+
+vadim@LuckyHome:~$ journalctl -b -t kernel -p3
+фев 19 08:58:04 LuckyHome kernel: pcieport 0000:00:1c.0: pciehp: Cannot get irq -1 for the hotplug controller
+фев 19 08:58:04 LuckyHome kernel: pcieport 0000:00:1c.0: pciehp: Notification initialization failed (-1)
+фев 19 08:58:04 LuckyHome kernel: spi-nor spi0.0: BFPT parsing failed. Please consider using SPI_NOR_SKIP_SFDP when declaring the flash
+фев 19 08:58:09 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 08:58:31 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 08:58:36 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 08:58:36 LuckyHome kernel: usb 1-11.1: Failed to query (GET_DEF) UVC control 2 on unit 4: -32 (exp. 2).
+vadim@LuckyHome:~$ 
+
+realpath /sys/class/spi_master/spi0/device/driver
+/sys/bus/pci/drivers/intel-spi
+/sys/bus/pci/drivers/intel-spi
+bash: /sys/bus/pci/drivers/intel-spi: Is a directory
+
+ lspci -s:1f.5 -knnvv     
+00:1f.5 Serial bus controller [0c80]: Intel Corporation Device [8086:7aa4] (rev 11)
+	DeviceName: Onboard - Other
+	Control: I/O- Mem+ BusMaster- SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap- 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Region 0: Memory at 5332d000 (32-bit, non-prefetchable) [size=4K]
+	Kernel driver in use: intel-spi
+	Kernel modules: spi_intel_pci
+	
+	
+	
+vadim@LuckyHome:~$  journalctl -p err -b
+	
+фев 19 09:19:47 LuckyHome kernel: pcieport 0000:00:1c.0: pciehp: Cannot get irq -1 for the hotplug controller
+фев 19 09:19:47 LuckyHome kernel: pcieport 0000:00:1c.0: pciehp: Notification initialization failed (-1)
+фев 19 09:19:47 LuckyHome kernel: spi-nor spi0.0: BFPT parsing failed. Please consider using SPI_NOR_SKIP_SFDP when declaring the flash
+фев 19 09:19:52 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 09:19:59 LuckyHome gnome-session-binary[1767]: GLib-GIO-CRITICAL: g_bus_get_sync: assertion 'error == NULL || *error == NULL' failed
+фев 19 09:19:59 LuckyHome gnome-session-binary[1767]: GLib-GIO-CRITICAL: g_bus_get_sync: assertion 'error == NULL || *error == NULL' failed
+фев 19 09:20:04 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 09:20:04 LuckyHome gdm-password][2068]: gkr-pam: unable to locate daemon control file
+фев 19 09:20:05 LuckyHome systemd[2078]: Failed to start Application launched by gnome-session-binary.
+фев 19 09:20:05 LuckyHome systemd[2078]: Failed to start Application launched by gnome-session-binary.
+фев 19 09:20:05 LuckyHome systemd[2078]: Failed to start Application launched by gnome-session-binary.
+фев 19 09:20:05 LuckyHome systemd[2078]: Failed to start Application launched by gnome-session-binary.
+фев 19 09:20:06 LuckyHome systemd[2078]: Failed to start Application launched by gnome-session-binary.
+фев 19 09:20:07 LuckyHome gnome-session-binary[1767]: GLib-CRITICAL: g_hash_table_foreach_remove_or_steal: assertion 'version == hash_table->version' failed
+фев 19 09:20:07 LuckyHome gdm-launch-environment][1630]: GLib-GObject: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+фев 19 09:20:09 LuckyHome pipewire[2085]: spa.v4l2: '/dev/video0' VIDIOC_QUERYCTRL: Broken pipe
+фев 19 09:20:09 LuckyHome kernel: usb 1-11.1: 3:1: cannot get freq at ep 0x82
+фев 19 09:20:09 LuckyHome kernel: usb 1-11.1: Failed to query (GET_DEF) UVC control 2 on unit 4: -32 (exp. 2).
+	
+
+

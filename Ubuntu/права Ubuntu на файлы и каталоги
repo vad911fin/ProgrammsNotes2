@@ -1,0 +1,39 @@
+права Ubuntu на файлы и каталоги 
+
+// --- посмотреть содержимое каталога с правами
+  ls -l 
+
+// --- дать права пользователю vadim на файл config.json
+  sudo chown vadim  config.json
+
+// --- дать права пользователю vadim на каталог /home/Distr со всем его содержимым
+chown -R vadim /home/Distr
+
+tab of binary view
+dec  hex
+0    000
+1    001
+2    010
+3    011
+4    100
+5    101 
+6    110
+7    111
+
+
+  (user)  (group)   (other)
+-  rwx     rwx        rwx
+
+
+// -- назначить
+               user - 111 - 7 - может читать писать и запускать
+              group - 101 - 5 - может читать и запускать
+              other - 101 - 5 - может читать и запускать 
+
+chmod 755  config.json
+//--------------------------------------------------
+u - (user)
+g - (group)
+o - (other)
+
+chmod -R o+ rX /data.

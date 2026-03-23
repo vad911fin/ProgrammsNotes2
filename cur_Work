@@ -1,0 +1,15 @@
+633 
+
+Задачи : 632, 633, 624, 637
+
+Очередность: 633(документация), 624(рефакториг)
+
+1. задача 633
+   статья на запуск в Confluence
+
+
+2. сделать decpmressor из jpegxr
+3. сделать конвертер greyColor(RGB) как Pix_gray = SQRT( (pix.red ^2) + (pix.green ^2) + (pix.blue ^2)  )
+
+
+в папке MiddleBlocks сделать папку Processes

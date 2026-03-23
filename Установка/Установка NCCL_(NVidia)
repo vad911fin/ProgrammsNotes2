@@ -1,0 +1,24 @@
+sudo dpkg -i nccl-repo-<version>.deb
+
+
+
+3.1. Ubuntu
+Installing NCCL on Ubuntu requires you to first add a repository to the APT system containing the NCCL packages, then installing the NCCL packages through APT. There are two repositories available; a local repository and a network repository. Choosing the latter is recommended to easily retrieve upgrades when newer versions are posted.
+In the following commands, please replace <architecture> with your CPU architecture: x86_64, ppc64le, or sbsa, and replace <distro> with the Ubuntu version, for example ubuntu1604, ubuntu1804, or ubuntu2004.
+Install the repository.
+For a local NCCL repository:
+sudo dpkg -i nccl-repo-<version>.deb
+Note:
+The local repository installation will prompt you to install the local key it embeds and with which packages are signed. Make sure to follow the instructions to install the local key, or the install phase will fail later.
+
+For the network repository:
+wget https://developer.download.nvidia.com/compute/cuda/repos/<distro>/<architecture>/cuda-keyring_1.0-1_all.deb
+sudo dpkg -i cuda-keyring_1.0-1_all.deb
+Update the APT database:
+sudo apt update
+Install the libnccl2 package with APT. Additionally, if you need to compile applications with NCCL, you can install the libnccl-dev package as well:
+Note: If you are using the network repository, the following command will upgrade CUDA to the latest version.
+sudo apt install libnccl2 libnccl-dev
+If you prefer to keep an older version of CUDA, specify a specific version, for example:
+sudo apt install libnccl2=2.4.8-1+cuda10.0 libnccl-dev=2.4.8-1+cuda10.0
+Refer to the download page for exact package versions.

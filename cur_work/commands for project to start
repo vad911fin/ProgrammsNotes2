@@ -1,0 +1,9 @@
+
+./server_ImageCapture --hdd --path=/home/vadim/img_server --port=60011 --config=config.json --configSection=server_ImageCapure_config01
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60011 --config=config.json --configSection=server_ImageCapure_config01
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60011 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client
+
+
+ ./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json

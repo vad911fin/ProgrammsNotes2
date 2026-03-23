@@ -1,0 +1,8 @@
+[submodule "third-party/colmap"]
+	path = third-party/colmap
+	url = https://github.com/tmk-org/colmap.git
+	branch = cvs_tmk_dev
+[submodule "third-party/rpclib"]
+	path = third-party/rpclib
+	url = https://github.com/tmk-org/colmap.git
+	branch = cvs_tmk_dev

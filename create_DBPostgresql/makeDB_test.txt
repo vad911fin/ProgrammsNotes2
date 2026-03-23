@@ -1,0 +1,240 @@
+// Вся работа с PostgreSQL осуществляется под пользователем postgres.
+ sudo su postgres   
+// или второй вариант переключиться на пользователя postgres
+sudo -i -u postgres  // переключимся на пользователя postgres
+
+
+// запустим утилиту  psql
+psql
+
+
+// создадим нового пользователя, работать от имени postgres не рекомендуется
+create user vadim with password '1234';
+
+
+// создадим базу данных test_db
+create database test_db;
+create database tmk_local;
+
+
+
+// дадим права на управления нашей базой данных новому пользователю
+grant all privileges on database test_db to vadim;
+grant all privileges on database tmk_local to vadim;
+
+createdb  tmk_local
+
+
+// пееключимся на другого пользователя в postgresql
+psql -h localhost test_db vadim;			// пароль: 1234
+
+
+
+// изменить владельца базы данных test  на vadim
+ALTER DATABASE test OWNER TO vadim;
+
+
+// изменить владельца базы данных с postgres  на vadim
+REASSIGN OWNED BY postgres TO vadim;
+
+// список всех бд
+\list  
+
+
+\\ показать таблицы
+\dt
+
+\\ подключиться к базе test
+\c test
+
+\\ посмотреть содержание таблицы pipes
+   SELECT * FROM TABLE pipes;
+   
+   
+//============================== Создание колонок =======================================  
+// создание столбца FrameName в таблице Pipes с типом TEXT , NULL, то есть столбец допускает отсутствие значения
+
+ALTER TABLE Pipes
+ADD FrameName TEXT NULL;   
+   
+// создание столбца pipes_id в таблице Pipes с типом integer , NULL, то есть столбец не допускаем отсутствие значения
+ALTER TABLE Pipes
+ADD pipes_id INTEGER;   
+
+   
+// создание столбца frameName в таблице Pipes с типом TEXT , NULL, то есть столбец не допускаем отсутствие значения
+ALTER TABLE Pipes
+ADD frameName TEXT;   
+   
+   
+// создание столбца timeStamp_Date в таблице Pipes с типом Date
+ALTER TABLE Pipes
+ADD timeStamp_Date DATE;   
+   
+// создание столбца timeStamp_time в таблице Pipes с типом time
+ALTER TABLE Pipes
+ADD timeStamp_time TIME;      
+
+// создание столбца storageType в таблице Pipes с типом time
+ALTER TABLE Pipes
+ADD storageType TEXT;
+
+
+// создание столбца camera_id в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD camera_id INTEGER;
+     
+
+// создание столбца velocity в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD velocity INTEGER;
+
+
+// создание столбца width в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD width INTEGER;
+
+// !!! создание всех столбцов width в таблице Pipes 
+pipes_id  - поле первичного ключа с автоинкрементом
+
+ALTER TABLE Pipes
+ADD pipes_id SERIAL PRIMARY KEY,
+ADD frameName TEXT, 
+ADD timeStamp_Date DATE,
+ADD timeStamp_time TIME,
+ADD storageType TEXT,
+ADD camera_id INTEGER,
+ADD velocity INTEGER,
+ADD width INTEGER;   
+
+
+//=====================================================================
+// посмотреть структуру таблицы pipes
+SELECT column_name, column_default, data_type 
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE table_name = 'pipes';
+
+//---------------------------------------------------------------------
+
+
+
+// --------------- Посмотреть зависшие трансакции --------------
+select * 
+
+from pg_stat_activity
+
+where (state = 'idle in transaction')
+
+    and xact_start is not null;
+    
+//---------------------------------------------------------------
+
+
+
+
+
+// ----- Как диагностировать зависшую распределённую транзакцию? ----    
+
+SELECT * FROM pg_prepared_xacts;
+
+//--------------------------------------------------------------------
+
+
+//--------- Как завершить зависшую распределённую транзакцию?  --------
+
+ROLLBACK PREPARED 'идентификатор';
+// Обратите внимание, идентификатор должен быть в одинарных кавычках.
+
+//---------------------------------------------------------------------
+
+
+// ========================== Подключение к БД на сервере 85.26.137.119 ===============================
+
+psql -U tmk -d test_db -h 85.26.137.119 -p 5432 -W
+
+
+psql -U tmk -d test_db -h 79.173.96.139 -p 5432 -W
+
+-U имя_пользователя: tmk
+-d имя_бд:           test_db
+-h адрес_компьютера: 85.26.137.119
+-p порт:             5432
+-W - Принудительно запрашивать пароль перед подключением к базе данных
+
+имя пользователя:  tmk
+имя базы данных: test_db
+имя компьютера, на котором работает сервер: 85.26.137.119
+
+login:    tmk
+password: tmkdb
+
+
+//=======================  Подключение к серверу  79.173.96.139:9922 ======================================
+
+
+
+ssh -p 9922 vad911@79.173.96.139   // текущий адрес
+
+
+ssh -p 9922 vad911@85.26.137.119
+
+Jenkins:  vad911/vad911vad911
+http://85.26.137.119:8888 
+ 
+
+
+
+
+ 
+ ssh vad911@85.26.137.119 -p 42324
+
+//====================================================================================================
+
+// запустить скрипт создания БД в postgresql:
+
+psql -h localhost -d userstoreis -U admin -p 5432 -a -q -f /home/jobs/Desktop/resources/postgresql.sql
+
+-h PostgreSQL server IP address
+-d database name
+-U user name
+-p port which PostgreSQL server is listening on
+-f path to SQL script
+
+
+#example:
+psql -h localhost -d test_db -U vadim -p 5432 -a -q -f "db_renew_date_020921 v201(add table image_type).sql"
+
+
+// войдем плд супер пользлователем postgresql
+sudo su postgres
+
+// войдем в postgresq
+psql
+
+// если еще не создана база для пользоователя vadim создадим ее
+create database vadim;
+
+// создадим базу данных tmk_local
+create database tmk_local;
+
+
+
+// дадим права на управления нашей базой данных новому пользователю
+grant all privileges on database tmk_local to vadim;
+
+
+// пееключимся на другого пользователя в postgresql
+psql -h localhost tmk_local vadim;			// пароль: 1234
+
+
+
+скопируем команды для создания таблиц
+#example:
+psql -h localhost -d tmk_local -U vadim -p 5432 -a -q -f "db_renew_date_020921 v201(add table image_type).sql"
+
+
+psql -h localhost -d test_db -U vadim -p 5432 -a -q -f "db_renew_date_020921 v201(add table image_type).sql"
+// на вопрос пароля ответим:
+1234
+
+   

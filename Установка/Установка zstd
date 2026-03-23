@@ -1,0 +1,67 @@
+Установка zstd
+
+// -------------------------------------------------------------------
+
+sudo apt install libzstd-dev  // работает
+
+// -------------------------------------------------------------------
+
+
+
+//-----------------------------------------------------------------
+https://github.com/facebook/zstd   // установка библиотеки с этого репозитория вызывает Crash Ubuntu!!!  не использовать
+
+
+
+// в корневом каталоге набрать
+ make -j4                    
+ sudo checkinstall
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/zstd/libzstd-byvadim-v1-5-0_1.5.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libzstd-byvadim-v1-5-0
+
+**********************************************************************
+
+
+
+
+// ------------------ Ломает систему!!! ----------------------------------
+source: https://github.com/facebook/zstd
+
+
+
+
+///  CMakeLists.txt скрыт глубоко в проекте
+  /home/vadim/3rdParty/zstd/build/cmake
+
+
+
+
+Done. The new package has been installed and saved to
+
+ /home/vadim/3rdparty/zstd/build/cmake/build_zstd/lib-zstd-v150-vyvadim_1.5.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r lib-zstd-v150-vyvadim
+
+
+
+//----------------------------------------------------
+
+или стандартно 
+
+sudo apt install zstd   // !!! система не находит такую библиотеку
+
+
+
+
+

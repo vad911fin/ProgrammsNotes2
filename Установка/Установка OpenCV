@@ -1,0 +1,105 @@
+https://web-answers.ru/c/c-proekt-s-opencv-v-kachestve-vneshnego-s.html
+
+Так что у меня было довольно много проблем с этим сам. Cmake, по сути, следует использовать только для сборки библиотеки OpenCV. Если вы используете машину с Ubuntu, вы хотите сделать это:
+
+# Update and upgrade packages
+sudo apt-get -y update
+sudo apt-get -y upgrade
+
+# Remove any existing versions of x264
+sudo apt-get remove x264 libx264-dev
+
+# Install OS Libraries
+
+# Install Dependencies
+sudo apt-get -y install build-essential checkinstall cmake pkg-config yasm gfortran git
+sudo apt-get -y install libjpeg8-dev libjasper-dev libpng12-dev
+# Used for Ubuntu 16.04
+sudo apt-get -y install libtiff5-dev
+sudo apt-get -y install libavcodec-dev libavformat-dev libswscale-dev libdc1394-22-dev
+sudo apt-get -y install libxine2-dev libv4l-dev
+sudo apt-get -y install libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
+sudo apt-get -y install libqt4-dev libgtk2.0-dev libtbb-dev
+sudo apt-get -y install libatlas-base-dev
+sudo apt-get -y install libfaac-dev libmp3lame-dev libtheora-dev
+sudo apt-get -y install libvorbis-dev libxvidcore-dev
+sudo apt-get -y install libopencore-amrnb-dev libopencore-amrwb-dev
+sudo apt-get -y install x264 v4l-utils
+
+# Install Optional Dependencies
+sudo apt-get -y install libprotobuf-dev protobuf-compiler
+sudo apt-get -y install libgoogle-glog-dev libgflags-dev
+sudo apt-get -y install libgphoto2-dev libeigen3-dev libhdf5-dev doxygen
+
+# Download OpenCV from Github
+git clone https://github.com/opencv/opencv.git
+cd opencv
+git checkout 3.3.0
+cd ..
+
+# Download opencv_contrib from Github
+git clone https://github.com/opencv/opencv_contrib.git
+cd opencv_contrib
+git checkout 3.3.0
+cd ..
+
+# Compile and Install OpenCV with contrib
+# Create build directory inside opencv directory
+cd opencv
+mkdir build
+cd build
+
+# Run CMake with the following options
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D INSTALL_C_EXAMPLES=ON \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D WITH_TBB=ON \
+-D WITH_V4L=ON \
+-D WITH_QT=ON \
+-D WITH_OPENGL=ON \
+-D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
+-D BUILD_EXAMPLES=ON ..
+
+# Compile and Install
+make -j4
+sudo make install
+sudo sh -c 'echo "/usr/local/lib" >> /etc/ld.so.conf.d/opencv.conf'
+sudo ldconfig
+
+
+Вы можете выбрать наиболее важные части, но по сути это делает библиотеку OpenCV доступной для вашего проекта. Затем вы можете использовать make-файл для создания вашего проекта или выполнить команду следующим образом:
+
+
+
+C ++ pkg-config --cflags opencv filename.cpp pkg-config --libs opencv -о имя файла
+
+
+
+
+
+
+
+// для работы pkg-config 
+
+при конфигурировании в cmake установить опцию 
+OPENCV_GENERATE_PKCONFIG
+
+
+//--------------------------------------------------------------------------------
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/opencv/build_vers/withTesseract/opencv-vadim_4.5.4-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r opencv-vadim
+
+**********************************************************************
+
+
+
+

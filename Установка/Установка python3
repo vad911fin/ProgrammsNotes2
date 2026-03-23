@@ -1,0 +1,18 @@
+Установка python3
+
+// если после скачивания и сборки проекта из исходников python3 не работает скачивание 
+// программ из-за ssl 
+// тогда надо доустановить пакеты:
+
+sudo apt install libssl-dev libncurses5-dev libsqlite3-dev libreadline-dev libtk8.5 libgdm-dev libdb4o-cil-dev libpcap-dev
+
+
+// После перейти в каталог python который собирался и устанавливался 
+// Then cd to the folder with the Python 3.X library source code and run:
+
+sudo ./configure
+sudo make -j8
+sudo make install
+
+
+// все должно сработать

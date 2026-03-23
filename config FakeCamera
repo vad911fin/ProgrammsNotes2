@@ -1,0 +1,51 @@
+приоритет командной строки, затем config
+
+
+если нет параметров raw faila то пробуем считать из конфига параметры файла
+
+"fake_camera_settings": {
+        "address": "127.0.0.1",        - command line & config
+        "image_bits_per_pixel": 8,     - command line only
+        "image_channels": 1,           - command line only
+        "image_height": 2048,          - command line only
+        "image_type_data": "RAW",      - убираешь
+        "image_width": 2448,           - command line only
+        "images_path": "../test/Data", - command line & config
+        "images_pixel_format": "GRAY8",- command line only
+        "object_name": "default",
+        "port": 4444,                   -command line & config
+        "serialized_as": "fake_camera_settings"
+    },
+    
+    
+  
+  
+//----------------------------  
+namespace tmk::types
+{
+  
+    
+    
+enum PixelFormat : int {
+      NoFormat
+    , BW       
+    , GRAY8     
+    , GRAY12
+    , GRAY16
+    , GRAYALPHA16
+    , RGB16_555    
+    , RGB16_565    
+    , RGB24    
+    , BGR24
+    , RGBA32   
+    , BGRA32  
+};
+
+
+} // namespace tmk::types
+
+
+
+git rm /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/client_FakeCamera/netClient_option_old.h
+
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/client_FakeCamera/netClient_option_old.cpp

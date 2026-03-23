@@ -1,0 +1,94 @@
+
+
+
+// --- делаю задачи ---
+722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+743 - Рефакторинг SQLiteExporter'a
+685 - 
+- 749 - Server_imageCapture
+
+//---посмотреть ветку приложение client_FakeCamera как сделал Олег ---
+- 738 - подтягивание rpc для управления инициализацией-деинициализацией ринг буферов.
+- 749 - Server_imageCapture
+
+// --- work ---
+./exporter_SQLite --path_toDB='~/петя и иван' --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+./exporter_SQLite --path_toDB="/home/vadim/T1 2" --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+./exporter_SQLite --path_toDB='../../../../../T1' --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+./exporter_SQLite --path_toDB='../../../../../T1' --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1
+
+./exporter_SQLite --path_toDB='../../../../../T1' --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --cameraID=1
+
+./exporter_SQLite --path_toDB="/home/vadim/T1" --nameDBfile=data_777.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+./exporter_SQLite --path_toDB="./" --nameDBfile=data_777.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+
+//---посмотреть ветку приложение client_FakeCamera как сделал Олег ---
+738 - подтягивание rpc для управления инициализацией-деинициализацией ринг буферов.
+
+
+//------------
+ exit = sqlite3_open(_nameDB.c_str(), &_pDB);
+
+
+
+
+
+sql = "SELECT data_id from " + table_name + " WHERE camera_id =="+ cameraID_str + " AND data_id == " + min_id + ";";
+sql = "SELECT data_id from " + table_name + " WHERE  data_id >= " + min_id + " AND data_id <= " + max_id + ";"
+
+SELECT data_id from " + table_name + " WHERE  data_id == " + min_id + ";";
+SELECT data_id from " + table_name + " WHERE  data_id == " + min_id + ";";
+
+
+SELECT data_id from table_raw_frame_index  WHERE  data_id >= 0
+
+
+SELECT frame_id from table_raw_frame_index  WHERE  frame_id >= 0 AND camera_id == 1;
+SELECT data_id from table_raw_frame_index  WHERE  data_id >= 0 AND camera_id == 1;
+
+
+
+
+tmk::sqlite_interop
+
+tmk::sqlite_interop::FILTER_MODE
+
+//------------------------------------------
+#include <libcommon/RuntimeError.h>
+
+
+
+try {
+       
+     TMK_THROW("Port responds on URL enumeration incorrectly");
+     TMK_THROW(fmt::format("Double declaration of buffer {}", _settings.getRingBufferSettings()[i].getInstanceName()).c_str());
+     TMK_THROW("Cannot read from port");
+    
+
+TEST(RuntimeErrorTest, throw_macros_lvalue) {
+    try {
+        tmk::common::error::RuntimeError e("Lvalue exception from macros");
+        TMK_THROW(e);
+    }
+    catch (tmk::common::error::RuntimeError &e2) {
+        TRACE_IT(e2);
+        std::cout << e2.what() << '\n' << e2.where() << std::endl;
+    }
+    catch(...) {
+        std::cerr << "Exception was not caught" << std::endl;
+        FAIL();
+    }
+}
+
+ catch (...)
+    {
+        TMK_THROW_CUSTOM(CompressionException,"Unknown error");
+    }
+
+
+// --- 735 

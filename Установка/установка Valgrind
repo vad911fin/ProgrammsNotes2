@@ -1,0 +1,25 @@
+http://cppstudio.com/post/4348/
+
+
+Поиск утечек памяти с помощью Valgrind
+Утечки памяти одни из самых трудных для обнаружения ошибок, потому что они не вызывают никаких внешних проблем, до тех пор, пока у вас не закончится память и вам не удастся вызвать malloc. В самом деле, при работе с языками C или C++, которые не имеют сборки мусора, почти половину времени вы можете потратить на правильное освобождение памяти. И даже одна ошибка может дорого обойтись, если ваша программа работает достаточно долго и следует этой ветви кода.
+
+Когда вы запустите код, вы должны будете указать инструмент, который хотите использовать, просто запустите Valgrind для получения текущего списка. В этой статье мы сосредоточимся в основном на инструменте Memcheck, так как Valgrind с инструментом Memcheck позволит нам проверить правильность использования памяти. Без дополнительных аргументов, Valgrind выведет обзор вызовов free и malloc:
+
+valgrind —tool=memcheck myProg
+myProg — это имя программы (объектный файл, который получается после процесса построения проекта — компиляции). Если в проекте нет утечки памяти, вывод будет похож на этот
+
+==15916== HEAP SUMMARY:
+==15916== in use at exit: 16 bytes in 1 blocks
+==15916== total heap usage: 5 allocs, 4 frees, 80 bytes allocated
+==15916==
+==15916== LEAK SUMMARY:
+==15916== definitely lost: 16 bytes in 1 blocks
+==15916== indirectly lost: 0 bytes in 0 blocks
+==15916== possibly lost: 0 bytes in 0 blocks
+==15916== still reachable: 0 bytes in 0 blocks
+==15916== suppressed: 0 bytes in 0 blocks
+==15916== Rerun with —leak-check=full to see details of leaked memory
+==15916==
+==15916== For counts of detected and suppressed errors, rerun with: -v
+==15916== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

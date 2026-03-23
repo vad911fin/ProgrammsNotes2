@@ -1,0 +1,2 @@
+sudo apt-get install metis
+sudo apt-get install libmetis-dev

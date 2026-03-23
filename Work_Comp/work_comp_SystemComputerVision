@@ -1,0 +1,8 @@
+
+sudo blkid
+
+/dev/sda2: UUID="06f22977-e59b-40fd-bac7-a262e2c340fc" TYPE="ext4" PARTUUID="c16672be-51db-480c-81e6-e18c42b820eb"
+/dev/sdb1: LABEL="data" UUID="f50a2638-3fbd-49e5-bb23-c9e75ce39489" TYPE="ext4" PARTUUID="fd27c199-e467-4f65-94e8-ce59ea3d3a7e"
+/dev/sdb2: LABEL="progs" UUID="72fd7f18-5618-4839-850d-35de9e9c7f06" TYPE="ext4" PARTUUID="be6710ca-8262-4084-99fc-3cd44fb0c646"
+/dev/sda1: UUID="371D-4128" TYPE="vfat" PARTLABEL="EFI System Partition" PARTUUID="b223db91-28be-48ae-be86-b2c40e0b98d3"
+

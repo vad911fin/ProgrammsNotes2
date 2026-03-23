@@ -1,0 +1,27 @@
+       
+        
+//-------------------------------
+работал над 707 задачей, WinnumWriter mandrel, WinnumWriter pipe
+
+Result_pipe&  object_res = static_cast<Result_pipe&>(ref_object_res);        
+
+
+//------------------------------
+
+проверка рефакторинг 624
+
+        
+        
+новая задача 735 Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+
+
+       
+    "SQLiteConnection_Config": {
+        "data_folder": "data_folder",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "data_channelDB.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },

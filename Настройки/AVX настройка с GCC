@@ -1,0 +1,23 @@
+#==========================================
+использование AVX c GCC
+https://stackoverflow.com/questions/18638051/using-avx-with-gcc-avxintrin-h-missing
+
+-- how turn on AVX
+-- !!!!  здесь про AVX ->:   https://wiki.gentoo.org/wiki/GCC_optimization
+#==========================================
+
+
+# посмотреть возможные команды для своего процессора:
+cat /proc/cpuinfo
+
+/*
+-march= is an ISA selection option; it tells the compiler that it may use the instructions from the ISA. On an Intel/AMD64 platform with -march=native -O2 or lower optimization level, the code will likely end up with AVX instructions used but using shorter SSE XMM registers. To take full advantage of AVX YMM registers, the -ftree-vectorize, -O3 or -Ofast options should be used as well[1].
+*/
+
+
+# -march=native     : This tells the compiler what code it should produce for the system's processor architecture
+# -ftree-vectorize  : attempts to vectorize loops using the selected ISA if possible.
+# -03               : optimization more for code size and execution time
+# or -Ofast         : O3 with fast none accurate math calculations
+# -mavx             : turn on AVX commands
+gcc -march=native -ftree-vectorize -O3 -mavx

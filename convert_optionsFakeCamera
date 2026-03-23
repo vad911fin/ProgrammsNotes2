@@ -1,0 +1,69 @@
+//------------------------------------ Vocalabrary ------
+
+SqlliteSaverOptions = FakeCameraOptions
+
+SqlliteSaverCommandLineParser =  FakeCameraCommandLineParser
+
+
+
+//-------------------------------------------------------
+struct SqlliteSaverOptions : public tmk::common::options::BaseOptions
+{
+    SqlliteSaverOptions();
+    MODE_MIDDLE_SAVERAWDATA mode;
+    size_t min_filesize;
+    size_t id;
+    std::string path_load;
+    size_t record_From;
+    size_t record_To;
+    std::string typeFile;   
+    bool t_test_mode;
+    std::string t_filename;
+    std::string t_path_test;
+    static std::string GetDataPrefix(MODE_MIDDLE_SAVERAWDATA mode);
+};
+
+
+
+
+class LocalOptionsHolder
+{
+public:
+    LocalOptionsHolder();
+    struct local_options
+    {
+        local_options();
+        bool writeDB;       
+        bool load_onHDD;    
+        bool test;          
+        std::string path_load;     
+        std::string path_test;     
+        std::string filename;      
+        std::string type_file;     
+        size_t rec_from;      
+        size_t rec_to;        
+        size_t load_NN_wodec; 
+        size_t load_NN_wdec;  
+        bool use_lzma;      
+        bool use_jpegXR;
+        bool use_png;       
+        size_t notzip_less;   
+    };
+    local_options _local_options;
+};
+
+
+
+namespace tmk 
+{
+namespace options_fakeCamera
+
+namespace tmk::options_fakeCamera
+
+
+
+
+struct FakeCameraOptions
+{
+
+}

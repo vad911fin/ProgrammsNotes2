@@ -1,0 +1,19 @@
+We will also use a Waf binary file, for example waf-2.0.0, which we will copy in the project directory:
+
+$ cd /tmp/myproject
+$ wget https://waf.io/waf-2.0.0
+To execute the project, we will simply call the command as an argument to waf:
+
+$ python ./waf-2.0.0 configure build
+configure!
+build!
+
+
+// -- 
+В корневой дирректории проекта выполнить :
+    wget https://waf.io/waf-2.0.0
+
+
+-- это скачает в корневую дирекорию waf систему сборки
+затем :
+    python ./waf-2.0.0 configure build

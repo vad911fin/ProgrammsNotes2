@@ -1,0 +1,25 @@
+OpenGL_GL_PREFERENCE has not been set to "GLVND" or "LEGACY"
+
+
+CMAKE_CXX_STANDARD 17
+
+
+sudo apt install libtbb-dev
+
+
+
+
+cmake \
+-D CMAKE_BUILD_TYPE=RELEASE \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D WITH_CUDA=ON \
+-D WITH_CUDNN=ON \
+-D WITH_CUBLAS=ON \
+-D WITH_TBB=ON \
+-D OPENCV_DNN_CUDA=ON \
+-D OPENCV_ENABLE_NONFREE=ON \
+-D CUDA_ARCH_BIN=6.1 \
+-D OPENCV_EXTRA_MODULES_PATH=/home/vadim/3rdparty/OpenCV_4.7.0/opencv_contrib/modules \
+-D BUILD_EXAMPLES=OFF \
+-D HAVE_opencv_python3=ON \
+../opencv

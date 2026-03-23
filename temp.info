@@ -1,0 +1,65 @@
+начало - 19:30
+SELECT COUNT(id)
+FROM errors_collection
+WHERE (DATE(time_detection) = '2022-11-21')
+
+
+
+//---
+ERR
+19:01:19.000  2947  167  
+
+//---
+PIPE
+19:01:22      3366    92  (161)
+
+
+
+I20221121 19:31:22.865759 149945 ProcessTracker.cpp:226] from process 149944, output: ----------------------------------------------------------------------
+I20221121 19:31:22.866317 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] soa_address                          : 127.0.0.1
+I20221121 19:31:22.866950 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] soa_port                             : 43001
+I20221121 19:31:22.867590 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] soa_concurrency                      : 2
+I20221121 19:31:22.868155 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] result_operation                     : true
+I20221121 19:31:22.868749 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] selected_date                        : 2022-11-21
+I20221121 19:31:22.869359 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] number_objects_on_date               : 95
+I20221121 19:31:22.870174 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] max_id_for_selected_object_type      : 3369
+I20221121 19:31:22.871075 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] max_id_global                        : 3369
+I20221121 19:31:22.871966 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] number_errors_objects_on_date        : 167
+I20221121 19:31:22.872624 149945 ProcessTracker.cpp:226] from process 149944, output: [DEBUG] max_id_from_table_errors_collection  : 2947
+I20221121 19:31:22.873456 149945 ProcessTracker.cpp:226] from process 149944, output: ----------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+последние элементы
+--- PIPES
+
+19:31:58.000        3375    101
+
+--- ERRORS
+
+19:32:01.000        2954    174
+
+
+start 19:41
+
+
+20221121 19:41:57.662979 152738 ProcessTracker.cpp:226] from process 152737, output: ----------------------------------------------------------------------
+I20221121 19:41:57.663110 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] soa_address                          : 127.0.0.1
+I20221121 19:41:57.663249 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] soa_port                             : 43001
+I20221121 19:41:57.663411 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] soa_concurrency                      : 2
+I20221121 19:41:57.663555 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] result_operation                     : true
+I20221121 19:41:57.663708 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] selected_date                        : 2022-11-21
+I20221121 19:41:57.663969 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] number_objects_on_date               : 101
+I20221121 19:41:57.664137 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] max_id_for_selected_object_type      : 3375
+I20221121 19:41:57.664335 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] max_id_global                        : 3375
+I20221121 19:41:57.664505 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] number_errors_objects_on_date        : 174
+I20221121 19:41:57.664685 152738 ProcessTracker.cpp:226] from process 152737, output: [DEBUG] max_id_from_table_errors_collection  : 2954
+I20221121 19:41:57.664855 152738 ProcessTracker.cpp:226] from process 152737, output: ----------------------------------------------------------------------
+
+
+
+
+
+
+
+
+

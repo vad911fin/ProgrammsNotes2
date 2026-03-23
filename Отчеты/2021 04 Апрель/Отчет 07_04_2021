@@ -1,0 +1,18 @@
+установил: 
+
+- ключи ssh keys и openssh_server
+- Python27 c OpenCV 4.2.0 (выше не поддерживается)
+
+- Visual Studio Code
+- Eclipse
+- Code::Blocks
+- Git ()
+
+- Opencv 4.5.1 скомпилировал и установил, использую через CMakeLists.txt
+
+подключили к
+- Git   (mtk-org)
+- Jenkins
+- Jira
+
+прочитал требования к коду

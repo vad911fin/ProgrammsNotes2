@@ -1,0 +1,80 @@
+middleBlocks
+
+
+
+/home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/include
+
+
+/home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/
+
+
+git mv hello.html lib
+
+
+//---- 
+git mv CMakeLists.txt /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/
+
+
+//--- move source  cpp ---
+git mv app_testCreateConfig.cpp /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/source
+git mv configFile_types.cpp     /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/source
+git mv tmk_comReaderConfig.cpp /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/source
+
+//--- move include
+git mv  configFile_types.h      /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/include/ReaderConfig
+git mv  tmk_comReaderConfig.h   /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/ReaderConfig/src/include/ReaderConfig
+
+//--- server_ImageCapture
+git mv  CMakeLists.txt /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture
+git mv  readme.txt /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture
+
+
+git mv FindPOSTGRES.cmake /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/cmake/modules
+git mv FindPQXX.cmake /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/cmake/modules
+
+//--- include ---
+//--- Fake_camera
+git mv  tmk_netClient_FakeCamera.h /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/client_FakeCamera
+git mv  tmk_netClient_option.h /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/client_FakeCamera
+git mv  tmk_netData_Regex.h /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/client_FakeCamera
+
+//--- common 
+git mv  image_types.h               /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/common_files
+git mv  tmk_netCommon.h             /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/common_files
+git mv  tmk_netDataPacket.h         /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/common_files
+git mv  tmk_netDataPacket_Header.h  /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/common_files
+git mv  tmk_sysLoadCPU.h            /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/common_files
+//--- server 
+
+git mv   tmk_netServer.h              /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/server_ImageCapture
+git mv   tmk_netServer_option.h       /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/server_ImageCapture
+git mv   tmk_netServer_RingBuffer.h   /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/server_ImageCapture
+git mv   tmk_netSession.h             /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/include/server_ImageCapture
+//--- source files ---
+// --- Fake_camera ---
+git mv   app_client_FakeCamera.cpp        /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/client_FakeCamera
+git mv   tmk_netClient_FakeCamera.cpp     /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/client_FakeCamera
+git mv   tmk_netClient_option.cpp         /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/client_FakeCamera
+git mv   tmk_netData_Regex.cpp            /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/client_FakeCamera
+
+//--- common files ---
+git mv  tmk_netCommon.cpp             /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/common_files
+git mv  tmk_netDataPacket.cpp         /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/common_files
+git mv  tmk_netDataPacket_Header.cpp  /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/common_files
+git mv  tmk_sysLoadCPU.cpp            /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/common_files
+
+//--- server_ImageCapture---
+git mv    app_server_ImageCapture.cpp            /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/server_ImageCapture
+git mv    tmk_netServer.cpp                      /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/server_ImageCapture
+git mv    tmk_netServer_option.cpp               /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/server_ImageCapture
+git mv    tmk_netServer_RingBuffer.cpp           /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/server_ImageCapture
+git mv    tmk_netSession.cpp                     /home/vadim/Project/TASK/git_work/TMK-DCL2/middleBlocks/Server_ImageCapture/src/source/server_ImageCapture
+
+
+
+469
+
+
+merge
+
+

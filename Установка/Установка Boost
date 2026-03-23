@@ -1,0 +1,303 @@
+https://github.com/boostorg/wiki/wiki/Getting-Started%3A-Overview
+//---------------------------------------------------------------
+
+
+
+
+
+//==========================================================================
+// ВНИМАНИЕ !!! читай и используй [блок A] для установки BOOST - проверено!
+//==========================================================================
+
+
+[блок A][1]
+//==========================================================================
+//---!!!  использовал эти команды для удаления старой версии Boost !!![1]---
+sudo rm -r /usr/local/lib/libboost*
+sudo rm -r /usr/local/include/boost
+sudo rm -f /usr/lib/libboost_*
+sudo rm -r /usr/include/boost
+//--- установил командами ---
+
+sudo ./bootstrap.sh
+sudo ./b2 install
+
+//---!!!  использовал эти команды для удаления старой версии Boost !!![2]---
+//==========================================================================
+[блок A][2]
+
+
+
+
+
+
+
+
+
+
+git clone --recursive https://github.com/boostorg/boost.git
+cd boost
+git checkout develop # or whatever branch you want to use
+./bootstrap.sh
+./b2 headers
+
+
+
+//---------------------------------------------------------------
+
+
+// ссылки на установку
+https://stackoverflow.com/questions/7282645/how-to-build-boost-iostreams-with-gzip-and-bzip2-support-on-windows?noredirect=1&lq=1
+https://www.boost.org/doc/libs/1_76_0/libs/iostreams/doc/installation.html
+
+ZLIB path: /usr/include
+
+/lib/x86_64linux-gnu/libz.so
+/usr/lib/x86_64linux-gnu/libz.so
+
+// текущие свойства библиотеки zlib
+!!! ZLIB_INCLUDE_DIR :     /usr/local/include
+!!! ZLIB_LIBRARIES   :     /usr/local/lib/libz.so
+!!! ZLIB_LIBRARY_RELEASE : /usr/local/lib/libz.so
+
+
+
+
+CMAKE_INSTALL_PREFIX     /usr/local
+INSTALL_BIN_DIR          /usr/local/bin
+INSTALL_INC_DIR          /usr/local/include
+INSTALL_LIB_DIR          /usr/local/lib
+INSTALL_MAN_DIR          /usr/local/share/man
+INSTALL_PKGCONFIG_DIR    /usr/local/share/pkgconfig
+
+
+dpkg -r zlib-vad   - для удаления   zlib-vad_1.2.11-1_amd64.deb
+
+sudo ./b2 --with-libz.so --libdir=/usr/local/lib    --includedir=/usr/local/include
+
+// вариант задания нужных библиотек
+// задал все библиотеки без пробелов иначе не будет собираться(если будет хоть один пробел между библиотеками то не скомпилируется)
+sudo ./bootstrap.sh --with-libraries=atomic,chrono,container,context,contract,coroutine,date_time,exception,fiber,filesystem,graph,graph_parallel,headers,iostreams,json,locale,log,math,mpi,nowide,program_options,python,random,regex,serialization,stacktrace,system,test,thread,timer,type_erasure,wave
+
+// построить
+sudo ./b2
+
+// установить
+sudo ./b2 install
+
+
+//-------------- библиотеки boost ----------------
+atomic
+chrono
+container
+context  
+contract 
+coroutine
+date_time
+exception
+fiber             
+filesystem        
+graph             
+graph_parallel 
+headers        
+iostreams      
+json           
+locale         
+log            
+math           
+mpi            
+nowide         
+program_options
+python       
+random       
+regex        
+serialization
+stacktrace  
+system      
+test        
+thread      
+timer       
+type_erasure
+wave       
+
+
+./bootstrap.sh
+./b2 install
+
+
+
+./b2 --help
+./b2 --libdir=<LIBDIR>   --includedir=<HDRDIR>
+./b2 --libdir=/usr/lib/x86_64linux-gnu/libz.so    --includedir=/usr/include
+
+
+// подключение ZLIB в cmake
+
+#============  ZLIB [1]===============================
+# zlib- lib for compress data
+find_package(ZLIB)
+if(ZLIB_FOUND)
+  message("!!!ZLIB is Found!!!")
+  message("!!! ZLIB_INCLUDE_DIR : "     ${ZLIB_INCLUDE_DIR})
+  message("!!! ZLIB_LIBRARIES   : "     ${ZLIB_LIBRARIES})
+  message("!!! ZLIB_LIBRARY_RELEASE : " ${ZLIB_LIBRARY_RELEASE})
+  message("!!! ZLIB_LIBRARY_DEBUG   : " ${ZLIB_LIBRARY_DEBUG})
+
+  message("!!! ZLIB_MAJOR_VERSION   : " ${ZLIB_MAJOR_VERSION})
+  message("!!! ZLIB_MINOR_VERSION   : " ${ZLIB_MINOR_VERSION})
+  message("!!! ZLIB_PATCH_VERSION   : " ${ZLIB_PATCH_VERSION})
+  
+  include_directories(${LIBRARY_NAME} ${ZLIB_DEPS})
+  target_link_libraries(${LIBRARY_NAME} PRIVATE ZLIB::ZLIB)
+
+endif(ZLIB_FOUND)
+#============  ZLIB [2]===============================
+
+// ------------- Установить зависимости -----------------------------------
+sudo apt-get -y install build-essential g++ python-dev autotools-dev libicu-dev libbz2-dev
+
+// ------------ Посмотреть установленную версию Boost --------------------
+
+cat /usr/local/include/boost/version.hpp | grep "BOOST_LIB_VERSION"
+
+
+// --------- Удаление boost который был установлен при помощи apt
+apt-get --purge remove libboost-dev libboost-doc
+
+
+//----------- Установка boost при помощи apt -----------------------------
+sudo apt-get install libboost-dev=1.70.0.0
+
+
+
+
+// --- Удаление  версий boost ---------------------------------
+sudo apt-get update
+
+# to uninstall deb version
+sudo apt-get -y --purge remove libboost-all-dev libboost-doc libboost-dev
+# to uninstall the version which we installed from source
+sudo rm -f /usr/lib/libboost_*
+
+
+
+//------------------ script to del boost manual -----------------
+#!/bin/bash
+sudo apt-get -y --purge remove libboost-all-dev libboost-doc libboost-dev
+echo "clear boost dir"
+
+
+
+
+
+//-------------- Вы можете выполнить поиск каталога включения boost в вашей системе с помощью ------------------
+find / -type d -name boost 2>/dev/null
+//--------------- Полностью удалите этот каталог. Потом,
+find / -type f -name 'libboost*' 2>/dev/null
+
+//--------- Напечатает список скомпилированных библиотек, которые вы тоже можете удалить. В зависимости от настроек установки,
+find / -type d -name boostbook 2>/dev/null
+
+
+
+// -------------- Удалить пакет ----------------
+sudo apt-get autoremove <package>
+
+//-----------------------------------------------------------------------------------------
+
+
+// ----------------- Обычная установка Boost ------------------------------------------
+
+git clone --recursive https://github.com/boostorg/boost.git
+cd boost
+git checkout develop # or whatever branch you want to use
+./bootstrap.sh
+./b2 headers
+
+
+
+
+
+
+
+
+
+//==================  по умолчанию для Ubuntu18 установит версию boost 1.65.1 =========
+Установка Boost
+
+
+sudo apt install libboost-all-dev
+
+sudo apt install aptitude
+
+aptitude search boost
+
+//==================  по умолчанию для Ubuntu18 установит версию boost 1.65.1 =========
+
+Вариант сборки последней версии библиотеки
+
+
+Ножно выполнить установку из стандартных репозиториев:
+
+sudo apt-get install libboost-all-dev
+Но, таким образом, мы поставим библиотеку той версии, которая лежит в репозитории. Обычно это несколько устаревшая версия. Кроме того, нам может быть нужна какая-то определенная версия: Поставим версим, например, 1.60.
+
+wget -O boost_1_60_0.tar.gz http://sourceforge.net/projects/boost/files/boost/1.60.0/boost_1_60_0.tar.gz/download
+tar xzvf boost_1_60_0.tar.gz
+cd boost_1_60_0/
+На всякий случай сделаем апдейт:
+
+sudo apt-get update
+и поставим g++
+
+// нужна именно та версия boost в которой есть файл  bootstrap.sh и b2 
+// - существуют архивы с исходниками и без этих файлов
+sudo apt-get install build-essential g++  
+Теперь запускаем установку boost
+
+sudo ./bootstrap.sh --prefix=/usr/local
+sudo ./b2 install
+Вот и почти всё… Но, если вдруг не работает, пропишите LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/local/lib
+
+
+//=====================================================================================
+посмотреть последнюю версию boost ubuntu
+
+dpkg -s libboost-dev | grep 'Version'
+
+=== или
+
+#include <boost/version.hpp>
+#include <iostream>
+#include <iomanip>
+
+int main()
+{
+    std::cout << "Boost version: " 
+          << BOOST_VERSION / 100000
+          << "."
+          << BOOST_VERSION / 100 % 1000
+          << "."
+          << BOOST_VERSION % 100 
+          << std::endl;
+    return 0;
+}
+
+//===========================================================
+удалить старую версию boost
+apt-get --purge remove libboost-dev libboost-doc
+
+
+//---------------------------------------------------------------------------------------
+The Boost C++ Libraries were successfully built!
+
+The following directory should be added to compiler include paths:
+
+    /home/vadim/3rdParty/boost_1_77_0
+
+The following directory should be added to linker library paths:
+
+    /home/vadim/3rdParty/boost_1_77_0/stage/lib
+
+

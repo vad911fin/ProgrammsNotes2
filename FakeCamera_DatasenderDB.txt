@@ -1,0 +1,28 @@
+tmk::sqlite_interop::FILTER_MODE  mode  = tmk::sqlite_interop::FILTER_MODE::FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID
+
+
+FILTER_SET_CAMERA_ID
+
+
+    NO_FILTER,
+    FILTER_DATA_ID,
+    FILTER_FRAME_ID,
+    FILTER_SET_CAMERA_ID,                         // set option camera_id  - (get all records with pointed camera_id, filter all records with data_id <= 1)
+    FILTER_SET_RECORD_ID,                         // set option rec_from, rec_to  (all records by data_id with range: rec_from - rec_to)
+    FILTER_SET_CAMERA_ID_AND_SET_RECORD_ID,       // set option camera_id and  option rec_from, rec_to  (all records by frame_id with range: rec_from - rec_to)
+    FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID, // options camera_id and  rec_from, rec_to  - not setted (get all records with all camera_id, records with data_id <= 1) - all records
+    
+    
+    /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/DataLoader_fromSQLiteDB.cpp
+    
+    
+    DataLoader_fromSQLite::DataLoader_fromSQLite( tmk::program_options_client_IC::FakeCameraOptions &options)
+                                          : DataLoader(options)
+      {    
+
+line 55:      _mode_filter = tmk::sqlite_interop::FILTER_MODE::FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID;    
+line 63:     // _mode_filter = tmk::sqlite_interop::FILTER_MODE::FILTER_DATA_ID;    // make comment
+
+     
+     
+     }

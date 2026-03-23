@@ -1,0 +1,6 @@
+TMKDCL-170, "изучить библиотеку https://github.com/tmk-org/libstorage"
+
+1 посмотреть описание к библиотеке https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/182255623/libstorage+- 
+2 собрать и запустить тесты для нее https://github.com/tmk-org/libstorage
+3 написать тест, в ходе которого мы создаем процесс, который создает объект ObjectDescriptor для 2х камер (соотвественно у него 2 Frameset), выкладываем в shared memory, потом, в другом процессе считываем оттуда, добавляем данные в ObjectDescriptor , выкладываем в   shared memory, считываем третим процессом - проверяем что добавленные данные присутствуют.
+4 тест должен проходить, после этого выложить результат в репозиторий, не забыть пр систему pull request https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/58818572

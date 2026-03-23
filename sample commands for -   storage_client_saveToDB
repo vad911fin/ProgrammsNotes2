@@ -1,0 +1,47 @@
+"--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json"
+
+
+
+
+./storage_client_saveToDB --DB --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+./storage_client_saveToDB --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+
+
+1652625703
+
+
+
+
+
+git rm class_DBWorker.h
+
+
+git rm class_DBWorker.cpp
+
+
+
+// --- восстановление  удаленного файла ---
+git reset -- class_DBWorker.h
+git checkout -- class_DBWorker.h
+
+
+
+// --- восстановление  удаленного файла ---
+git reset -- class_DBWorker.cpp
+git checkout -- class_DBWorker.cpp
+
+
+
+
+git mv class_DBWorker_RB.h   /home/vadim/T1/TMK-DCL2/dbpg/include/dbpg/class_DBWorker_RB.h
+
+git mv class_DBWorker_RB.cpp   /home/vadim/T1/TMK-DCL2/dbpg/src/class_DBWorker_RB.cpp
+
+
+git mv  simpleReader_threadSafe.h /home/vadim/T1/TMK-DCL2/dbpg/include/dbpg/simpleReader_threadSafe.h
+
+
+git mv simpleReader_threadSafe.cpp   /home/vadim/T1/TMK-DCL2/dbpg/src/simpleReader_threadSafe.cpp

@@ -1,0 +1,27 @@
+CREATE OR REPLACE PROCEDURE public.find_id_object_by_obj_generated_id(IN v_obj_generated_id_str text, INOUT v_id_object integer)
+ LANGUAGE plpgsql
+AS $procedure$ 
+
+-- first transaction
+BEGIN
+
+       
+-- insert in table: object     
+  
+       SELECT id as id_obj
+       FROM   objects
+       WHERE  obj_generated_id = v_obj_generated_id_str;
+       
+       v_id_object:= id_obj      
+ 
+COMMIT;
+END;
+$procedure$
+;
+
+
+
+
+       SELECT id as id_obj
+       FROM   objects
+       WHERE  obj_generated_id = 'billet_2022-08-25 17:31:51' ;

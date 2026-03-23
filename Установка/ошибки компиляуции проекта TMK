@@ -1,0 +1,61 @@
+
+//--- Решение ---
+выбрал новый компилятор с другими параметрами 
+GCC 11.3.0 x86_64-linux-gnu using compilers  C=/usr/bin/gcc  CXX=/usr/bin/g++
+
+до этого был установлен компилятор
+GCC 11.2.0 x86_64-linux-gnu using compilers  C=/usr/bin/c89-gcc
+который вызывал следующие ошибки компиляции:
+
+
+
+
+
+// --- ошибки компиляуции проекта TMK 
+
+
+//--- сборка sift GPU
+
+Building NVCC (Device) object third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir/sift_gpu_generated_ProgramCU.cu.o
+[build] FAILED: third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir/sift_gpu_generated_ProgramCU.cu.o /home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir/sift_gpu_generated_ProgramCU.cu.o 
+[build] cd /home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir && /usr/bin/cmake -E make_directory /home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir//. && /usr/bin/cmake -D verbose:BOOL=OFF -D build_configuration:STRING=Debug -D generated_file:STRING=/home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir//./sift_gpu_generated_ProgramCU.cu.o -D generated_cubin_file:STRING=/home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir//./sift_gpu_generated_ProgramCU.cu.o.cubin.txt -P /home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir//sift_gpu_generated_ProgramCU.cu.o.Debug.cmake
+[build] cc1plus: warning: command-line option ‘-std=c90’ is valid for C/ObjC but not for C++
+[build] c89-gcc called with non ANSI/ISO C option -std=c++14
+[build] CMake Error at sift_gpu_generated_ProgramCU.cu.o.Debug.cmake:220 (message):
+[build]   Error generating
+[build]   /home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/colmap/lib/SiftGPU/CMakeFiles/sift_gpu.dir//./sift_gpu_generated_ProgramCU.cu.o
+[build] 
+[build] 
+[build] ninja: build stopped: subcommand failed.
+
+
+//--------------------------------------------------------
+
+//--- сборка jxrglue ---
+
+
+[build] Starting build
+[proc] Executing command: /usr/bin/cmake --build /home/vadim/Projects/task/task_780/TMK-DCL2/build --config Debug --target jxrglue --
+[build] [6/12   8% :: 0.011] Building C object third-party/libjpegxr/jxrgluelib/CMakeFiles/jxrglue.dir/__/jxrtestlib/JXRTestBmp.c.o
+[build] FAILED: third-party/libjpegxr/jxrgluelib/CMakeFiles/jxrglue.dir/__/jxrtestlib/JXRTestBmp.c.o 
+[build] /usr/bin/c89-gcc -Djxrglue_EXPORTS -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../common/include -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../image/sys -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../jxrgluelib -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../jxrtestlib -Wall -Werror -pedantic -g -fPIC -march=native -ftree-vectorize -O3 -mavx -D__ANSI__ -DDISABLE_PERF_MEASUREMENT -w -MD -MT third-party/libjpegxr/jxrgluelib/CMakeFiles/jxrglue.dir/__/jxrtestlib/JXRTestBmp.c.o -MF third-party/libjpegxr/jxrgluelib/CMakeFiles/jxrglue.dir/__/jxrtestlib/JXRTestBmp.c.o.d -o third-party/libjpegxr/jxrgluelib/CMakeFiles/jxrglue.dir/__/jxrtestlib/JXRTestBmp.c.o -c /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrtestlib/JXRTestBmp.c
+[build] /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrtestlib/JXRTestBmp.c:1:1: error: expected identifier or ‘(’ before ‘/’ token
+[build]     1 | //*@@@+++@@@@******************************************************************
+
+//--------------------------------------------------------
+/--- сборка jpegxr ---
+TMK-DCL2 jpegxr
+[build] Starting build
+[proc] Executing command: /usr/bin/cmake --build /home/vadim/Projects/task/task_780/TMK-DCL2/build --config Debug --target jpegxr --
+[build] [6/19   5% :: 0.030] Building C object third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/segenc.c.o
+[build] FAILED: third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/segenc.c.o 
+[build] /usr/bin/c89-gcc -Djpegxr_EXPORTS -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/../common/include -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/../image/sys -Wall -Werror -pedantic -g -fPIC -march=native -ftree-vectorize -O3 -mavx -D__ANSI__ -DDISABLE_PERF_MEASUREMENT -w -MD -MT third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/segenc.c.o -MF third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/segenc.c.o.d -o third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/segenc.c.o -c /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/encode/segenc.c
+[build] /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/encode/segenc.c:1:1: error: expected identifier or ‘(’ before ‘/’ token
+[build]     1 | //*@@@+++@@@@******************************************************************
+
+//--------------------------------------------------------
+
+
+
+
+

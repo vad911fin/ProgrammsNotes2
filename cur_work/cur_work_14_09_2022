@@ -1,0 +1,205 @@
+cur_work_13_09_2022
+
+//---- ---
+План работ на спринт: 12/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum. 
+ветка: 647 
+ветка: 632 
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом
+
+
+ ini_server_ip_Address = "localhost";
+ ini_server_port       = "5432";
+ ini_nameDB            = "tmk_local";
+ ini_username          = "vadim";
+ ini_password          = "1234";
+
+
+удалить файлы datasender 
+
+first.h
+middle.h
+//-------------------------------
+
+delete 
+#include <libcommon/Result.h>
+#include <storage/writerResultRB.h>
+#include <storage/simpleReader_threadSafe.h>
+
+
+файлы на удаление:
+--- simpleReader_threadSafe ---
+git rm /home/vadim/Projects/TMK-DCL2/libstorage/src/simpleReader_threadSafe.cpp
+git rm /home/vadim/Projects/TMK-DCL2/libstorage/include/storage/simpleReader_threadSafe.h
+
+--- writerResultRB ---
+git rm /home/vadim/Projects/TMK-DCL2/libstorage/include/storage/writerResultRB.h
+git rm /home/vadim/Projects/TMK-DCL2/libstorage/src/writerResultRB.cpp
+
+
+--- Creator_Result ---
+git rm /home/vadim/Projects/TMK-DCL2/tools/Creator_Result/include/app_creatorResult.h
+git rm /home/vadim/Projects/TMK-DCL2/tools/Creator_Result/include/creatorResult_options.h
+
+git rm /home/vadim/Projects/TMK-DCL2/tools/Creator_Result/src/app_creatorResult.cpp
+git rm /home/vadim/Projects/TMK-DCL2/tools/Creator_Result/src/creatorResult_options.cpp
+
+
+git rm /home/vadim/Projects/TMK-DCL2/tools/Creator_Result/CMakeLists.txt
+
+--- Reader_Result ---
+git rm /home/vadim/Projects/TMK-DCL2/tools/Reader_Result/src/app_readerResult.cpp
+
+--- Result ---
+git rm /home/vadim/Projects/TMK-DCL2/libcommon/src/Result.cpp
+git rm /home/vadim/Projects/TMK-DCL2/libcommon/include/libcommon/Result.h
+
+
+
+
+
+#include <dbpg/tmkexception.h>   ->       #include <dbpg/DBPGException.h> 
+
+TMKEXCEPTION
+
+
+throw DBPGException
+
+
+
+
+#include <libcommon/tmk_assert.h>
+#include <libcommon/config_exceptions.h>
+
+
+
+CUSTOM_ASSERT_WITH_ARGS(DBPGException, "something wrong", _pFabric!=nullptr);
+CUSTOM_ASSERT_WITH_ARGS(DBPGException, "something wrong",real_value, expected_value);
+
+CUSTOM_ASSERT_WITH_ARGS(RemotingException,(fmt::v7::format("bad fabric pointer")),_pFabric!=nullptr);
+
+git mv  /home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/tmkexception.h   /home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/DBPGException.h
+
+//-----------------------------
+удалить файлы 
+
+git rm /home/vadim/Projects/TMK-DCL2/tools/Reader_Result/CMakeLists.txt
+//-------------------------------
+
+
+max_id_for_selected_object_type := (  SELECT max(id)
+                                    FROM objects
+                                    WHERE obj_type = (SELECT id FROM object_types WHERE name = myobject_type_str )
+                                 );
+
+
+
+SELECT COUNT(поле) FROM имя_таблицы WHERE условие
+
+
+
+
+SELECT COUNT(id)
+FROM   objects
+WHERE  (obj_type = (SELECT id FROM object_types WHERE name = myobject_type_str )) 
+
+
+SELECT COUNT(object_id)
+FROM   mandrels
+WHERE  last_detection = '2022-08-26'
+
+
+
+// --- выделить дату
+
+select date(timestamp_field) from table
+select date(last_detection) from mandrels
+
+
+SELECT COUNT(object_id)
+FROM   mandrels
+WHERE  date(last_detection)  = '2022-08-26'
+
+'2022-08-26' result = 30
+
+---
+
+SELECT COUNT(object_id)
+FROM   mandrels
+WHERE  date(last_detection)  = '2022-09-13'
+
+2022-09-13   result = 32
+
+//--------------------------------------------
+SELECT COUNT(object_id)
+FROM   mandrels
+WHERE  date(last_detection)  = myDate
+
+SELECT COUNT(object_id)
+FROM   billets
+WHERE  date(last_detection)  = myDate
+
+SELECT COUNT(object_id)
+FROM   pipes
+WHERE  date(last_detection)  = myDate
+//--------------------------------------------
+//---
+SELECT COUNT(object_id)
+FROM   billets
+WHERE  date(last_detection)  = '2022-09-13'
+
+
+
+
+62 mandrel
+44 pipe
+85 billet
+----------------
+all: 191 
+
+
+
+mandrel
+2     162 - 163
+4     164 - 167
+23    176 - 198
+33    243 - 275
+-------
+62
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

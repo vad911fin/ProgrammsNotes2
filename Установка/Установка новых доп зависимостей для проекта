@@ -1,0 +1,65 @@
+dependencies:
+Boost
+pqxx
+pq
+OpenCV
+fmt
+rpclib
+22.12.2021 libprocps-dev
+23.01.2022 libpugixml-dev
+23.01.2022 xsdcxx
+23.01.2022 ncurses
+23.01.2022 dialog
+
+
+
+
+
+
+//---------------------------------------------
+
+sudo apt install libprocps-dev
+
+sudo apt install libpugixml-dev   (pugixml)
+
+
+sudo apt install dialog
+
+
+sudo apt install xsdcxx
+
+
+ rpclib - собрал из git clone https://github.com/rpclib/rpclib.git 
+ #(also build SFML,FLAC, VORBIS, OpenAL)
+ 
+возможна ошибка в CMake: error  CMAKE_HAVE_LIBC_PTHREAD - Failed
+возможна ошибка при компиляции: undefined reference to `pthread_create' collect2
+ 
+ 
+ #OpenAL - собирал из исходников: https://github.com/kcat/openal-soft   
+ (
+   git clone https://github.com/kcat/openal-soft
+   cmake
+   make
+   sudo checkinstall
+ )
+
+#VORBIS 
+sudo apt install libvorbis-dev
+
+#FLAC
+sudo apt install flac
+sudo apt install libflac-dev
+ 
+#SFML
+git clone  https://github.com/SFML/SFML.git
+ 
+ sudo apt install libncurses-dev
+ 
+ 
+ XercesC   ( sudo apt install libxerces-c-dev)
+ 
+ 
+ 
+ 
+ 

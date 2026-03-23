@@ -1,0 +1,43 @@
+СПРИНТ 19  22.10.2021
+
+
+
+Все задачи на текущий момент:
+
+TMKDCL-440 создать функции отправки данных в Winnum
+          1. Подключить и использовать  библиотеку Curl  для отправки данных в Winnum
+          2. Добавить аргументы к middle block для выбора режима работы: сохранить в Postgresql или Winnum 
+          3.  Реализовать функции отправки данных из framedata (mandrel, pipe, billet ) в Winnum 
+
+TMKDCL-434  Middle block для сохранения raw information с камеры
+
+
+
+Отчет по спринту:
+
+Список задач, решенных в ходе спринта и основные результаты по каждой задаче
+
+TMKDCL-440 создать функции отправки данных в Winnum
+ - добавил в наш мультиконфигурационный файл раздел для Winnum
+ - реализовал три writerWinnum_billet, writerWinnum_mandrel, writerWinnum_pipe
+ 
+- задача   отправлена  в репозиторий: TMK-DCL2  в ветку : TMKDCL-440_writerWinnum
+https://github.com/tmk-org/TMK-DCL2/tree/TMKDCL-440_writerWinnum
+
+
+
+
+Список нерешенных задач
+
+TMKDCL-440 Создать функции отправки данных в Winnum (в процессе) 
+- я отправляю все данные единым блоком, блок возвращает {"message":"An error occured","status":"error"}
+- уточнить какие параметры вызывают эту ошибку, доработать
+
+TMKDCL-434  Middle block для сохранения raw information с камеры
+
+
+
+
+
+
+

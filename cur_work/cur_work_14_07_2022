@@ -1,0 +1,47 @@
+
+
+
+// --- делаю задачи ---
+722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+743 - Рефакторинг SQLiteExporter'a
+
+
+                                        
+std::string& path_toDB, std::string& nameDBfile
+                                        
+tmk::exporter_options::MODE_EXPORTER 
+
+
+std::filesystem::path path(path_toDB);
+path.append(nameDBfile);
+RawWorker rawworker(object_mutex, path, record_From, record_To, cameraID, path_load );
+
+
+
+typeFile   -- 
+
+
+file_extension
+
+
+state tracker
+
+
+rawworker.WorkWithNonStaticObject(
+                                              _time_ms,                 // time in milliseconds
+                                              _time_nanosec,            // time in nanosec
+                                              _time_text,               // time in text for debug : "2021-10-28 08:00:00"
+                                              _sync_info,               // info about sync
+                                              _reserved,                // reserved
+                                              _pbuffer,                 // pbuffer  -  pointer to blob of data
+                                              _buf_size,                // buf_size - length of data pointed to by pbuffer in bytes, example: 15425 bytes
+                                              rawworker.get_id(),       // index id from db - the number of records which shold be writen on the HDD                                     //-- for func load
+                                              rawworker.get_path(),     // path to the saving files                              //-- for func load
+                                              rawworker.get_filename(), // filename, which will used in process of saving on HDD //-- for func load
+                                              rawworker.get_recFrom(),
+                                              rawworker.get_recTo(),
+                                              rawworker.get_file_extension(),
+                                              typefile_holdedDB,        // type of Data in DB : JPEGXR, PNG, RAW, DAT
+                                              cameraID,
+                                              imageInfo
+                                          );

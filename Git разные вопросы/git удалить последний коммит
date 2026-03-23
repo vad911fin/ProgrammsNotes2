@@ -1,0 +1,21 @@
+// --  https://zencod.ru/articles/git-commands/ --
+
+// удалить последний коммит с хешем: f507cc5a77659a312aa94b706308450186d53714  - оставляет о себе историю
+git revert f507cc5a77659a312aa94b706308450186d53714
+
+
+// полностью удаляет последний коммит в локальном репозитории
+git reset --hard HEAD~
+
+
+
+
+// удалить удаленную ветку
+git push remote_name --delete branch_name
+
+git push origin --delete TMKDCL-901_saveMandrelTestNumberData_inRingbuffer
+
+
+// Удалить локальную ветку Git
+
+git branch -D TMKDCL-901_saveMandrelTestNumberData_inRingbuffer

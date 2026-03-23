@@ -1,0 +1,605 @@
+// -- for Ubuntu 22.04  12.02.2023 by vad--
+// -- CMAKE PARAMETRS for BUILD --
+ BUILD_SHARED_LIBS                true
+ CMAKE_POSITION_INDEPENDENT_CODE  true
+ 
+ cmake .. -GNinja -DBUILD_SHARED_LIBS=ON  -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+ 
+ export PATH="$PATH:/usr/local/lib/boost_1.81/include"
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/boost_1.81/lib
+ 
+ echo $PATH
+ echo $LD_LIBRARY_PATH
+     
+export PATH="$PATH:/usr/lib/x86_64-linux-gnu"      
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/x86_64-linux-gnu
+//----------------
+-- Инструменты --
+00   -- Flex and Bison
+     sudo apt install flex
+     sudo apt install bison
+
+
+00A1  openMPI
+     sudo apt install libopenmpi-dev libopenmpi3  openmpi-bin  openmpi-common openmpi-doc
+     
+00A2  OpenGL
+      sudo apt install freeglut3-dev
+      sudo apt install mesa-utils
+
+//---
+ Установил:
+
+001. git
+     git config --global user.name "Vadim Yarmushov"
+     git config --global user.email vad_911@mail.ru
+
+
+002. mc
+     sudo apt install mc
+
+
+003. sudo apt install -y liblzma-dev
+004. sudo apt install liblz4-1  liblz4-dev liblz4-tool lz4 
+     sudo apt install libzstd-dev
+     sudo apt-get install libzip-dev
+     sudo apt install libb2-1 libb2-dev
+     sudo apt install bzip2 libbz2-1.0  libbz2-dev
+     
+005. sudo apt install -y ccache
+006. sudo apt install cmake cmake-qt-gui cmake-curses-gui
+
+007. установка графических библиотек
+     sudo apt install libpng-tools
+     sudo apt install libpng-dev
+     sudo apt install libtiff-dev
+     sudo apt install libgif-dev
+     sudo apt install libwebp-dev 
+     sudo apt install libopenjp2-7-dev
+     sudo apt install libjpeg-dev
+     sudo apt install libopenexr-dev
+     
+     sudo apt install libpng-tools libpng-dev  libtiff-dev libgif-dev libopenjp2-7-dev libjpeg-dev libopenexr-dev libwebp-dev 
+
+008. sudo apt install python3-pip
+
+009. --
+     sudo apt install autoconf
+     sudo apt install checkinstall
+     sudo apt install libtool
+     sudo apt install m4
+
+
+010.  sudo apt-get install libicu-dev
+
+011. sudo apt install build-essential manpages-dev git automake autoconf
+
+012. sudo apt-get install -y libhdf5-dev
+
+013. compilers:
+     sudo apt install gcc-9
+     sudo apt install g++-9
+     sudo apt install gcc-10
+     sudo apt install g++-10
+     sudo apt install gcc-11
+     sudo apt install g++-11
+     sudo apt install gcc-12
+     sudo apt install g++-12
+
+     
+014. assembler
+     sudo apt install nasm
+
+
+   
+
+015. sudo apt-get install gfortran
+
+
+016. sudo apt-get install freeglut3-dev
+
+
+017. Установил Java JDK
+     sudo apt install openjdk-8-jdk        // становка 8 й версии JDK
+     sudo apt install openjdk-11-jdk       // становка 11 й версии JDK
+     sudo apt install openjdk-18-jdk       // становка 18 й версии JDK
+     
+     
+
+       
+
+
+          
+017a.  install boost 1.81.0 :
+
+       Скачивай  
+        boost_1_81_0.tar.bz2
+        
+        файл boost_1_81_0.tar.gz - не используй не получится собрать в Ubuntu
+
+
+      -- install boost in folder:  /usr/local/lib/boost_1.81
+
+       ./bootstrap.sh --prefix=/usr/local/lib/boost_1.81
+        sudo ./b2 install
+        
+        
+        
+       sudo gedit .bashrc 
+        
+       ########### install path to BOOST ##########
+       export PATH="$PATH:/usr/local/lib/boost_1.81/include"
+       export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/boost_1.81/lib
+
+
+018.  fmt 
+
+019.  nlohmann
+
+
+
+
+
+
+
+020.   Установка numpy в python
+
+       pip install numpy
+
+
+
+021. SDL 
+      //скачать репозиторий и в корневой м каталоге набрать команду:
+     cmake -S . -B build && cmake --build build 
+     sudo checkinstall 
+     Установил параметры в при генерации CMakeLists:
+       BUILD_SHARED_LIBS                true
+       CMAKE_POSITION_INDEPENDENT_CODE  true
+
+
+  Сохранено       
+      //------------------- 
+
+022.  ffmpeg  
+      Обязательно сделать динамические библиотеки иначе потом куча проблем например с OpenAL 
+          ../configure --enable-shared
+          make -j20
+          sudo checkinstall
+      
+      если не скомпилировать библиотеку с динамическими фаайлами библиотек будут проблемы при сборке OpenAL
+         Ошибка при сборке OpenAL:
+         [ 94%] Linking CXX executable alffplay
+         /usr/bin/ld: /usr/local/lib/libavutil.a(hwcontext_vaapi.o): undefined reference to symbol 'XDisplayName'
+         /usr/bin/ld: /lib/x86_64-linux-gnu/libX11.so.6: error adding symbols: DSO missing from command line
+         и потом куча других
+
+
+
+
+023.  sudo apt install libgtk-3-dev 
+
+024.  sudo apt install gfortran-9
+
+025.  sudo apt install libpq-dev postgresql-server-dev-all
+
+026.  sudo apt install libdc1394-dev
+
+027.  sudo apt-get install libgtk2.0-dev
+
+028.  sudo apt-get install libva-dev
+
+029.  sudo apt-get install python3-vtk7
+
+030.  sudo apt install libgoogle-glog-dev
+
+// 031.  sudo apt install libgflags-dev  // not work
+
+032.  sudo apt install qtbase5-dev libqt5opengl5-dev
+
+033   install PipeWire
+      sudo apt install libldacbt-{abr,enc}2
+      
+      sudo apt install \
+        libspa-0.2-bluetooth \
+        pipewire-audio-client-libraries \
+        pipewire-media-session- \
+        wireplumber
+
+      sudo apt install libpipewire-0.3-0
+      sudo apt install libspa-0.2-dev
+      
+Ошибка при сборке OpenAL:
+/usr/bin/ld: /usr/local/lib/libavutil.a(hwcontext_vaapi.o): undefined reference to symbol 'XDisplayName'
+
+
+034. sudo apt install libopus-dev libmp3lame-dev libfdk-aac-dev libvpx-dev libx264-dev yasm libass-dev libtheora-dev libvorbis-dev mercurial cmake build-essential
+        
+        
+035. sudo apt install libpostproc-dev
+
+
+036.  Не надо уже стоит X11
+     sudo apt install libx11-6 libxau-dev libxcb1-dev libxdmcp-dev x11proto-dev xtrans-dev libx11-doc
+     libx11-6 (= 2:1.7.5-1)
+     X11 client-side library
+     libxau-dev (>= 1:1.0.0-1)
+     X11 authorisation library (development headers)
+     libxcb1-dev
+     X C Binding, development files
+     libxdmcp-dev (>= 1:1.0.0-1)
+     X11 authorisation library (development headers)
+     x11proto-dev (>= 2019.2-1)
+     X11 extension protocols and auxiliary headers
+     xtrans-dev
+     X transport library (development files)
+     libx11-doc
+X11 client-side library (development documentation)
+      [im here]
+      
+      
+      
+037.  FLAC     
+      sudo apt -y install libflac++6v5
+      sudo apt install libsndfile1-dev  
+      
+      
+038.  SFMT 
+
+
+039.    требования TORCH 1.13.1
+
+        for CUDA 11.7
+        for CUDA 11.6
+        ---
+        # Follow instructions at this URL: https://github.com/pytorch/pytorch#from-source
+        ----    
+        требования Tensorflow
+            
+            
+40.0    CUDNN совместимость с CUDA
+         cuDNN 8.7.0 for CUDA 11.x2  --  11.8	
+                                         11.7
+                                         11.6
+                                         11.5
+                                         11.4
+                                         11.3
+                                         11.2
+                                         11.1
+                                         11.0
+            
+
+        внесем в .bashrc строки
+        
+        export CUDA_HOME=/usr/local/cuda
+        export PATH=${CUDA_HOME}/bin:${PATH}
+        export LD_LIBRARY_PATH=${CUDA_HOME}/lib64:$LD_LIBRARY_PATH
+      
+        CUDNN 
+          -- install cudnn deb
+            sudo dpkg -i cudnn-local-repo-ubuntu2204-8.7.0.84_1.0-1_amd64.deb
+ 
+         -- Import the CUDA GPG key.
+         sudo cp /var/cudnn-local-repo-*/cudnn-local-*-keyring.gpg /usr/share/keyrings/
+
+         -- Refresh the repository metadata.
+         sudo apt-get update
+ 
+
+      libcudnn8_8.7.0.84-1+cuda11.8_amd64.deb
+      libcudnn8-dev_8.7.0.84-1+cuda11.8_amd64.deb
+      libcudnn8-samples_8.7.0.84-1+cuda11.8_amd64.deb
+      
+      
+      
+      sudo apt-get install libcudnn8=8.x.x.x-1+cudaX.Y
+      sudo apt-get install libcudnn8-dev=8.x.x.x-1+cudaX.Y
+      sudo apt-get install libcudnn8-samples=8.x.x.x-1+cudaX.Y
+      
+      
+      sudo apt-get install libcudnn8=8.7.0.84-1+cuda11.8
+      sudo apt-get install libcudnn8-dev=8.7.0.84-1+cuda11.8
+      sudo apt-get install libcudnn8-samples=8.7.0.84-1+cuda11.8
+      
+      
+      -- для версии  8.8.0.121
+      sudo apt-get install libcudnn8=8.8.0.121-1+cuda11.8
+      sudo apt-get install libcudnn8-dev=8.8.0.121-1+cuda11.8
+      sudo apt-get install libcudnn8-samples=8.8.0.121-1+cuda11.8
+      
+      
+
+041.  sudo apt-get install -y libfreeimage-dev
+      
+042.  -- test CUDNN
+      cp -r /usr/src/cudnn_samples_v8/ $HOME
+      cd  $HOME/cudnn_samples_v8/mnistCUDNN
+      make clean && make
+      ./mnistCUDNN
+
+
+        
+   
+043.    --- postgresql ---
+        sudo apt install libpq-dev postgresql-server-dev-all
+        
+        
+        
+        
+        
+044.    leptonica 
+        с опциями:
+        CMAKE_POSITION_INDEPENDENT_CODE=ON
+        DBUILD_SHARED_LIBS=ON
+       (при сборке Opencv добавить опцию ENABLE_CXX11=On, иначе нельзя воспользоваться tesseract)
+    
+045.    tesseract
+        -- репозиторий:
+        -- https://github.com/tesseract-ocr/tesseract
+        -- Установил через CMake-GUI
+        
+        CMAKE_POSITION_INDEPENDENT_CODE=ON
+        BUILD_SHARED_LIBS=ON  (сделал Fix было: DBUILD_SHARED_LIBS=ON, сейчас в opencv работает )
+        
+        
+
+046. --- уставновка системы сборки ant ---
+       sudo apt install ant        
+
+047.  sudo apt install libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev
+
+
+
+048   Aravis
+      скачать и распаковать дистрибутив Aravis: 
+      https://github.com/AravisProject/aravis/releases
+      git clone https://github.com/AravisProject/aravis
+      
+      
+      становить зависимую библиотеку: 
+      sudo apt-get install libxml2-dev
+      sudo apt-get install libusb-1.0
+      sudo apt install gobject-introspection
+
+      для установки glib-2.0
+      sudo apt-get install libperl-dev
+      sudo apt-get install libgtk2.0-dev
+      
+      
+      sudo apt install meson
+      meson build              // надо найти каталог где находится файл meson.build, оттуда запускаем meson build  
+      cd build
+      ninja                    // надо найти каталог где находится файл ninja.build, оттуда запускаем ninja
+      ninja install
+      sudo ldconfig
+
+049.  Lapack
+      git clone https://github.com/Reference-LAPACK/lapack.git
+      
+050.  openBlas
+      git clone https://github.com/xianyi/OpenBLAS.git
+      
+      
+      
+051.   GLEW
+       sudo apt-get install build-essential libxmu-dev libxi-dev libgl-dev   
+       sudo apt-get install libglew-dev
+       
+052.   GMP
+       sudo apt install libgmp-dev
+       // sudo apt install libgmp10
+       // sudo apt install libgmp3-dev
+       // sudo apt install libgmpxx4ldbl
+       
+053    KLU       
+       sudo apt install libklu1
+       sudo apt install libbtf1
+       
+054.   suitesparse
+       sudo apt install libsuitesparse-dev  
+       
+054b.  GKlib           
+       https://github.com/KarypisLab/GKlib
+       git clone git@github.com:KarypisLab/GKlib.git
+       
+       
+       make config shared=1 cc=gcc 
+       make
+       sudo checkinstall
+
+055.   Metis
+       https://github.com/KarypisLab/METIS
+       
+       git clone git@github.com:KarypisLab/METIS.git
+       depend:
+       git clone https://github.com/KarypisLab/GKlib
+       
+       make config shared=1 cc=gcc prefix=/usr/local/lib/metis
+       make install
+       or 
+       // -- work
+       make config
+       make
+       make install
+       // --
+       // -- work
+       make config shared=1 prefix=/usr/local/lib/metis
+       make
+       make install
+       // --
+       
+       
+       sudo apt install libmetis-dev
+       
+056.   SPQR
+       sudo apt install libspqr2
+       
+       
+057.   sparse Cholesky factorization library for sparse matrices
+       sudo apt install libcholmod3
+       sudo apt install libcholmod2
+       sudo apt install libblas3 libcamd2 libccolamd2 libgcc-s1 libgomp1 liblapack3 libmetis5 libsuitesparseconfig5
+       
+058    -- SUPERLU
+
+       sudo apt install libsuperlu5
+       
+       
+   
+       
+059.   ADOLC
+       // sudo apt install libadolc2    // not work 
+       sudo apt install libadolc-dev
+       
+
+060.   SCOTCH 7.0.3
+         -- https://gitlab.inria.fr/scotch/scotch
+         git clone git@gitlab.inria.fr:scotch/scotch.git
+         git clone https://gitlab.inria.fr/scotch/scotch.git
+         CMAKE_POSITION_INDEPENDENT_CODE=ON
+         BUILD_SHARED_LIBS=ON
+         INTSIZE = "64"   // INTSIZE  is string type
+
+061.    
+
+        // sudo apt install  libmumps-scotch-5.4   // !!! PASTIX dont find scotch!!
+        // sudo apt install libmumps-scotch-dev    // !!! PASTIX dont find scotch!!
+        // sudo apt install scotch_6.1.3           // !!! PASTIX dont find scotch!! 
+        // sudo apt install scotch libscotch-6.1  //  !!! PASTIX dont find scotch!!
+        
+        sudo apt install libfl-dev               
+        sudo apt install libgtg0 libgtg-dev       
+        
+        
+          
+
+062.    sudo apt -y install bison
+
+
+062.    -- MPFR
+        sudo apt install  libmpfr-dev libgmp-dev libmpfr6 libmpfr-doc  
+        
+        -- HWLOC
+        sudo apt install hwloc
+        
+        -- FFTW
+        sudo apt install fftw-dev
+        sudo apt install fftw3
+        sudo apt install libfftw3-bin
+        sudo apt install libfftw3-dev
+        
+        sudo apt install fftw-dev  fftw3 libfftw3-bin libfftw3-dev
+        
+        -- UMFPACK
+        sudo apt install libsuitesparse-dev
+        sudo apt install libsuitesparse-doc
+       
+061.   -- PASTIX
+       https://gitlab.inria.fr/solverstack/pastix/-/tree/master
+       git clone https://gitlab.inria.fr/solverstack/pastix.git
+
+       git submodule init
+       git submodule update
+       
+       
+       dependances:
+       sudo apt-get install cmake gcc gfortran libhwloc-dev libscotch-dev libopenblas-dev liblapacke-dev python-numpy
+       
+       error: fatal error: cuda.h: No such file or directory
+       solve: 
+       export C_INCLUDE_PATH=/usr/local/cuda/include
+       export CPLUS_INCLUDE_PATH=/usr/local/cuda/include
+       
+061A1  -- XSMM  ver 1.17
+        https://libxsmm.readthedocs.io/en/latest/      
+        git clone git@github.com:libxsmm/libxsmm.git
+        // --build XSMM     
+           make STATIC=0
+           sudo checkinstall
+        
+       -- GOOGLEHASH
+       git clone git@github.com:rdp/google_hash.git          
+       
+
+051.  Eigen 
+      git clone https://github.com/PX4/eigen.git
+      git clone git@github.com:PX4/eigen.git
+      
+      error:
+      Boost_INCLUDE_DIR-NOTFOUND
+      solve:
+       make in CMake-GUI add entry:  BOOST_ROOT   with path: /usr/local/lib/boost_1.81:
+       BOOST_ROOT=/usr/local/lib/boost_1.81/include
+       
+      problem not support c++11
+      solve:
+      make in CMake-GUI add entry: CMAKE_CXX_STANDARD with entry: 11
+      CMAKE_CXX_STANDARD    11
+       
+       
+      for install in some place add entry by   CMake-GUI:
+      
+      CMAKE_INSTALL_PREFIX   /usr/local
+      INCLUDE_INSTALL_DIR    include/eigen3
+      
+      //-- to delete lib --
+      make uninstall
+
+052.   openBlas
+       git clone https://github.com/xianyi/OpenBLAS.git
+       
+053.    MKL
+       sudo apt install intel-mkl libmkl-dev 
+
+054.   Ceres
+       git clone https://ceres-solver.googlesource.com/ceres-solver
+       dependency:
+       http://ceres-solver.org/installation.html#dependencies
+       //sudo apt install libtbb2
+       sudo apt install libtbb-dev
+       sudo apt install libatlas-base-dev
+       
+       
+       
+       error :No CMAKE_CUDA_COMPILER could be found
+       solve: 
+        set CMAKE_CUDA_COMPILER path to nvcc in /usr/local/cuda/bin/nvcc
+
+055.   UMFPACK
+       sudo apt install libsuitesparse-dev
+       sudo apt install libsuitesparse-doc
+      
+ // ---------------------      
+
+
+
+056. 
+      // sudo apt install libavcodec-dev libavformat-dev libswscale-dev
+      // sudo apt install libgstreamer-plugins-base1.0-dev libgstreamer1.0-dev
+      // sudo apt install libgtk-3-dev
+
+
+057   -- Qt5        
+      sudo apt install -y qtcreator qtbase5-dev qt5-qmake qtbase5-examples qtdeclarative5-examples   
+        
+ 
+ 
+ 
+       
+        
+        
+        
+        
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+

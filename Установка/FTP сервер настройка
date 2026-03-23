@@ -1,0 +1,443 @@
+# --- настройка ftp сервера ---
+# --- dmosk.ru/miniinstruktions.php?mini=vsftpd-ubuntu
+# --- описание https://losst.ru/ustanovka-ftp-na-ubuntu-16-04 ---
+# --- https://qna.habr.com/q/555598
+# --- https://routerus.com/how-to-setup-ftp-server-with-vsftpd-on-ubuntu-20-04/
+№ --- https://itsecforu.ru/2018/05/30/%D0%BA%D0%B0%D0%BA-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D1%8C-sftp-vsftpd-%D1%81-ssl-tls-%D0%BD%D0%B0-ubuntu-18-04/
+
+Установка и настройка vsFTPd на Ubuntu
+Обновлено Обновлено: 19.08.2021 Опубликовано Опубликовано: 30.03.2017
+Термины по теме: FTP, Ubuntu
+
+vsFTPd и proFTPd — одни из самых простых способов поднять сервер FTP на Linux. В данной инструкции пойдет речь о vsFTPd и Ubuntu (на примере версий 14 и 16).
+
+Установка и настройка
+Создание пользователя
+Проверка
+Настройка SSL
+Виртуальные пользователи
+
+Установка и настройка
+Обновляем списки портов в репозиториях:
+
+apt-get update
+
+Устанавливаем vsFTPd:
+
+apt-get install vsftpd
+
+Открываем конфигурационный файл:
+
+vi /etc/vsftpd.conf
+
+И снимаем комментарий со следующих строк:
+
+write_enable=YES
+chroot_local_user=YES
+
+* write_enable — разрешить копировать файлы на сервер; chroot_local_user — использовать для пользователей изолированное окружение.
+
+И дописываем следующее:
+
+allow_writeable_chroot=YES
+pasv_enable=YES
+pasv_max_port=60000
+pasv_min_port=65535
+
+* где allow_writeable_chroot разрешаем использовать домашние каталоги с правом на запись; pasv_enable включает пассивный режим работы FTP-сервера; pasv_max_port и pasv_min_port определяют диапазон портов для пассивного режима.
+
+Если используется брандмауэр, необходимо добавить правила и разрешить следующие порты:
+
+20 — основной порт FTP для передачи.
+21 — для активного режима. Используется для передачи команд.
+60000-65535 — диапазон динамических портов, который нами был определен в конфигурационном файле. Используется для пассивного режима.
+Разрешаем и перезапускаем сервис:
+
+systemctl enable vsftpd
+
+systemctl restart vsftpd
+
+Если в нашей системе используется брандмауэр, открываем порты:
+
+iptables -I INPUT -p tcp --match multiport --dports 20,21,60000:65535 -j ACCEPT
+
+Для сохранения правил можно использовать утилиту:
+
+apt-get install iptables-persistent
+
+netfilter-persistent save
+
+Добавление пользователя
+По умолчанию, авторизация выполняется с использованием локальных пользователей. Чтобы использовать специальную учетную запись, для подключения к FTP, создаем пользователя следующей командой:
+
+useradd ftpuser -d /ftp -s /bin/false -m
+
+* где ftpuser — имя учетной записи; /ftp — домашний каталог (в него будем попадать при подключении); /bin/false — запрет пользователю на локальный вход в систему.
+
+Задаем пароль:
+
+passwd ftpuser
+
+Открываем на редактирование следующий файл:
+
+vi /etc/shells
+
+И добавляем следующее:
+
+/bin/false
+
+* мы добавили /bin/false в список разрешенных оболочек. В противном случае, может вернуться ошибка 530 Login incorrect.
+
+Проверка
+Для проверки подключения можно воспользоваться FTP-клиентом на другом компьютере (например, FileZilla или Total Commander).
+
+Также можно установить FTP-клиент на сервер:
+
+apt-get install ftp
+
+И для подключения используем следующую команду:
+
+ftp localhost
+
+Система запросит логин и пароль.
+
+Настройка SSL/TLS
+TLS позволяет настроить безопасный FTP, передача данных через который осуществляется по шифрованному каналу.
+
+Для данной цели можно использовать самоподписанный сертификат. Чтобы его создать, вводим команду:
+
+openssl req -new -x509 -days 1461 -nodes -out /etc/ssl/certs/vsftpd.pem -keyout /etc/ssl/private/vsftpd.key -subj "/C=RU/ST=SPb/L=SPb/O=Global Security/OU=IT Department/CN=ftp.dmosk.local/CN=ftp"
+
+* в данном примере мы создаем самоподписанный сертификат на 4 года для URL ftp.dmosk.local или ftp. Открытый ключ будет сохранен в файле /etc/ssl/certs/vsftpd.pem, закрытый — /etc/ssl/private/vsftpd.key. При желании, мы можем использовать купленный сертификат или получить его бесплатно у Let's Encrypt.
+
+Открываем на редактирование конфигурационный файл vsFTPd:
+
+vi /etc/vsftpd.conf
+
+Редактируем строки:
+
+rsa_cert_file=/etc/ssl/certs/vsftpd.pem
+rsa_private_key_file=/etc/ssl/private/vsftpd.key
+ssl_enable=YES
+
+* где ssl_enable разрешает использование шифрования; rsa_cert_file — путь к открытому ключу; rsa_private_key_file — путь к закрытому ключу.
+
+И дописываем следующие:
+
+allow_anon_ssl=NO
+force_local_data_ssl=NO
+force_local_logins_ssl=NO
+ssl_tlsv1=YES
+ssl_sslv2=NO
+ssl_sslv3=NO
+ssl_ciphers=HIGH
+
+* где: 
+
+allow_anon_ssl разрешает использовать SSL анонимным пользователям; 
+force_local_data_ssl требует использования шифрования, и если установить YES, клиенты без шифрования не смогут подключиться; 
+force_local_logins_ssl также требует подключение по SSL; 
+ssl_tlsv1 — использовать TLS версии 1; 
+ssl_sslv2 и ssl_sslv3 — использовать SSL версии 1 и 2; 
+ssl_ciphers — выбор шифра. В данном примере мы говорим использовать максимально безопасный.
+Перезапускаем FTP-сервер:
+
+systemctl restart vsftpd
+
+Виртуальные пользователи
+Устанавливаем pam-модуль, позволяющий аутентифицировать пользователей с помощью passwd-like файлов:
+
+apt install libpam-pwdfile
+
+Открываем конфигурационный файл vsftpd и добавляем следующее:
+
+vi /etc/vsftpd.conf
+
+user_config_dir=/etc/vsftpd_virtuser_conf
+guest_enable=YES
+virtual_use_local_privs=YES
+pam_service_name=vsftpd
+nopriv_user=vsftpd
+guest_username=vsftpd
+
+* где:
+
+user_config_dir — каталог для хранения настроек пользователя.
+guest_enable — разрешаем гостевой вход.
+virtual_use_local_privs — виртуальные пользователи используют привилегии, как локальные, а не анонимные.
+pam_service_name — имя pam-сервиса.
+nopriv_user — под каким пользователем работает сервер, когда ему не нужны привилегии.
+guest_username — имя гостевого пользователя.
+Для возможности использовать утилиту htpasswd ставим следующий пакет:
+
+apt install apache2-utils
+
+Создаем каталог для хранения файла виртуальных пользователей и двух пользователей:
+
+mkdir /etc/vsftpd
+
+htpasswd -cd /etc/vsftpd/ftpd.passwd virt1
+
+htpasswd -d /etc/vsftpd/ftpd.passwd virt2
+
+* обратите внимание, опция -c команды htpasswd используется только при создании файла (при первом вводе команды). Мы создаем два пользователя — virt1 и virt2.
+
+Архивируем имеющийся pam-сервис для vsftpd:
+
+mv /etc/pam.d/vsftpd /etc/pam.d/back_vsftpd
+
+Создаем новый со следующим содержимым:
+
+vi /etc/pam.d/vsftpd
+
+auth required pam_pwdfile.so pwdfile /etc/vsftpd/ftpd.passwd
+account required pam_permit.so
+
+В самой системе создаем пользователя, которого используем как гостевого:
+
+useradd vsftpd -d /home/vsftpd -g nogroup -m -s /bin/false
+
+* с домашней директорией /home/vsftpd, основной группой nogroup и без возможности входа в систему (-s /bin/false).
+
+Создаем каталог хранения настроек виртуальных пользователей:
+
+mkdir /etc/vsftpd_virtuser_conf
+
+и создаем настройку для первого:
+
+vi /etc/vsftpd_virtuser_conf/virt1
+
+local_root=/var/www/virt1
+
+* local_root — домашняя директория для FTP пользователя virt1.
+
+Создаем домашний каталог для нашего пользователя virt1 и задаем правильные права:
+
+mkdir /var/www/virt1
+
+chown vsftpd:nogroup /var/www/virt1
+
+Перезапускаем vsftpd:
+
+systemctl restart vsftpd || service vsftpd restart
+//------------------------------------------------
+
+
+ Routerus > Linux > Ubuntu > Как настроить FTP-сервер с VSFTPD в Ubuntu 20.04
+Как настроить FTP-сервер с VSFTPD в Ubuntu 20.04
+ 04.03.2021  Linux, Ubuntu  Комментариев нет
+
+В этой статье описывается, как установить и настроить FTP-сервер в Ubuntu 20.04, который вы используете для обмена файлами между вашими устройствами.
+
+FTP (протокол передачи файлов) — это стандартный сетевой протокол, используемый для передачи файлов в удаленную сеть и из нее. Для Linux доступно несколько FTP-серверов с открытым исходным кодом. Наиболее известными и широко используемыми являются PureFTPd , ProFTPD и vsftpd . Мы будем устанавливать vsftpd (Very Secure Ftp Daemon), стабильный, безопасный и быстрый FTP-сервер. Мы также покажем вам, как настроить сервер, чтобы ограничить пользователей их домашним каталогом и зашифровать всю передачу с помощью SSL / TLS.
+
+Хотя FTP — очень популярный протокол, для более безопасной и быстрой передачи данных следует использовать SCP или SFTP .
+
+Содержание	
+Установка vsftpd на Ubuntu 20.04
+Настройка vsftpd
+1. Доступ по FTP
+2. Включение загрузки
+3. Chroot jail
+4. Пассивные FTP-соединения.
+5. Ограничение входа пользователя
+6. Защита передачи с помощью SSL / TLS
+Перезапустите службу vsftpd
+Открытие брандмауэра
+Создание пользователя FTP
+Отключение доступа к оболочке
+Вывод
+Установка vsftpd на Ubuntu 20.04
+Пакет vsftpd доступен в репозиториях Ubuntu. Для его установки выполните следующие команды:
+
+sudo apt update
+sudo apt install vsftpd
+Служба ftp автоматически запустится после завершения процесса установки. Чтобы проверить это, распечатайте статус службы:
+
+sudo systemctl status vsftpd
+Вывод должен показать, что служба vsftpd активна и работает:
+
+● vsftpd.service - vsftpd FTP server
+     Loaded: loaded (/lib/systemd/system/vsftpd.service; enabled; vendor preset: enabled)
+     Active: active (running) since Tue 2021-03-02 15:17:22 UTC; 3s ago
+...
+Настройка vsftpd
+Конфигурация сервера vsftpd хранится в файле /etc/vsftpd.conf
+
+Большинство настроек сервера хорошо документированы внутри файла. Чтобы узнать обо всех доступных вариантах, посетите страницу документации vsftpd.
+
+В следующих разделах мы рассмотрим некоторые важные настройки, необходимые для настройки безопасной установки vsftpd.
+
+Начните с открытия файла конфигурации vsftpd:
+
+sudo nano /etc/vsftpd.conf
+1. Доступ по FTP
+Мы разрешим доступ к FTP-серверу только локальным пользователям. Найдите anonymous_enable и local_enable и убедитесь, что ваша конфигурация соответствует приведенным ниже строкам:
+
+/etc/vsftpd.conf
+anonymous_enable=NO
+local_enable=YES
+2. Включение загрузки
+Найдите и раскомментируйте write_enable чтобы разрешить изменения файловой системы, такие как загрузка и удаление файлов:
+
+/etc/vsftpd.conf
+write_enable=YES
+3. Chroot jail
+Чтобы предотвратить доступ локальных пользователей FTP к файлам за пределами их домашних каталогов, раскомментируйте строку lne, начинающуюся с chroot_local_user :
+
+/etc/vsftpd.conf
+chroot_local_user=YES
+По умолчанию из соображений безопасности, когда chroot включен, vsftpd откажется загружать файлы, если каталог, в котором заблокированы пользователи, доступен для записи.
+
+Используйте одно из приведенных ниже решений, чтобы разрешить загрузку при включенном chroot:
+
+Метод 1. — Рекомендуемый вариант — оставить включенной функцию chroot и настроить каталоги FTP. В этом примере мы создадим ftp внутри дома пользователя, который будет служить uploads каталогом и каталогом загрузки с возможностью записи для загрузки файлов:
+/etc/vsftpd.conf
+user_sub_token = $USER local_root = /home/$USER/ftp
+Метод 2. Другой вариант — включить директиву allow_writeable_chroot
+/etc/vsftpd.conf
+allow_writeable_chroot = YES
+Используйте эту опцию, только если вы должны предоставить своему пользователю доступ с правом записи к его домашнему каталогу.
+
+4. Пассивные FTP-соединения.
+По умолчанию vsftpd использует активный режим. Чтобы использовать пассивный режим, установите минимальный и максимальный диапазон портов:
+
+/etc/vsftpd.conf
+pasv_min_port=30000
+pasv_max_port=31000
+Вы можете использовать любой порт для пассивных FTP-соединений. Когда пассивный режим включен, FTP-клиент открывает соединение с сервером через случайный порт в выбранном вами диапазоне.
+
+5. Ограничение входа пользователя
+Вы можете настроить vsftpd, чтобы разрешить вход только определенным пользователям. Для этого добавьте следующие строки в конец файла:
+
+/etc/vsftpd.conf
+userlist_enable=YES
+userlist_file=/etc/vsftpd.user_list
+userlist_deny=NO
+Когда этот параметр включен, вам необходимо явно указать, какие пользователи могут входить в систему, добавив имена пользователей в /etc/vsftpd.user_list (по одному пользователю в строке).
+
+6. Защита передачи с помощью SSL / TLS
+Чтобы зашифровать передачи FTP с помощью SSL / TLS, вам потребуется сертификат SSL и настроить FTP-сервер для его использования.
+
+Вы можете использовать существующий сертификат SSL, подписанный доверенным центром сертификации, или создать самозаверяющий сертификат.
+
+Если у вас есть домен или поддомен, указывающий на IP-адрес FTP-сервера, вы можете быстро сгенерировать бесплатный SSL-сертификат Let’s Encrypt.
+
+Мы сгенерируем 2048-битный закрытый ключ и самозаверяющий SSL-сертификат, который будет действителен в течение десяти лет:
+
+sudo openssl req -x509 -nodes -days 3650 -newkey rsa:2048 -keyout /etc/ssl/private/vsftpd.pem -out /etc/ssl/private/vsftpd.pem
+И закрытый ключ, и сертификат будут сохранены в одном файле.
+
+После создания SSL-сертификата откройте файл конфигурации vsftpd:
+
+sudo nano /etc/vsftpd.conf
+Найти rsa_cert_file и rsa_private_key_file директивы, изменить их значения на pam путь к файлу и установите ssl_enable директиву YES :
+
+/etc/vsftpd.conf
+rsa_cert_file=/etc/ssl/private/vsftpd.pem
+rsa_private_key_file=/etc/ssl/private/vsftpd.pem
+ssl_enable=YES
+Если не указано иное, FTP-сервер будет использовать только TLS для безопасных подключений.
+
+Перезапустите службу vsftpd
+Когда вы закончите редактирование, конфигурационный файл vsftpd (без комментариев) должен выглядеть примерно так:
+
+/etc/vsftpd.conf
+listen=NO
+listen_ipv6=YES
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+dirmessage_enable=YES
+use_localtime=YES
+xferlog_enable=YES
+connect_from_port_20=YES
+chroot_local_user=YES
+secure_chroot_dir=/var/run/vsftpd/empty
+pam_service_name=vsftpd
+rsa_cert_file=/etc/ssl/private/vsftpd.pem
+rsa_private_key_file=/etc/ssl/private/vsftpd.pem
+ssl_enable=YES
+user_sub_token=$USER
+local_root=/home/$USER/ftp
+pasv_min_port=30000
+pasv_max_port=31000
+userlist_enable=YES
+userlist_file=/etc/vsftpd.user_list
+userlist_deny=NO
+Сохраните файл и перезапустите службу vsftpd, чтобы изменения вступили в силу:
+
+sudo systemctl restart vsftpd
+Открытие брандмауэра
+Если вы используете брандмауэр UFW , вам необходимо разрешить FTP-трафик.
+
+Чтобы открыть порт 21 (командный порт FTP), порт 20 (порт данных FTP) и 30000-31000 (диапазон пассивных портов), выполните следующие команды:
+
+sudo ufw allow 20:21/tcp
+sudo ufw allow 30000:31000/tcp
+Чтобы избежать блокировки, убедитесь, что порт 22 открыт:
+
+sudo ufw allow OpenSSH
+Перезагрузите правила UFW, отключив и снова включив UFW:
+
+sudo ufw disable
+sudo ufw enable
+Чтобы проверить изменения, выполните:
+
+sudo ufw status
+Status: active
+
+To                         Action      From
+--                         ------      ----
+20:21/tcp                  ALLOW       Anywhere
+30000:31000/tcp            ALLOW       Anywhere
+OpenSSH                    ALLOW       Anywhere
+20:21/tcp (v6)             ALLOW       Anywhere (v6)
+30000:31000/tcp (v6)       ALLOW       Anywhere (v6)
+OpenSSH (v6)               ALLOW       Anywhere (v6)
+Создание пользователя FTP
+Чтобы протестировать FTP-сервер, мы создадим нового пользователя.
+
+Если пользователь, которому вы хотите предоставить доступ по FTP, уже существует, пропустите 1-й шаг.
+Если вы установили allow_writeable_chroot=YES в своем файле конфигурации, пропустите 3-й шаг.
+Создайте нового пользователя с именем newftpuser :
+sudo adduser newftpuser
+Добавьте пользователя в список разрешенных пользователей FTP:
+echo "newftpuser" | sudo tee -a /etc/vsftpd.user_list
+Создайте дерево каталогов FTP и установите правильные разрешения :
+sudo mkdir -p /home/newftpuser/ftp/upload
+ 
+sudo chmod 550 /home/newftpuser/ftp
+ 
+sudo chmod 750 /home/newftpuser/ftp/upload
+ 
+sudo chown -R newftpuser: /home/newftpuser/ftp
+Как обсуждалось в предыдущем разделе, пользователь сможет загружать свои файлы в каталог ftp/upload
+
+На этом этапе ваш FTP-сервер полностью готов к работе. У вас должна быть возможность подключиться к серверу с помощью любого FTP-клиента, который можно настроить для использования шифрования TLS, например FileZilla .
+
+Отключение доступа к оболочке
+По умолчанию при создании пользователя, если это не указано явно, у пользователя будет SSH-доступ к серверу. Чтобы отключить доступ к оболочке, создайте новую оболочку, которая будет печатать сообщение, сообщающее пользователю, что его учетная запись ограничена только доступом по FTP.
+
+Выполните следующие команды, чтобы создать /bin/ftponly и сделать его исполняемым:
+
+echo -e '#!/bin/shnecho "This account is limited to FTP access only."' | sudo tee -a  /bin/ftponly
+sudo chmod a+x /bin/ftponly
+Добавьте новую оболочку в список допустимых оболочек в /etc/shells :
+
+echo "/bin/ftponly" | sudo tee -a /etc/shells
+Измените оболочку пользователя на /bin/ftponly :
+
+sudo usermod newftpuser -s /bin/ftponly
+Вы можете использовать ту же команду, чтобы изменить оболочку всех пользователей, которым вы хотите предоставить только FTP-доступ.
+
+Вывод
+Мы показали вам, как установить и настроить безопасный и быстрый FTP-сервер в вашей системе Ubuntu 20.04.
+
+Если у вас есть какие-либо вопросы или отзывы, не стесняйтесь оставлять комментарии.
+
+
+ --- проверка что сервис запущен ---
+  sudo service vsftpd status
+
+

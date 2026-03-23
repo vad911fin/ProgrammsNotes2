@@ -1,0 +1,35 @@
+Работа с псевдонимами. Установка псевдонима python для реально установленного в системе python3
+
+Простой безопасный способ - использовать псевдоним. Поместите это в ~/.bashrcили ~/.bash_aliasesфайл:
+
+alias python=python3
+
+После добавления вышеуказанного в файл, запустите source ~/.bashrcили source ~/.bash_aliases.
+
+Например:
+
+$ python --version
+Python 2.7.6
+$ python3 --version
+Python 3.4.3
+$ alias python=python3
+$ python --version
+Python 3.4.3
+
+Чтобы обойти псевдоним, используйте commandвстроенную команду:
+
+$ command python --version
+Python 2.7.6
+
+Еще один способ обойти псевдоним - использовать \перед командой.
+
+$ \python --version 
+Python 2.7.6
+
+Чтобы отключить псевдоним в текущей оболочке, используйте unaliasвстроенную команду:
+
+$ unalias python
+$ python --version
+Python 2.7.6
+
+

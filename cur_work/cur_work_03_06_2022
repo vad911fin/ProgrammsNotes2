@@ -1,0 +1,80 @@
+//--- Создать задачу по внедрению пустых картинок для разрыва  
+
+
+
+// --- внедряю многопоточность в класс SqlLiteReader ---
+
+bad Frame
+
+
+//------------------------------------------------------------------
+[тест 1] с картинкой 5 байт
+
+  файл : raw_sample.bin  (5 байт)
+  потоков: 30
+  в каждом потоке : 1000 images
+  
+  Всего : 30 х 1000 = 30000 images
+  
+
+terminate called after throwing an instance of 'tmk::common::error::RuntimeError'
+  what():  bad Frame ID 10006
+Aborted (core dumped)
+
+
+
+Была ошибка:
+    terminate called after throwing an instance of 'tmk::common::error::RuntimeError'
+    what():  bad Frame ID 10006
+    Aborted (core dumped)
+
+которую вызываластрока: 
+    COMMON_ASSERT( write_frame_id < 10000,true,"bad Frame ID {0}", write_frame_id);   // make this error
+  
+ 
+  
+  
+  изменениев функции load_file_byOpenCV()
+  
+  // --- only for long test ---
+              imageInfo.width       = 2;
+              imageInfo.height      = 2;
+              imageInfo.channels    = 1;
+              imageInfo.bit_depth   = 8;
+              imageInfo.size_pixel  = 1; 
+              imageInfo.pixelFormat = tmk::types::PixelFormat::GRAY8;
+  
+  начало теста           конец теста
+  13:22                     13:33
+  
+  623419 ms total
+  
+  
+  //------------------------------------------------------------------
+  [тест 1] с картинкой 5 байт
+
+  файл : raw_sample.bin  (5 байт)
+  потоков: 30
+  в каждом потоке : 1000 images
+  
+  Всего : 30 х 1000 = 30000 images
+  
+  
+  
+  
+  // --- only for long test ---
+            //  little picture, with custom settings
+            //  imageInfo.width       = 100;
+            //  imageInfo.height      = 100;
+            //  imageInfo.channels    = 1;
+            //  imageInfo.bit_depth   = 8;
+            //  imageInfo.size_pixel  = 1; 
+            //  imageInfo.pixelFormat = tmk::types::PixelFormat::GRAY8;
+            
+            
+            
+            
+  // ----
+  
+  
+  target_include_directories( ${LIBRARY_NAME} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)

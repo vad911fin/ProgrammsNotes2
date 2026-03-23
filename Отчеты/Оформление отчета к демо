@@ -1,0 +1,76 @@
+
+правила оформления краткого отчета к демо.
+https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/539131915  - отдельной подстраничкой
+
+- Список задач, решенных в ходе спринта
+- Основные результаты по каждой задаче
+- Список нерешенных задач
+- Список выясненных проблем при решении задач
+
+в  https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/514031667/8  
+
+Спринт 8
+
+1.  Список задач, решенных в ходе спринта:
+TMKDCL-186 Расширение Frame, FrameSet, ObjectDescriptor
+
+TMKDCL-199 Расширение Frame - добавление структуры FrameData
+           Первый признак (bool) - нужно ли сохранять этот Frame в БД
+           
+           
+2. Основные результаты по каждой задаче
+   Результаты сейчас сохранены на:
+   https://github.com/vad911/TMKDCL-170v5_gtest_Edit_libStorage.git (Collaborator Ekaterina)
+                    
+   TMKDCL-186 Расширение Frame, FrameSet, ObjectDescriptor
+   Добавлены классы в libstorage:
+   FrameData     Объект FrameData - идет в пару к объекту Frame, 
+                 содержит служебную информацию,
+                 которую получил из Frame(обработав его, это происходит
+                 в модуле middle(filters)) к которому он относится,
+                 такую как:
+                                        
+                 unsigned char m_camera_id;     // id номер камеры
+                 size_t        m_velocity;      // скорость
+                 size_t        m_width;         // ширина объекта
+                                                // (трубы, оправки), 
+                                         
+                
+                                         
+   FrameDataSet  FrameDataSet - это контейнер для объектов типа
+                 FrameData, хранит список всех
+                 FrameData для каждого кадра Frame    
+           
+   сейчас ObjectDescriptor кроме map<FramesetID, Frameset> содержит 
+   map<FrameDataSetID, FrameDataSet>
+   созданные структуры проверил.
+   
+   в server_create - создал ObjectDecriptor, добавил:
+   1 Frameset
+   1 FrameDataSet
+            
+   в server_add нашел : 
+   созданный ObjectDecriptor, Frameset, FrameDataSet 
+   затем добавил 
+   в Frameset - 2 Frame
+   в FrameDataSet -доп информацию 2 FrameDataSet
+
+   в server_check нашел : 
+           
+   созданный ObjectDecriptor, Frameset, FrameDataSet, 
+   2 Frame и 2 FrameDataSet
+   вывел содержащуюся в них информацию.
+                      
+            
+TMKDCL-199 Расширение Frame - добавление структуры FrameData            
+           Добавил признак  bool m_isSaveData_toDB;  -признак, если true то произвести запись в DB
+           Добавил структуру FrameData с доп информацией о трубе, заготовке, гильзе.
+           
+           
+3. Список нерешенных задач           
+           TMKDCL-189 Сборка минимального прототипа
+           - невыполнена подзадача по сохранению данных в выбранных Frames и соотвествующих FrameData в db Postgres
+           
+           
+4. Список выясненных проблем при решении задач
+           

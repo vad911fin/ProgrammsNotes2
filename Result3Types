@@ -1,0 +1,14 @@
+./creatorResult3Types --object=pipe --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+./creatorResult3Types --object=mandrel --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+./creatorResult3Types --object=billet --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+ 
+ 
+./readerResult3types --object=pipe --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+./readerResult3types --object=mandrel --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+./readerResult3types --object=billet --rb=ringbuffer_result --shm=segment_result  --max_size=100000 --num_obj=10000 --maxReaders=10
+
+
+// default object type = billet
+./readerResult3types
+// default object type = billet
+./creatorResult3Types        

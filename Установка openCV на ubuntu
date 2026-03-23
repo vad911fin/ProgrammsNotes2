@@ -1,0 +1,35 @@
+1. устанавливаем python 27
+2. устанавливаем pip для python 27
+3. установка opencv python 27: pip2 install opencv-python==4.2.0.32
+4. проверить установлен opencv в ubuntu
+
+	4.1. первый вариант - даст пути
+
+		sudo updatedb
+		locate OpenCVConfig.cmake
+
+	4.2. второй вариант - даст версию
+
+		pkg-config --modversion opencv
+
+
+4. установка opencv для с++: sudo apt-get install -y libopencv-dev 
+
+
+
+//===================== Установка OpenCV для С++ ubuntu 18 ===============
+https://learnopencv.com/install-opencv-4-on-ubuntu-18-04/
+
+
+
+
+
+//=========================== After checkinstall==================================
+Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/Opencv/opencv/build/opencv-v4.5.1_20210428-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r opencv-v4.5.1
+

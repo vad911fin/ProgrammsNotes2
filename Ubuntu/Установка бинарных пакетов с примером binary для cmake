@@ -1,0 +1,69 @@
+
+//-----------------------------------------------------------------------------------------------
+// лучший способ установки скомпилированного и скаченого бинарника 
+// --- установим binary package для cmake
+1. скачаем установочный файл  cmake-3.25.0-rc2-linux-x86_64.sh   с сайта
+2. установим его, запустим его на выполнение в терминале
+
+
+
+
+// --- добавим путь до bin с файлом cmake ---
+
+echo $PATH
+export PATH=$PATH:/home/vadim/Program/cmake-3.25.0-rc2-linux-x86_64/bin
+
+// --- добавим наш путь до bin с файлом cmake навечно в систему через редактирования файла ---
+sudo gedit /etc/environment
+
+добавим путь до каталога bin в конец 
+// файл до добавления пути
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+// !!! файл после добавления пути !!!
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/vadim/Program/cmake-3.25.0-rc2-linux-x86_64/bin"
+
+//-----------------------------------------------------------------------------------------------
+
+1. скачать сmake
+2. распаковать cmake
+3. перейтив распакованный каталог
+4. возможно попросит установить openssl
+        sudo apt update
+        sudo apt install openssl 
+        или
+        sudo apt-get install libssl-dev
+
+
+4. ввести: ./bootstrap && make && sudo make install
+
+
+
+//==================== Work =============================================
+
+Проверьте текущую версию с помощью cmake --version
+Удалите его с помощью sudo apt remove cmake
+Посетите https://cmake.org/download/ и загрузите последние бинарные файлы
+В моем случае cmake-3.6.2-Linux-x86_64.sh достаточно
+chmod +x /path/to/cmake-3.6.2-Linux-x86_64.sh (используйте здесь свое собственное местоположение, но chmod делает исполняемый файл сценария)
+sudo /path/to/cmake-3.6.2-Linux-x86_64.sh (вам нужно нажать y дважды)
+
+Скрипт устанавливается на /opt/cmake-3.6.2-Linux-x86_64, поэтому, чтобы получить cmake, сделайте символическую ссылку:
+
+sudo ln -s /opt/cmake-3.6.2-Linux-x86_64/bin/* /usr/local/bin
+
+Проверьте свои результаты с помощью cmake --version
+//==================== Work =============================================
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/cmake-3.22.0-rc2/cmake_3.22.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r cmake
+
+**********************************************************************
+
+

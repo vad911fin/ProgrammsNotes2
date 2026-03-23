@@ -1,0 +1,6 @@
+Компилятор GCC и флаги
+
+
+https://gcc.gnu.org/
+
+https://wiki.ubuntu.com/ToolChain/CompilerFlags

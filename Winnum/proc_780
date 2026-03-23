@@ -1,0 +1,126 @@
+ 97193 RegistrationMap.cpp:8 RegistrationMap entered
+ 
+ 97202 HeadServer.cpp:98 HeadServer is starting...
+ 
+ 
+ 
+ 97203 ProcessManager.cpp:207 <storage_creatorResult3Types0> waits its lock
+ 97203 ProcessManager.cpp:209] <storage_creatorResult3Types0> has got its lock
+ 
+ 97206 ProcessTracker.cpp:196] OutputRoutine is started
+ 
+ 97204 ProcessTracker.cpp:117] child //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//creatorResult3Types started,pid 97205
+ 
+ 97203 ProcessManager.cpp:212] <storage_creatorResult3Types0> has been run
+ 
+ 
+ 97210 ProcessManager.cpp:207] <datasender_to_Winnum_Postgresql0> waits its lock
+ 
+ 
+ 97205 creatorResult3Types
+ from process 97205 creatorResult3Types, make ringbuffer
+ 
+ 97197 LocalSoA.cpp:91   CreateObjectLocalSoA(uuid c0b4125b-f759-4b12-80bd-d58d856c91e0)
+ 
+ 97198 RingBufferManager.cpp:30] Incoming request to create ring buffer "RBName" from process id "97205" with reallocation option=false
+ 
+ 
+  97206 ProcessTracker.cpp:226] from process 97205, output: point control 1
+  
+                                 Creator make fake date for Resulr_mandrel
+                                 .....
+97202 ProcessManager.cpp:205] Run <datasender_to_Winnum_Postgresql1>            
+                                 
+                                 
+97219 ProcessManager.cpp:207] <datasender_to_Winnum_Postgresql1> waits its lock
+97210 ProcessManager.cpp:209] <datasender_to_Winnum_Postgresql0> has got its lock
+97221 ProcessTracker.cpp:117] child //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql started,pid 97222               
+                                 
+97223 ProcessTracker.cpp:196] OutputRoutine is started                                 
+                                 
+97210 ProcessManager.cpp:212] <datasender_to_Winnum_Postgresql0> has been run
+97219 ProcessManager.cpp:209] <datasender_to_Winnum_Postgresql1> has got its lock                                 
+                                 
+97202 ProcessManager.cpp:358] Process graph has been launched                                 
+97202 HeadServer.cpp:109] HeadServer has started                                 
+97227 ProcessManager.cpp:239] Supervisor activated                                 
+
+97222 registering ImplRegistratorStatic for uid {c0b4125b-f759-4b12-80bd-d58d856c91e0}
+97222 output: Exiting by event tmk::infrastructure::state::InitializingEvent
+97222 output: [datasender Winnum DB] :  you choose send to DB
+
+
+
+97197 LocalSoA.cpp:91] void* tmk::remoting::LocalSoA::CreateObjectLocalSoA(boost::uuids::uuid) uuid c0b4125b-f759-4b12-80bd-d58d856c91e0 handle 0x7f22b4001960 use count after 2
+
+97197 LocalSoA.cpp:104] void* tmk::remoting::LocalSoA::CreateObjectLocalSoA(boost::uuids::uuid) adding or addreffing binder for object 0x7f22b4001960 id c0b4125b-f759-4b12-80bd-d58d856c91e0
+
+
+97223 ProcessTracker.cpp:226] from process 97222, output: tmk::remoting::CallableImpl::CallableImpl(tmk::remoting::CallableImpl&&) pClient 0x7fe814000b70 handle 0x7f22b4001960
+
+
+
+97197 RingBufferManager.cpp:30] Incoming request to create ring buffer "RBName" from process id "97222" with reallocation option=false
+97223 ProcessTracker.cpp:226] from process 97222, output: [datasender_toWinnum_Postgresql]: start block ringbuffer.... mode : Mode DB_RB
+97197 RingBufferManager.cpp:60] Ring buffer "RBName" already exists with segment "segment_0" and therefore won't reconstructed
+97197 RingBufferManager.cpp:32] Incoming request to create ring buffer "RBName" from process id "97222" with reallocation option=false passed,segment "segment_0"
+97223 ProcessTracker.cpp:226] from process 97222, output: Reader: opening the queue RBName_new_readers
+97223 ProcessTracker.cpp:226] from process 97222, output: Reader: opened the queue RBName_new_readers
+97217 RingBuffer.h:269] ["RBName"]Queue for new readers received a message: 417567937336418
+
+
+from process 97222, output: opened ringbuffer reader for ringbuffer "RBName" with segment "segment_0"
+97223 ProcessTracker.cpp:226] from process 97222, output: [datasender_toWinnum_Postgresql]: We will work with DB Postgresql get object from ringbuffer
+
+
+
+
+
+97225, output: registering ImplRegistratorStatic for uid {c0b4125b-f759-4b12-80bd-d58d856c91e0}
+...                                 
+from process 97225, output: Entering by event boost::msm::back::state_machine<tmk::infrastructure::state::SM>::InitEvent    
+
+from process 97225, output: [Datasender in func FillOption]: will use RBname: 
+97226 ProcessTracker.cpp:226] from process 97225, output: [datasender Winnum DB] :  you choose send to Winnum
+97226 ProcessTracker.cpp:226] from process 97225, output: [datasender_toWinnum_Postgresql]: We will work with WINNUM get object from ringbuffer                             
+                                 
+97226 ProcessTracker.cpp:226] from process 97225, output: [fabricWriterWinnum] create fabric Winnum() [start]
+97226 ProcessTracker.cpp:226] from process 97225, output: Winnum work mode: we work in non secure, unauthorized mode
+97226 ProcessTracker.cpp:226] from process 97225, output: Entering by event tmk::infrastructure::state::InitializingEvent
+97226 ProcessTracker.cpp:226] from process 97225, output: Exiting by event tmk::infrastructure::state::StartingEvent
+97226 ProcessTracker.cpp:226] from process 97225, output: [datasender_toWinnum_Postgresql]: Starting....
+97226 ProcessTracker.cpp:226] from process 97225, output: Entering by event tmk::infrastructure::state::StartingEvent
+97226 ProcessTracker.cpp:226] from process 97225, output: [datasender_toWinnum_Postgresql]: start block ringbuffer[0]....
+97198 LocalSoA.cpp:91] void* tmk::remoting::LocalSoA::CreateObjectLocalSoA(boost::uuids::uuid) uuid c0b4125b-f759-4b12-80bd-d58d856c91e0 handle 0x7f22b40134f0 use count after 2
+97198 LocalSoA.cpp:104] void* tmk::remoting::LocalSoA::CreateObjectLocalSoA(boost::uuids::uuid) adding or addreffing binder for object 0x7f22b40134f0 id c0b4125b-f759-4b12-80bd-d58d856c91e0
+97226 ProcessTracker.cpp:226] from process 97225, output: tmk::remoting::CallableImpl::CallableImpl(tmk::remoting::CallableImpl&&) pClient 0x7feb30000b70 handle 0x7f22b40134f0
+97226 ProcessTracker.cpp:226] from process 97225, output: [datasender_toWinnum_Postgresql]: start block ringbuffer.... mode : Mode WINNUM_RB
+97198 RingBufferManager.cpp:30] Incoming request to create ring buffer "RBName" from process id "97225" with reallocation option=false
+97198 RingBufferManager.cpp:60] Ring buffer "RBName" already exists with segment "segment_0" and therefore won't reconstructed
+97198 RingBufferManager.cpp:32] Incoming request to create ring buffer "RBName" from process id "97225" with reallocation option=false passed,segment "segment_0"
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: opening the queue RBName_new_readers
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: opened the queue RBName_new_readers
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: Creating semaphore RBName_sem_97225_2626936892
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: Created semaphore RBName_sem_97225_2626936892
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: Waiting for semaphore
+97217 RingBuffer.h:269] ["RBName"]Queue for new readers received a message: 417580822290492
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: Semaphore is ready
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: opening the queue RBName_reader_97225_2626936892
+97226 ProcessTracker.cpp:226] from process 97225, output: Reader: opened the queue
+97226 ProcessTracker.cpp:226] from process 97225, output: opened ringbuffer reader for ringbuffer "RBName" with segment "segment_0"
+97223 ProcessTracker.cpp:226] from process 97222, output: 
+97223 ProcessTracker.cpp:226] from process 97222, output: type (PIPE, MANDREL, BILLETS) of object is : MANDREL
+97223 ProcessTracker.cpp:226] from process 97222, output: 
+97223 ProcessTracker.cpp:226] from process 97222, output: type (PIPE, MANDREL, BILLETS) of object is : MANDREL
+97206 ProcessTracker.cpp:226] from process 97205, output: point control 2                                 
+97206 ProcessTracker.cpp:226] from process 97205, output: Set condition:     create Resul_mandrel ...
+
+
+
+//--- Objects [1]---
+97222 [datasender_toWinnum_Postgresql DB]
+97225   [datasender_toWinnum_Postgresql Winnum]
+//--- Objects [2]---                                 
+                                 
+                                 
+                                 

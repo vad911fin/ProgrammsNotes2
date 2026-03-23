@@ -1,0 +1,22 @@
+// библиотека PQXX и PQ скорее всего уже стоит в Ubuntu, проверим что нужный библиотеки уже утановлены
+
+
+sudo apt-get install libpqxx-dev
+sudo apt-get install libpq-dev
+
+
+
+// посмотреть список установленных пакетов можно получить так:
+dpkg -l
+
+// А список файлов пакета так:
+dpkg -L <package_name>
+
+
+// смотрим файлы где установлена библиотека libpqxx-dev
+dpkg -L libpqxx-dev
+
+
+/usr/include/pqxx
+/usr/lib/x86_64-linux-gnu/libpqxx.a
+

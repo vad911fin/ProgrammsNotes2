@@ -1,0 +1,186 @@
+// -- инструкция
+https://www.tensorflow.org/install/pip?hl=en
+
+
+//-- Скачать и установить
+curl https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh
+
+
+
+//-- 3. Create a conda environment
+//-- Create a new conda environment named tf with the following command.
+
+conda create --name tf python=3.9
+conda create --name tf python=3.10
+//--- You can deactivate and activate it with the following commands.
+
+// conda deactivate
+conda activate tf
+
+
+// --- If you'd prefer that conda's base environment not be activated on startup, 
+// --- set the auto_activate_base parameter to false: 
+
+conda config --set auto_activate_base false
+// ---
+
+// -- 4. GPU setup
+// --You can skip this section if you only run TensorFlow on the CPU.
+// --First install the NVIDIA GPU driver if you have not. You can use the following command to verify it is installed.
+
+nvidia-smi
+
+// -- Then install CUDA and cuDNN with conda.
+
+conda install -c conda-forge cudatoolkit=11.7 cudnn=8.1.0
+// -- Configure the system paths. You can do it with following command everytime your start a new terminal after activating your conda environment.
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CONDA_PREFIX/lib/
+// --For your convenience it is recommended that you automate it with the following commands. The system paths will be automatically configured when you activate this // conda environment.
+
+
+mkdir -p $CONDA_PREFIX/etc/conda/activate.d
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$CONDA_PREFIX/lib/' > $CONDA_PREFIX/etc/conda/activate.d/env_vars.sh
+
+
+// --- Посмотреть какие модули установлены в conda
+
+conda list
+
+
+// ---  Удалить модули ---
+conda remove name_of_module
+
+sample
+conda remove cudatoolkit
+
+// --- Очистить старые модули ---
+
+conda clean --all
+
+
+// --- посмотреть conda environment
+
+
+conda info --envs
+
+
+//-- Delete a conda environment
+
+   conda remove --name myenv --all
+   
+  example:    conda remove --name tf --all
+  
+  // --- logs 
+  
+  done
+Requirement already satisfied: tensorflow in ./.local/lib/python3.10/site-packages (2.11.0)
+Requirement already satisfied: packaging in ./.local/lib/python3.10/site-packages (from tensorflow) (21.3)
+Requirement already satisfied: six>=1.12.0 in ./miniconda3/lib/python3.10/site-packages (from tensorflow) (1.16.0)
+Requirement already satisfied: astunparse>=1.6.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (1.6.3)
+Requirement already satisfied: setuptools in ./miniconda3/lib/python3.10/site-packages (from tensorflow) (65.5.0)
+Requirement already satisfied: absl-py>=1.0.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (1.4.0)
+Requirement already satisfied: google-pasta>=0.1.1 in ./.local/lib/python3.10/site-packages (from tensorflow) (0.2.0)
+Requirement already satisfied: flatbuffers>=2.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (23.1.4)
+Requirement already satisfied: opt-einsum>=2.3.2 in ./.local/lib/python3.10/site-packages (from tensorflow) (3.3.0)
+Requirement already satisfied: numpy>=1.20 in ./miniconda3/lib/python3.10/site-packages (from tensorflow) (1.24.1)
+Requirement already satisfied: tensorflow-io-gcs-filesystem>=0.23.1 in ./.local/lib/python3.10/site-packages (from tensorflow) (0.29.0)
+Requirement already satisfied: h5py>=2.9.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (3.7.0)
+Requirement already satisfied: libclang>=13.0.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (15.0.6.1)
+Requirement already satisfied: gast<=0.4.0,>=0.2.1 in ./.local/lib/python3.10/site-packages (from tensorflow) (0.4.0)
+Requirement already satisfied: tensorboard<2.12,>=2.11 in ./.local/lib/python3.10/site-packages (from tensorflow) (2.11.2)
+Requirement already satisfied: tensorflow-estimator<2.12,>=2.11.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (2.11.0)
+Requirement already satisfied: keras<2.12,>=2.11.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (2.11.0)
+Requirement already satisfied: grpcio<2.0,>=1.24.3 in ./.local/lib/python3.10/site-packages (from tensorflow) (1.51.1)
+Requirement already satisfied: protobuf<3.20,>=3.9.2 in ./miniconda3/lib/python3.10/site-packages (from tensorflow) (3.19.6)
+Requirement already satisfied: wrapt>=1.11.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (1.14.1)
+Requirement already satisfied: typing-extensions>=3.6.6 in ./.local/lib/python3.10/site-packages (from tensorflow) (4.4.0)
+Requirement already satisfied: termcolor>=1.1.0 in ./.local/lib/python3.10/site-packages (from tensorflow) (2.2.0)
+Requirement already satisfied: wheel<1.0,>=0.23.0 in ./miniconda3/lib/python3.10/site-packages (from astunparse>=1.6.0->tensorflow) (0.37.1)
+Requirement already satisfied: tensorboard-plugin-wit>=1.6.0 in ./.local/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (1.8.1)
+Requirement already satisfied: requests<3,>=2.21.0 in ./miniconda3/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (2.28.1)
+Requirement already satisfied: google-auth<3,>=1.6.3 in ./.local/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (2.16.0)
+Requirement already satisfied: werkzeug>=1.0.1 in ./.local/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (2.2.2)
+Requirement already satisfied: markdown>=2.6.8 in ./miniconda3/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (3.4.1)
+Requirement already satisfied: google-auth-oauthlib<0.5,>=0.4.1 in ./.local/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (0.4.6)
+Requirement already satisfied: tensorboard-data-server<0.7.0,>=0.6.0 in ./.local/lib/python3.10/site-packages (from tensorboard<2.12,>=2.11->tensorflow) (0.6.1)
+Requirement already satisfied: pyparsing!=3.0.5,>=2.0.2 in ./miniconda3/lib/python3.10/site-packages (from packaging->tensorflow) (3.0.9)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in ./miniconda3/lib/python3.10/site-packages (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow) (0.2.8)
+Requirement already satisfied: rsa<5,>=3.1.4 in ./.local/lib/python3.10/site-packages (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow) (4.9)
+Requirement already satisfied: cachetools<6.0,>=2.0.0 in ./.local/lib/python3.10/site-packages (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow) (5.2.1)
+Requirement already satisfied: requests-oauthlib>=0.7.0 in ./.local/lib/python3.10/site-packages (from google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow) (1.3.1)
+Requirement already satisfied: idna<4,>=2.5 in ./miniconda3/lib/python3.10/site-packages (from requests<3,>=2.21.0->tensorboard<2.12,>=2.11->tensorflow) (3.4)
+Requirement already satisfied: charset-normalizer<3,>=2 in ./miniconda3/lib/python3.10/site-packages (from requests<3,>=2.21.0->tensorboard<2.12,>=2.11->tensorflow) (2.0.4)
+Requirement already satisfied: certifi>=2017.4.17 in ./miniconda3/lib/python3.10/site-packages (from requests<3,>=2.21.0->tensorboard<2.12,>=2.11->tensorflow) (2022.12.7)
+Requirement already satisfied: urllib3<1.27,>=1.21.1 in ./miniconda3/lib/python3.10/site-packages (from requests<3,>=2.21.0->tensorboard<2.12,>=2.11->tensorflow) (1.26.13)
+Requirement already satisfied: MarkupSafe>=2.1.1 in ./.local/lib/python3.10/site-packages (from werkzeug>=1.0.1->tensorboard<2.12,>=2.11->tensorflow) (2.1.1)
+Requirement already satisfied: pyasn1<0.5.0,>=0.4.6 in ./miniconda3/lib/python3.10/site-packages (from pyasn1-modules>=0.2.1->google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow) (0.4.8)
+Requirement already satisfied: oauthlib>=3.0.0 in ./miniconda3/lib/python3.10/site-packages (from requests-oauthlib>=0.7.0->google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow) (3.2.2)
+2023-01-15 17:52:00.249212: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: :/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/envs/tf/lib/:/home/vadim/miniconda3/envs/tf/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/
+2023-01-15 17:52:00.249372: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: :/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/envs/tf/lib/:/home/vadim/miniconda3/envs/tf/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/:/home/vadim/miniconda3/lib/
+2023-01-15 17:52:00.249388: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+2023-01-15 17:52:01.492176: I tensorflow/compiler/xla/stream_executor/cuda/cuda_gpu_executor.cc:981] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2023-01-15 17:52:01.561636: I tensorflow/compiler/xla/stream_executor/cuda/cuda_gpu_executor.cc:981] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2023-01-15 17:52:01.561968: I tensorflow/compiler/xla/stream_executor/cuda/cuda_gpu_executor.cc:981] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+
+  
+  
+// --- fix error---
+Could not load dynamic library 'libnvinfer.so.7'
+Could not load dynamic library 'libnvinfer_plugin.so.7'
+
+https://forums.developer.nvidia.com/t/could-not-load-dynamic-library-libnvinfer-so-7/231606/2
+https://stackoverflow.com/questions/74956134/could-not-load-dynamic-library-libnvinfer-so-7
+https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/5926
+  
+ Hi, first install TensorRT (download here 1,4 тыс.), then copy file libnvinfer_plugin.so.8 or libnvinfer_plugin.so which in the TensorRT lib path to libnvinfer_plugin.so.7, it works good for me.
+
+
+// --- steps for fix 
+
+Solution: follow the steps listed here https://github.com/tensorflow/tensorflow/issues/57679#issuecomment-1249197802.
+
+Add the following to ~/.bashrc (for the conda envs as described in my scenario):
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/miniconda3/lib/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/miniconda3/lib/python3.8/site-packages/tensorrt/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/miniconda3/envs/tf/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/miniconda3/envs/tf/lib/python3.9/si
+
+
+
+
+
+
+//---Ошибка с root python
+// запрос yandex: установщик python не имеет доступ к модулям тк он использует root
+
+Очень поздний ответ, но у меня была такая же проблема. Только что нашел решение. Вы должны быть root, чтобы запустить эту программу! Однако "Ошибка" связана с тем, как вы установили библиотеку клавиатуры...
+
+Убедитесь, что при установке библиотеки клавиатур вы выполнили:
+
+sudo pip3 установить клавиатуру
+
+Я не делал sudo и в первый раз установил его. Итак, что произошло, так это:
+
+1) вы пытаетесь запустить программу, не будучи root
+
+библиотека существует, но вы не являетесь root, поэтому у вас возникает проблема
+2) вы пытаетесь запустить программу от имени root
+
+Но pip3 не устанавливал его для пользователя root, поэтому вы получаете сообщение "клавиатура не распознана".
+надеюсь, это помогло.
+
+
+https://translated.turbopages.org/proxy_u/en-ru.ru.4052cb15-63c43d8e-fdeea7c3-74722d776562/https/stackoverflow.com/questions/48796147/import-error-you-must-be-root
+
+
+
+// ---  Решение некоторых вопросов по python ---
+https://digitology.tech/docs/python_3/installing/index.html
+
+
+
+

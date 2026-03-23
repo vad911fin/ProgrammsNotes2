@@ -1,0 +1,63 @@
+// проверить поддерживает ли MKL твою версию ubuntu см: 
+https://www.intel.com/content/www/us/en/developer/articles/system-requirements/intel-oneapi-base-toolkit-system-requirements.html
+
+// на данный момент MKL не поддерживает Ubuntu 21.04, только 20.04
+
+Установка MKL
+https://www.youtube.com/watch?v=AjZmK6MDkP0
+
+https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top/installation/install-using-package-managers/apt.html
+
+
+//----------------------------------------------------------------------------
+# use wget to fetch the Intel repository public key
+cd /tmp
+wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+// screen show: 
+--2021-11-02 19:37:37--  https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+Resolving apt.repos.intel.com (apt.repos.intel.com)... 104.66.123.210, 2a02:2d8:3:9a9::4b23, 2a02:2d8:3:9a4::4b23
+Connecting to apt.repos.intel.com (apt.repos.intel.com)|104.66.123.210|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3796 (3,7K) [binary/octet-stream]
+Saving to: ‘GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB’
+
+GPG-PUB-KEY-INTEL-S 100%[===================>]   3,71K  --.-KB/s    in 0s      
+
+2021-11-02 19:37:38 (27,5 MB/s) - ‘GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB’ saved [3796/3796]
+
+# add to your apt sources keyring so that archives signed with this key will be trusted.
+sudo apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+
+# remove the public key
+rm GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+
+
+#Configure the APT client to use Intel’s repository:
+echo "deb https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list
+
+
+# Get the name of the toolkit package that you need to install using the list of Intel oneAPI # packages. Write down or copy your package name for future reference.
+
+#
+sudo apt install <package_name> где where <package_name> = intel-basekit и т д:
+
+sudo apt install intel-basekit
+sudo apt install intel-hpckit
+sudo apt install intel-iotkit
+sudo apt install intel-dlfdkit
+sudo apt install intel-aikit
+sudo apt install intel-renderkit
+
+
+sudo apt install intel-oneapi-intelfpgadpcpp-a10gx-s10sx-quartus
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus19.4
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus20.2
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus20.3
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus20.4
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus21.1
+sudo apt install intel-oneapi-intelfpgadpcpp-custom-platforms-quartus21.2
+
+
+
+
+

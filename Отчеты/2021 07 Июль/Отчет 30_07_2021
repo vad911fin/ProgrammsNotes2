@@ -1,0 +1,31 @@
+ 
+Все задачи на текущий момент:
+
+TMKDCL-378 Шаблоны для использования libstorage
+TMKDCL-379 Тесты на библиотеку libstorage c шаблонами
+TMKDCL-246 Тесты для middle блока записи в БД в засисимости от типа системы
+TMKDCL-371 Переезд в новый репозиторий
+        
+      
+
+
+
+Отчет по спринту:
+
+Список задач, решенных в ходе спринта и основные результаты по каждой задаче
+TMKDCL-378 Шаблоны для использования libstorage
+TMKDCL-379 Тесты на библиотеку libstorage c шаблонами  
+TMKDCL-371 Переезд в новый репозиторий
+
+тип ObjectDescriptor и FrameDataSet задаются в зависимости от типа хранимых данных, 
+для pipe   : ObjectDescriptor<FrameDataSet_pipe>    и FrameDataSet<FrameDataSet_pipe>
+для mandrel: ObjectDescriptor<FrameDataSet_mandrel> и FrameDataSet<FrameDataSet_mandrel>
+для billet : ObjectDescriptor<FrameDataSet_billet>  и FrameDataSet<FrameDataSet_billet>
+
+скорее всего это заденет код использующий libstorage, придется инстанцировать ObjectDescriptor<FRAMEDATA_TYPE>
+
+Список нерешенных задач
+TMKDCL-246 Тесты для middle блока записи в БД в засисимости от типа системы (выполнено на 60%)
+
+Список выясненных проблем при решении задач
+

@@ -1,0 +1,145 @@
+
+//----- делать ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+(+)- 685  - залить  v2/demo    
+посмотреть как в 738
+в 749 олег сделал для serverImageCapture
+  723 - datasender при завершении ловит сегфолт в 100% случаев
+
+  736 - множественные точки измерений
+
+// --- для скачивания библиотек, которые оформлены как субмодули нашего проекта делаем следующее: ---
+
+1. Зайти в гланую корневую папку проекта cd TMK-DCL2
+git submodule init
+git submodule update
+
+// --- в субмодуле colmap перейти на ветку: git checkout TMKDCL-512_oleg_dev ---
+git checkout TMKDCL-512_oleg_dev 
+
+// --- в субмодуле  rpclib перейти на ветку:  TMKDCL-758_enums_marshalling ---
+git checkout TMKDCL-758_enums_marshalling 
+
+//---------------------------------------------------------------------------------
+
+
+PEvent(bool manualReset,bool initialState);
+
+PEvent(bool manualReset,bool initialState) :_event(neosmart::CreateEvent(manualReset, initialState ))  {}
+
+PEvent создает объект neosmart   neosmart_event_t CreateEvent(bool manualReset = false, bool initialState = false);
+
+
+struct neosmart_event_t_ 
+{
+        pthread_cond_t    CVariable;
+        pthread_mutex_t   Mutex;
+        bool              AutoReset;
+        std::atomic<bool> State;
+     #ifdef WFMO
+        std::deque<neosmart_wfmo_info_t_> RegisteredWaits;
+     #endif
+};
+
+
+// A neosmart_wfmo_info_t object is registered with each event waited on in a WFMO
+// This reference to neosmart_wfmo_t_ is how the event knows whom to notify when triggered
+struct neosmart_wfmo_info_t_
+{
+        neosmart_wfmo_t Waiter;
+        int WaitIndex;
+};
+
+
+// Each call to WaitForMultipleObjects initializes a neosmart_wfmo_t object which tracks
+// the progress of the caller's multi-object wait and dispatches responses accordingly.
+// One neosmart_wfmo_t struct is shared for all events in a single WFMO call
+struct neosmart_wfmo_t_
+{
+        pthread_mutex_t  Mutex;
+        pthread_cond_t   CVariable;
+        std::atomic<int> RefCount;
+        union 
+        {
+            int FiredEvent; // WFSO
+            int EventsLeft; // WFMO
+        } Status;
+        
+        bool WaitAll;
+        std::atomic<bool> StillWaiting;
+
+        void Destroy()
+        {
+            pthread_mutex_destroy(&Mutex);
+            pthread_cond_destroy(&CVariable);
+        }
+};
+typedef neosmart_wfmo_t_ *neosmart_wfmo_t;
+
+
+
+
+
+// ... some new includes ...
+#include <libinfrastructure/state_tracking/StateTracker.h>
+#include <libinfrastructure/channel_manager/OutputRBHolder.h>
+
+#include <pevents/pevent_wrapper.h>
+#include <boost/smart_ptr.hpp>
+#include <future>
+#include <condition_variable>
+#include <boost/interprocess/shared_memory_object.hpp> // for work with shared_memory_object
+#include <boost/interprocess/mapped_region.hpp>
+
+//-------------------------------
+
+INITLOGGER
+ // ...  prepare configSetting ... 
+PEvent interruptedEvent(true,false);
+{
+    state::StateTracker tracker;
+    tracker.Configure().
+}
+
+
+
+
+
+//---------------
+книги:
+1. Программирование GPU при помощи Python и CUDA | Тоуманнен Бриан
+2. OpenCV и Java. Обработка изображений и компьютерное зрение | Прохоренок Николай Анатольевич
+3. Изучаем Python: программирование игр, визуализация данных, веб-приложения. 3-е изд. | Мэтиз Эрик
+4. Основы искусственного интеллекта в примерах на Python | Постолит Анатолий В.
+5. Swift. Основы разработки приложений под iOS, iPadOS и macOS. 6-е изд. дополненное и переработанное | Усов Василий Александрович
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

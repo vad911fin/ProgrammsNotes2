@@ -1,0 +1,19 @@
+Installing pip for Python2 for Ubuntu 21.04
+
+
+sudo add-apt-repository universe
+
+sudo apt update
+sudo apt install python2 -y
+
+
+curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
+or
+sudo snap install curl
+or
+sudo apt install curl 
+
+
+sudo python2 get-pip.py
+
+pip2 --version

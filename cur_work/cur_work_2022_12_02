@@ -1,0 +1,178 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                  (-)
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                               (-)
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда   (-)
+
+
+
+//------------------------------------------------------------------------------------------------------
+
+
+TMKDCL-883   Сделать Wrapper для stmt SQLite 
+
+
+git checkout -b v2/feature/TMKDCL-883_Wrapper_for_stmt_SQLite
+
+сделал wraper
+--- Sqlite_StmtWrap ---
+Sqlite_StmtWrap
+sqlite3_stmt*
+sqlite3_stmt *
+
+
+_vec_holder_stmt.at(_count
+
+//--- Commands for terminal ---
+
+./server_ImageCapture --ringbuf --config=config.json --configSection=serverImageCapture00 --work_mode=Standalone   
+./client_FakeCamera --ip_server=127.0.0.1 --port=30372 --path=/home/vadim/img_client00 --looping=object  --time=200 --portion=1 --height=2048 --width=2448 --pixelFormat=GRAY8 --cameraID=0 --client_name=factorycamera_0 --config=config.json --delay=1000
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json --work_mode=Standalone
+
+killall -s 9 server_ImageCapture
+
+
+// --- убить процесс по имени ---
+killall -s 9 server_ImageCapture
+killall -s 9 client_FakeCamera
+killall -s 9 saver_RawDataToSQLite_multiThread
+
+
+
+//--- commits ---
+TMKDCL-883 [Sqlite_StmtWrap] implement class Sqlite_StmtWrap for using instead stmt pointer of SQLite  sqlite3_stmt*
+TMKDCL-883 [Sqlite_StmtWrap] add 2 new stmt in SQLiteWriter: _pStmt_insertData_table_raw_frame_index and _pStmt_get_versionSQLiteDB
+TMKDCL-883 [Sqlite_StmtWrap] change on Sqlite_StmtWrap in Sqlite_Writer
+TMKDCL-883 [Sqlite_StmtWrap] change on Sqlite_StmtWrap in Sqlite_Reader
+TMKDCL-883 [Sqlite_StmtWrap] work not properly, Saver broken after 1014 files db
+TMKDCL-883 [Sqlite_StmtWrap] move all statements in std::vector<Sqlite_StmtWrap> _vec_holder_stmt
+TMKDCL-883 [Sqlite_StmtWrap] (work ver) debug info
+TMKDCL-883 [Sqlite_StmtWrap] (work ver) del some comments 
+TMKDCL-883 [Sqlite_StmtWrap] SQLiteReader use all statements from container std::vector<Sqlite_StmtWrap> _vec_holder_stmt
+
+TMKDCL-883fix [Sqlite_StmtWrap]
+
+// --- SQLite_Reader
+ 1    make_get_blob_by_frame_id_withCameraID( _pStmt_get_blob_by_frame_id_withCameraID);                                         +    _pStmt_get_blob_by_frame_id_withCameraID
+ 2    make_get_blob_withCameraID(_pStmt_get_blob_withCameraID);                                                                  +    _pStmt_get_blob_withCameraID
+ 3    make_get_blob_by_data_id_withRecordsRange(_pStmt_get_blob_by_data_id_withRecordsRange);                                    +    _pStmt_get_blob_by_data_id_withRecordsRange
+ 4    make_get_blob_all_records(_pStmt_get_blob_all_records);                                                                    +    _pStmt_get_blob_all_records
+ 5    make_stmt_read_tab_version(_pStmt_read_tab_version, name_table_version);                                                   +    _pStmt_read_tab_version
+ 6    make_stmt_readBlob(_pStmt_readBlob, name_table_data);                                                                      +    _pStmt_readBlob
+ 7    make_stmt_read_table_service(_pStmt_read_table_service, name_table_service);                                               +    _pStmt_read_table_service
+ 8    make_stmt_read_all_table_service(_pStmt_read_all_table_service, name_table_service);                                       +    _pStmt_read_all_table_service
+ 9    make_stmt_read_table_service_byCameraID( _pStmt_read_table_service_byCameraID, name_table_service /*,  _cameraID*/);       +    _pStmt_read_table_service_byCameraID    
+10    make_stmt_read_list_record_id(_pStmt_read_list_record_id_by_frame_id, name_table_raw_frame_index);                         +    _pStmt_read_list_record_id_by_frame_id
+11    make_stmt_read_table_raw_frame_index(_pStmt_read_table_raw_frame_index, name_table_raw_frame_index);                       +    _pStmt_read_table_raw_frame_index
+12    make_pstmt_read_list_record_id_by_data_id(_pStmt_read_list_record_id_by_data_id, name_table_raw_frame_index);              +    _pStmt_read_list_record_id_by_data_id
+13    make_pStmt_get_unique_cameraID(_pStmt_get_unique_cameraID, name_table_raw_frame_index);                                    +    _pStmt_get_unique_cameraID
+14    make_stmt_get_max_numrecord(_pStmt_get_max_numrecord, tab_name);                                                           +    _pStmt_get_max_numrecord
+15    make_stmt_get_min_numrecord(_pStmt_get_min_numrecord, tab_name);                                                           +    _pStmt_get_min_numrecord
+16    make_stmt_get_versionSQLiteDB(_pStmt_get_versionSQLiteDB);                                                                 +    _pStmt_get_versionSQLiteDB
+//-----------------------------------------------------------------
+// --- SQLite_Writer  (new stmt: _pStmt_insertData_table_raw_frame_index, _pStmt_get_versionSQLiteDB  )
+    
+01    make_stmt_get_max_numrecord(_pStmt_get_max_numrecord, table_name);                                                         +    _pStmt_get_max_numrecord                    +
+02    make_stmt_get_min_numrecord(_pStmt_get_min_numrecord, table_name);                                                         +    _pStmt_get_min_numrecord                    +
+03    make_stmt_insertData_table_raw_frame_index(_pStmt_insertData_table_raw_frame_index, table_name);                           -    _pStmt_insertData_table_raw_frame_index     +
+04    make_stmt_delete_record_tabVersion(_pStmt_delete_record_tabVersion, table_name_version);                                   +    _pStmt_delete_record_tabVersion             +
+05    make_stmt_insertData_tab_version(_pStmt_insertData_tab_version, table_name_version);                                       +    _pStmt_insertData_tab_version               +         
+06    make_stmt_read_tab_version(_pStmt_read_tab_version, table_name_version);                                                   +    _pStmt_read_tab_version                     +
+07    make_stmt_insertData_tab_service(_pStmt_insertData_tab_service, table_name_service);                                       +    _pStmt_insertData_tab_service               +       
+08    make_stmt_load_tableService(_pStmt_load_tableService, table_name_service);                                                 +    _pStmt_load_tableService                    +
+09    make_stmt_readBlob(_pStmt_readBlob, table_name_data);                                                                      +    _pStmt_readBlob                             +
+10    make_stmt_read_list_record_id(_pStmt_read_list_record_id, table_name_data);                                                +    _pStmt_read_list_record_id                  +
+11    make_stmt_write_blob(_pStmt_write_blob, table_name_data);                                                                  +    _pStmt_write_blob
+12    make_stmt_get_versionSQLiteDB(_pStmt_get_versionSQLiteDB);                                                                 -    _pStmt_get_versionSQLiteDB
+
+fix in SQLiteWriter
+//--------------------------------------------------------------------------------------------------
+
+Работаю с веткой:
+
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                  (-)
+
+
+git checkout -b v2/feature/TMKDCL-764_what_wrong_with_JXRGlue_c_in_libjpegXR
+
+
+//--- Pull request test ---
+-- второй коммит - добавил уничтожение 2 забытых стейтментов, Saver работает не останавливается на 1024 файле  базы данных (работает по старому варианту, стейтменты пока не находятся внутри wrapper'a)
+-- добавил обертку Sqlite_StmtWrap для sqlite3_stmt*
+-- изменил SQLiteReader, SQLiteWriter
+-- statements храню в векторе _vec_holder_stmt, удаление _vec_holder_stmt.clear()
+
+
+
+
+
+//---
+
+проверка получения картинок из базы данных
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --same_settings --file_extension=png --path_toDB="/home/vadim/datasets/billets_2022-09-14_14_47_4.359581_0.db"
+
+__PRETTY_FUNCTION__
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

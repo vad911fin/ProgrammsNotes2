@@ -1,0 +1,55 @@
+Установка Ceres, сайт:
+http://ceres-solver.org/installation.html#dependencies
+
+
+
+// скопировать источники в каталог с исходниками
+git clone https://ceres-solver.googlesource.com/ceres-solver
+
+
+// установка зависимостей
+# CMake
+sudo apt-get install cmake
+# google-glog + gflags
+sudo apt-get install libgflags-dev
+sudo apt-get install libgoogle-glog-dev
+# BLAS & LAPACK
+sudo apt-get install libatlas-base-dev
+# Eigen3
+sudo apt-get install libeigen3-dev
+# SuiteSparse and CXSparse (optional)
+sudo apt-get install libsuitesparse-dev
+
+
+не мог определить nvcc --version
+export PATH=$PATH:/usr/local/cuda/bin
+
+
+// устанвока библиотеки
+tar zxf ceres-solver-2.0.0.tar.gz
+mkdir ceres-bin
+cd ceres-bn
+cmake ../ceres-solver
+make -j3
+make test
+# Optionally install Ceres, it can also be exported using CMake which
+# allows Ceres to be used without requiring installation, see the documentation
+# for the EXPORT_BUILD_DIR option for more information.
+
+sudo checkinstall
+# make install # лучше так не делать а использовать checkinstall
+
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/Ceres/ceres-build/libceres_2.0.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libceres
+
+**********************************************************************
+

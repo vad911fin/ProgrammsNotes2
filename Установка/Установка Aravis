@@ -1,0 +1,37 @@
+Установка библиотеки Aravis
+
+
+
+скачать и распаковать дистрибутив Aravis: 
+https://github.com/AravisProject/aravis/releases
+git clone https://github.com/AravisProject/aravis
+ 
+ 
+
+
+
+ 
+становить зависимую библиотеку: 
+sudo apt-get install libxml2-dev
+sudo apt-get install libusb-1.0
+sudo apt install gobject-introspection
+
+для установки glib-2.0
+sudo apt-get install libperl-dev
+sudo apt-get install libgtk2.0-dev
+
+
+Далее установка Aravis
+```
+sudo apt install meson
+meson build              // надо найти каталог где находится файл meson.build, оттуда запускаем meson build  
+cd build
+ninja                    // надо найти каталог где находится файл ninja.build, оттуда запускаем ninja
+ninja install
+sudo ldconfig
+```
+or 
+ meson setup build && cd build
+ meson compile
+ meson test
+ sudo ldconfig

@@ -1,0 +1,103 @@
+-- список инструментов для сборки tensorflow
+-- https://www.tensorflow.org/install/source?hl=ru#gpu
+
+Версия	   версия        Python	       Компилятор	Инструменты сборки	cuDNN	CUDA       TensorRT
+тензорный поток-2.11.0	3,7-3,10	ССЗ 9.3.1	Базель 5.3.0	        8.1	11.2		
+тензорный поток-2.10.0	3,7-3,10	ССЗ 9.3.1	Базель 5.1.1		8.1	11.2		
+тензорный поток-2.9.0	3,7-3,10	ССЗ 9.3.1	Базель 5.0.0		8.1	11.2		
+тензорный поток-2.8.0	3,7-3,10	ССЗ 7.3.1	Базель 4.2.1		8.1	11.2		
+тензорный поток-2.7.0	3,7-3,9		ССЗ 7.3.1	Базель 3.7.2		8.1	11.2		
+тензорный поток-2.6.0	3,6-3,9		ССЗ 7.3.1	Базель 3.7.2		8.1	11.2		
+тензорный поток-2.5.0	3,6-3,9		ССЗ 7.3.1	Базель 3.7.2		8.1	11.2		
+
+
+-- info about install:
+-- http://basilisk.fr/src/INSTALL
+
+
+
+sudo apt install darcs flex bison make gawk
+darcs get http://basilisk.fr/basilisk
+
+cd basilisk
+darcs pull
+
+make -k clean
+make -k
+make
+
+//--------------------
+// !!! Work
+//--------------------
+// -- to build baser from src
+https://github.com/bazelbuild/bazel/blob/master/site/en/install/compile-source.md
+
+sudo apt install bazel-bootstrap
+bazel build //src:bazel-dev
+
+// -- NPM and bazel-bootstrap
+sudo apt install npm
+sudo dpkg -P bazel-bootstrap
+
+
+sudo npm install -g @bazel/bazelisk
+//--
+// --here release: 4.0.0
+
+-- download bazel-4.0.0-dist.zip
+  https://releases.bazel.build/4.0.0/release/bazel-4.0.0-dist.zip
+  
+-- unzip in folder  
+-- now execut in this filder command :
+ env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
+ 
+//-- 
+java -version
+sudo update-alternatives --config java
+
+//-- 
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+
+bazel clean
+bazel build //:ProjectRunner
+
+sudo apt install  maven
+//----
+sudo npm install -g @bazel/bazelisk
+
+
+
+
+//---
+ln -s source softlink
+
+ln -s python3 python
+
+
+ln source hardlink
+ln python3 python
+
+
+
+
+
+// -- compile Tensorflow
+
+
+./configure
+bazel build --config=cuda  //tensorflow/tools/pip_package:build_pip_package
+
+
+    // -- if error made command :
+    bazel clear
+    // -- if will error: 'python': No such file or directory
+    сделать символическую ссылку
+    sudo ln python3 python
+
+    // -- error:  TMP not exist: export TMP=/home/vadim/temp
+
+
+    // error:
+crosstool_wrapper_driver_is_not_gcc failed: error executing command external/local_config_cuda/crosstool/clang/bin/crosstool_wrapper_driver_is_not_gcc -MD -MF bazel-out/k8-opt/bin/tensorflow/compiler/mlir/lite/_objs/tensorflow_lite/tfl_ops.pic.d ... (remaining 284 arguments skipped)
+x86_64-linux-gnu-gcc-11: fatal error: Killed signal terminated program cc1plus
+compilation terminated.

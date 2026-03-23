@@ -1,0 +1,59 @@
+
+ -- установка компилятора --
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install gcc-9
+
+ -- if the add-apt-repository command cannot be found, run this:
+sudo apt install software-properties-common
+
+sudo apt install g++-9
+
+
+-- посмотреть какие компиляторы в системе --
+dpkg —list | grep compiler
+
+
+-- установить другую версию компилятора при компиляции в CMake --
+
+
+
+
+cmake -G "Your Generator" -D CMAKE_C_COMPILER=gcc-4.2 -D CMAKE_CXX_COMPILER=g++-4.2 path/to/your/source
+
+cmake -G "Your Generator" -D CMAKE_C_COMPILER=gcc-4.2 -D CMAKE_CXX_COMPILER=g++-4.2 path/to/your/source
+
+
+
+//-----------------------
+
+The best way to correctly install gcc-4.9 and set it as your default gcc version use:
+
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install gcc-4.9 g++-4.9
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.9
+The --slave, with g++, will cause g++ to be switched along with gcc, to the same version. But, at this point gcc-4.9 will be your only version configured in update-alternatives, so add 4.8 to update-alternatives, so there actually is an alternative, by using:
+
+sudo apt-get install gcc-4.8 g++-4.8
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.8
+Then you can check which one that is set, and change back and forth using:
+
+sudo update-alternatives --config gcc
+If you have an issue with update-alternatives gcc priority 60 not being higher than previous versions installed you can use the previous update-alternatives --config gcc command to check installed versions and use:
+
+sudo update-alternatives --remove gcc
+Or:
+
+sudo update-alternatives --remove-all gcc
+NOTE: You could skip installing the PPA Repository and just use /usr/bin/gcc-4.9-base but I prefer using the fresh updated toolchains.
+
+For GCC 5.X or 6, the packages (and correspondingly, the commands) are just called gcc-5, gcc-6, etc. This is due to the change in GCC's version scheme, where 5.1 is the first GCC 5 release, and future 5.X releases are for bug fixes.
+
+
+//---------------------------  
+-- установка компилятора gcc10 --
+sudo apt install gcc-10 g++-10
+
+
+

@@ -1,0 +1,4 @@
+cat /proc/sys/vm/swappiness
+
+
+sudo sysctl -w vm.swappiness=25

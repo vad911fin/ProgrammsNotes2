@@ -1,0 +1,19 @@
+// установка python27
+sudo apt update
+sudo apt install curl
+sudo add-apt-repository universe
+sudo apt update
+sudo curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py # Fetch get-pip.py for python 2.7 
+sudo python2 get-pip.py
+pip --version
+
+
+// посмотреть список установленных библиотек
+pip list
+
+// установка numpy
+pip install numpy
+
+
+// установка библиотек для python27(пропадет ошибка в cmake)
+sudo apt-get install python-dev

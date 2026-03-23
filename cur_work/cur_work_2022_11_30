@@ -1,0 +1,101 @@
+date : 2022 - 11 - 16
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+TMKDCL-883   Сделать Wrapper для stmt SQLite 
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                          (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                          (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string               (+)  сделал
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (...) в процессе
+
+TMKDCL-868 Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом  
+
+
+//----------------------------------------------
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (...) в процессе
+
+TMKDCL-780  [pull request] check Winnum_pipe
+TMKDCL-780  [pull request] turn on file: to_json_from_json_acceptors_tests.cpp
+TMKDCL-780  [pull request]  start implement remoteRegister for remote getting number of port (not work)
+TMKDCL-780  [pull request] use ResourceRegister CreateInterface<IRemoteRegister>
+
+
+TMKDCL-780  [pull request] add new version IRemoteResourceRegister from Alexander task 867
+
+std::string nameService = "datasenderPort";
+
+
+
+ value = resource_register.acquire("rpc_ports_pool1", "service_1", getpid());
+
+
+
+value = resource_register.acquire("rpc_ports_pool2", "service_4", getpid());
+    ASSERT_TRUE(value);
+    ASSERT_EQ(*value, 60102);
+    value = resource_register.getById("service_3");
+
+
+
+
+
+
+//------------------
+
+TMKDCL-849 
+
+TMKDCL-849  [DBconnection_Config] cast struct Mandrel Event as aggregate object for c++20, comments constructors Mandrel Event
+
+
+//------
+TMKDCL-868 Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом  
+v2/feature/TMKDCL-868_Silent_death_of_saver_RawDataToSQLite_multiThread_when_work_withConfig
+
+git checkout -b v2/feature/TMKDCL-868_Silent_death_of_saver_RawDataToSQLite_multiThread_when_work_withConfig
+
+commits: 
+TMKDCL-868  [saverSQLite]  
+
+
+
+TMKDCL-868 [libdclalgo]  made aggregate object - MandrelEvent, commented constructors
+TMKDCL-868 [serverImageCapture] use loadedServerImageCapture from config, before  used empty data
+TMKDCL-868 [clientFakeCamera] add Debug info about settings
+TMKDCL-868 [clientFakeCamera] add Debug info what name config file is not defined
+TMKDCL-868 [serverImageCapture] add Debug info name server ImageCapture 
+TMKDCL-868 [serverImageCapture] add Debug info name server ImageCapture for option --configSection
+ tmk_config::Configuration::Reset();
+    tmk_config::Configuration::Load(filename); 
+
+//-----------------------------------
+
+TMKDCL-854 [dbpg] compile version
+    
+    
+    9014487ac6b404639a5b3eb4f0971a8601611a84
+    
+    TMKDCL-849 move Trace info about object in WriterDB_typeobject::write()
+    
+    9014487 ac6b404639a5b3eb4f0971a8601611a84
+    
+    

@@ -1,0 +1,12 @@
+Работа по задаче TMKDCL-274 использование JSON Олега
+
+
+
+//TMKDCL-274 перейти на ветку :
+git checkout TMKDCL-274/config...
+
+//все файлы находятся в каталоге libcommon
+
+пример работы с congig.json находится в папке tests/configuration
+load_save_test.cpp
+

@@ -1,0 +1,102 @@
+ошибка поиска библиотеки и include.h файлов
+
+https://github.com/opencv/opencv/issues/12957
+
+sudo apt install libopenblas-dev libopenblas-base
+
+sudo apt install liblapacke-dev
+
+sudo ln -s /usr/include/lapacke.h /usr/include/x86_64-linux-gnu # corrected path for the library 
+
+
+
+Setting Correct Path:
+So, The only thing left is setting Correct Default Search Path for Include and Libs Directory of OpenBLAS Library which is as below :
+
+Open_BLAS_INCLUDE_SEARCH_PATHS path: /usr/include/x86_64-linux-gnu
+Open_BLAS_LIB_SEARCH_PATHS path: /usr/lib/x86_64-linux-gnu
+Appending these respective additional Paths in OpenCVFindOpenBLAS.cmake :
+
+SET(Open_BLAS_INCLUDE_SEARCH_PATHS 
+    ....
+     /usr/include/x86_64-linux-gnu
+     )
+     
+SET(Open_BLAS_LIB_SEARCH_PATHS 
+     ....
+     /usr/include/x86_64-linux-gnu
+    )
+
+//-------------------------------------------------------------------
+установить с рапозитория
+apt-cache search openblas
+
+sudo apt install libopenblas-dev
+
+sudo apt install libblas-test
+sudo apt install libopenblas-base
+sudo apt install libopenblas-openmp-dev
+sudo apt install libopenblas-pthread-dev
+sudo apt install libopenblas-serial-dev 
+
+sudo apt install libopenblas0 
+sudo apt install libopenblas0-openmp
+sudo apt install libopenblas0-pthread
+sudo apt install libopenblas0-serial
+sudo apt install libopenblas64-0
+sudo apt install libopenblas64-0-openmp
+sudo apt install libopenblas64-0-pthread
+sudo apt install libopenblas0-serial
+sudo apt install libopenblas64-0
+sudo apt install libopenblas64-0-openmp 
+sudo apt install libopenblas64-0-pthread 
+sudo apt install libopenblas64-0-serial
+sudo apt install libopenblas64-dev
+sudo apt install libopenblas64-openmp-dev
+sudo apt install libopenblas64-pthread-dev
+sudo apt install libopenblas64-serial-dev
+
+//-------------------------------------------------------
+или 
+sudo apt-get install libopenblas-dev
+//-------------------------------------------------------
+// apt-cache search openblas
+// libblas-test - Basic Linear Algebra Subroutines 3, testing programs
+// libopenblas-base - Optimized BLAS (linear algebra) library based on GotoBLAS2
+// libopenblas-dev - Optimized BLAS (linear algebra) library based on GotoBLAS2
+//---------------------------------------------------------------------
+
+
+sudo apt install libblas-test
+sudo apt install libopenblas-base
+sudo apt install libopenblas-dev
+
+
+git clone https://github.com/xianyi/OpenBLAS.git
+
+
+// надо установить фортран
+ sudo apt-get install gfortran
+ 
+ cmake 
+ make -j4
+ sudo checkinstall
+ 
+ 
+ **********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/OpenBLAS/build/lib-openblas-v0-3-18-byvadim_0.3.18-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r lib-openblas-v0-3-18-byvadim
+
+**********************************************************************
+
+ошибка поиска библиотеки и include.h файлов
+
+https://github.com/opencv/opencv/issues/12957
+
+

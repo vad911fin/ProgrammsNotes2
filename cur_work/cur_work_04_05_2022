@@ -1,0 +1,96 @@
+работал над задачей TMKDCL-624
+
+AUX_DBPG
+
+
+#include <libcustomcompression/aux_compression.h>
+
+
+
+
+
+tmk::customcompression namespace
+
+AUX_COMPRESSION
+
+
+AUX_COMPRESSION::make_affixes
+
+
+tmk::customcompression::AUX_COMPRESSION::
+
+  - make_affixes
+  - set_imageInfo_byOpenCV
+  - convert_PixelFormat_cvMat_type
+  - exam_ranges
+  - save_rawImage_byOpenCV
+  - show_rawImage_byOpenCV
+  - compare_exact_match
+  - converExtensionFile_toEnumTypeFile
+  - getTimestamp_nanos
+  - GetImageInfo
+  - converExtensionFile_toEnumTypeFile
+  
+
+
+///------------------------
+#include <dbpg/aux_dbpg.h>
+
+namespace tmk::dbpg::
+
+     - ByteSwap
+     - get_RND
+
+AUX_DBPG
+
+
+AUX_DBPG::test_existObj
+
+
+tmk::dbpg::AUX_DBPG::
+
+
+  - getFullTimeString2
+  - getTimeWithMSString
+  - pixel_size_inBytes
+  - getString_lowerCase
+  - getDateString
+  - get_simpleRND
+  - test_existObj
+  - get_RND
+  
+  
+  
+ #include <opencv2/core.hpp>
+ #include <opencv2/highgui.hpp>
+ 
+ 
+ //----------------------------------
+ 
+ 
+ git mv  /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/ImageInfoExtension.h  /home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon
+ git mv  /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/ImageInfoExtension.cpp            /home/vadim/Project/TASK/TMK-DCL2/libcommon/src
+ 
+ git mv  /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/UnknownPixelFormatException.h  /home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon
+ git mv  /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/UnknownPixelFormatException.cpp            /home/vadim/Project/TASK/TMK-DCL2/libcommon/src
+ 
+ //------------------
+  git mv  /home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon/UnknownPixelFormatException.h   /home/vadim/Project/TASK/TMK-DCL2/libcustomcompression/include/libcustomcompression
+  git mv  /home/vadim/Project/TASK/TMK-DCL2/libcommon/src/UnknownPixelFormatException.cpp               /home/vadim/Project/TASK/TMK-DCL2/libcustomcompression/src
+ 
+ //-----------
+ git mv /home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon/ImageInfoExtension.h      /home/vadim/Project/TASK/TMK-DCL2/libcustomcompression/include/libcustomcompression
+ git mv /home/vadim/Project/TASK/TMK-DCL2/libcommon/src/ImageInfoExtension.cpp                  /home/vadim/Project/TASK/TMK-DCL2/libcustomcompression/src
+ 
+ //---------------- 
+ git rm ImageInfoExtension.cpp
+ 
+ 
+ git rm /home/vadim/Project/TASK/TMK-DCL2/libcommon/src/ImageInfoExtension.cpp
+ 
+ 
+ 
+ 
+ 
+  
+  

@@ -1,0 +1,57 @@
+
+
+TMKDCL-405_libstorage_simple
+
+
+
+TMKDCL-405
+Переделать  шаблонный класс из библиотеки libstorage: ObjectDescription<FRAMEDATA_TYPE>  
+в ObjectDescription, которая будет конструироваться при помощи переданного параметра ObservableType type.
+
+
+TMKDCL-378
+Шаблоны для использования libstorage
+
+
+
+
+
+Все задачи на текущий момент:
+      
+TMKDCL-405 
+Переделать  шаблонный класс из библиотеки libstorage: ObjectDescription<FRAMEDATA_TYPE>  
+в ObjectDescription, которая будет конструироваться при помощи переданного параметра ObservableType type.
+
+TMKDCL-378 - Шаблоны для использования libstorage
+TMKDCL-398 - Использование JSON конфигуратора из задачи TMKDCL-274 для передачи параметров подключения к базе данных, и т.п.
+TMKDCL-404 - Подготовить middle block для записи данных в бд через Stored Procedure
+TMKDCL-379 - Тесты на библиотеку libstorage с шаблонами
+TMKDCL-246 - Тесты для middle блока записи в БД в засисимости от типа системы
+
+
+Отчет по спринту:
+Список задач, решенных в ходе спринта и основные результаты по каждой задаче
+
+     
+TMKDCL-405 
+Переделать  шаблонный класс из библиотеки libstorage: ObjectDescription<FRAMEDATA_TYPE>  
+в ObjectDescription, которая будет конструироваться при помощи переданного параметра ObservableType type.  
+Результат: в TMK-DCL2, ветка - TMKDCL-405_libstorage_simple
+
+TMKDCL-378 - Шаблоны для использования libstorage              Результат: в TMK-DCL2, ветка - TMKDCL-378_save_toDB
+TMKDCL-379 - Тесты на библиотеку libstorage с шаблонами
+TMKDCL-246 - Тесты для middle блока записи в БД в засисимости от типа системы
+
+
+
+Список нерешенных задач:
+
+TMKDCL-398 - Использование JSON конфигуратора из задачи TMKDCL-274 для передачи параметров подключения к базе данных, и т.п.
+
+TMKDCL-404 - Подготовить middle block для записи данных в бд через Stored Procedure
+
+Список выясненных проблем при решении задач
+
+
+
+

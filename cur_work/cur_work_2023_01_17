@@ -1,0 +1,281 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал, замечания поправил
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+//---
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                     (+)  сделал
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                                  (-), пока отложить
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда      (+)  сделал
+
+TMKDCL-879   Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы (-)  приступить
+Подзадачи:
+TMKDCL-899   Выбрать подходящий сигнал среди таковых у DNNObjectsDetector  ()
+TMKDCL-900   Отдельная опция-список типов объектов для дебажного дампа в бд SQLLite
+TMKDCL-901   Запись объектов по опции из TMKDCL-900 в рингбуфер,опция для имени этого рингбуфера
+TMKDCL-902   Видоизменение блока записи в SqlLite и самого SQLLiteReader'а для записи как графических данных так и добавочных метаданных по распознованию.
+TMKDCL-903   Saver_toSqlLite должен иметь функциональность получения конфигурационных секций по имени,а не только дефолтовых.
+
+
+//----
+Задачи были в папке
+
+849
+868
+883
+764
+780
+806
+788
+
+// ------------
+
+Текущие задачи на 09.01.2023:
+TMKDCL-803 убрать goto и метки из кода использующего jpegxr
+TMKDCL-879 Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы  (mandrel_dnn_postprocessor)
+
+
+
+//---------------------------------------------------------------
+TMKDCL-879 Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы, задачу делать от release 1.0
+
+// --- переключимся на ветку release09
+git checkout release.1.0
+
+
+// --- создадим новую ветку ---
+git checkout -b  release/1.0/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+
+
+// --- удалить ветку локально ---
+git branch -d release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+// --- удалить ветку удаленно ---
+git push origin --delete release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+или
+git push origin -d release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+
+// --- commite 
+TMKDCL-879 [libdclalgo] fix for building the project
+
+
+//--------------------
+
+TMKDCL-900 Отдельная опция-список типов объектов для дебажного дампа в бд SQLLite
+TMKDCL-900_separete_option_for_list_of_object_types_fordebug_dump_inDB_SQLite
+// --- создадим новую ветку ---
+git checkout -b  release/1.0/feature/TMKDCL-900_separete_option_for_list_of_object_types_fordebug_dump_inDB_SQLite
+
+
+// --- commite 
+TMKDCL-900 [libdclalgo] implement boost::signals2::connection  in DNNObjectsDetector
+TMKDCL-900 [libdclalgo]  ComplexDetectedObjectSignalType -> BaseObjectDetectionSignalType
+TMKDCL-900 [libdclalgo]  new signal TestMandrelSignalType as ComplexDetectedObjectSignalType plus MatPtr
+
+_ComplexObjectSignal
+
+
+
+//--- работа ---
+
+[ mandrel_dnn_postprocessor ] 
+
+вся работа по поиску номера оправки происходит в функции :
+void MandrelDnnWorker::HandleMandrelHandle(const MandrelReconstructorHandle& mre)
+
+
+в блоке : 
+
+...
+
+if(obj.type== RoiClassifiedType::NUMBER)
+        {
+            NumberObject no = std::get<NumberObject>(obj.Internal);
+            if(no.hdr.frameId >= mre.StartEvent.frameId && no.hdr.frameId<= mre.LastEvent.frameId)
+            {
+                numberObjects.push_back(no);
+            }
+        }
+
+...
+
+// --- Вся магия происходит здесь ---
+
+
+void DNNObjectsDetector::DNNRoutine()
+
+# используется  в функциях:
+    IDNNObjectsDetector& DNNObjectsDetector::Start()        // #include <DNNObjectsDetector.h>
+
+
+// подключение файла #include <DNNObjectsDetector.h>   используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/libdclalgo/src/IDNNObjectsDetector.cpp    ---> #include <IDNNObjectsDetector.h>
+// подключение файла #include <IDNNObjectsDetector.h>  используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/middleBlocks/mandrel_dnn_postprocessor/include/MandrelDnnWorker.h 
+// подключение файла #include <MandrelDnnWorker.h>     используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/middleBlocks/mandrel_dnn_postprocessor/src/main.cpp  программа [mandrel_dnn_postprocessor]     
+
+
+# функция IDNNObjectsDetector& DNNObjectsDetector::Start() используется
+
+    в функциях:  
+         TEST(BaseDNNRoiClassifierTest,ComplexDetectorTest)
+// ---         
+в функции void DNNObjectsDetector::DNNRoutine()
+
+FirstLevelQueueType element;   
+using FirstLevelQueueType = std::tuple<u_int64_t,tmk::capture::FrameHeader,MatPtr>;   // (видимо здесь храним картинку)
+
+
+std::vector<RoiClassifiedEntry> Results;                                             // (здесь храним результат распознавания )
+
+RoiClassifiedEntry
+
+struct RoiClassifiedEntry
+{
+    int left;
+    int top;
+    int right;
+    int bottom;
+    double confidence;
+    RoiClassifiedType type;                                                         <<-- здесь тип распознанного объекта 
+    bool operator==(const RoiClassifiedEntry& other) const;
+    bool operator^(const RoiClassifiedEntry& other) const;
+};
+
+
+enum class RoiClassifiedType
+{
+    MIN_BAD     =   -1,
+    COMET       =   0,
+    OTHER       =   1,
+    JOINT       =   2,
+    NUMBER      =   3,
+    TUBE        =   4,
+    SINK        =   5,
+    BIRDHOUSE   =   6,
+    PRINT       =   7,
+    MAX_BAD     =   8
+};
+
+
+Распознавание типа объекта происходит в функции :
+                std::tie(Results,std::ignore,phi_prepared,rho_prepared) = classifier.Predict(predictionTime,gray_tens,phi_tens,rho_tens);
+                
+ auto digitResultsRaw = digitsClassifier.Predict(gray_tens,phi_prepared,rho_prepared,Results);      << -- здесь храним распознанные Цифры 
+
+ auto parsedDigitResults = DigitsDNNClassifier::ParseResults(digitResultsRaw,0.5f);                 <<-- здесь храним распознанные Цифры  в виде std::string
+
+
+
+ComplexDetectedObjectSignalType _ComplexObjectSignal;
+
+
+ // -- Выбор сигнала --
+TMKDCL-899   Выбрать подходящий сигнал среди таковых у DNNObjectsDetector  ()
+    BaseObjectDetectionSignalType    _objectSignal; 
+    FrameProcessedSignalType         _FrameProcessedSignal; 
+    ComplexDetectedObjectSignalType  _ComplexObjectSignal;
+
+using BaseObjectDetectionSignalType   = boost::signals2::signal<void(const tmk::capture::FrameHeader& header,const std::vector<tmk::algo::RoiClassifiedEntry>&,MatPtr)> ;//_objectSignal;   // -- может быть,  но здесь нет Number,  есть frameheader, vec , img 
+using FrameProcessedSignalType        = boost::signals2::signal<void(const tmk::capture::FrameHeader& header)> /*_FrameProcessedSignal*/;                                                   // -- нет 
+using ComplexDetectedObjectSignalType = boost::signals2::signal<void(const tmk::capture::FrameHeader& hdr ,const AbstractDetectedObject& obj)> ;                                            // не подходит, тк AbstractDetectedObject делится на дефект с Mat и на Number,  который не имеет Mat  подходит если в MaskPtr можно хранить свое изображение  а не маску, используется,  std::shared_ptr<cv::Mat> MaskPtr - это для маски? 
+
+// -- new signal for send test info about mandrel --
+using TestMandrelSignalType = boost::signals2::signal<void(const tmk::capture::FrameHeader& hdr, const AbstractDetectedObject& obj, MatPtr )> ;   
+
+
+
+struct RoiClassifiedEntry
+{
+    int left;
+    int top;
+    int right;
+    int bottom;
+    double confidence;
+    RoiClassifiedType type;
+    bool operator==(const RoiClassifiedEntry& other) const;
+    bool operator^(const RoiClassifiedEntry& other) const;
+};
+
+struct AbstractDetectedObject
+{
+    std::variant<DefectSegmentationObject,NumberObject> Internal;
+    RoiClassifiedType type;
+};
+
+
+struct AbstractDetectedObject
+{
+    std::variant<DefectSegmentationObject,NumberObject> Internal;
+    RoiClassifiedType type;
+};
+
+
+struct DefectSegmentationObject : public BaseObject
+{
+    DefectSegmentationObject();
+    std::shared_ptr<cv::Mat> MaskPtr;
+    double Prob;
+    double sq_in_pixels;
+    double w_def;
+    double h_def;
+    double depth_def;
+};
+
+
+struct NumberObject : public BaseObject
+{
+    NumberObject();
+    std::string number;
+    //std::vector<float> Probs;
+};
+
+
+struct BaseObject
+{
+    BaseObject(RoiClassifiedType type);
+    RoiClassifiedType type;
+    tmk::capture::FrameHeader hdr;
+    std::vector<tmk::algo::RoiClassifiedEntry> rois;
+};
+
+std::__cxx11::list<tmk::algo::DigitsDNNClassifier::DigitResult> &resultsList
+
+std::optional<std::pair<std::string, std::__cxx11::list<tmk::algo::DigitsDNNClassifier::DigitResult>>> parsedDigitResults
+
+using DigitResult = std::tuple<int,double,RoiClassifiedEntry>;
+
+
+tmk::algo::BaseDNNRoiClassifier::PredictionResults 
+

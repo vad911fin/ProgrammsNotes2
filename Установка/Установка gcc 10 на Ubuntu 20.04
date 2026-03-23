@@ -1,0 +1,48 @@
+Установка gcc 10 на Ubuntu 20.04
+
+sudo add-apt-repository ppa:ubuntu-toolchain-r/ppa
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install g++-11
+sudo apt install -y g++-11
+
+
+
+# удалить gcc
+sudo apt purge --autoremove -y g++-11
+
+
+выполнить в терминале:
+
+gcc -v
+g++ -v
+Итак, эта часть довольно проста. Сложность в том, что когда вы запускаете команду GCC, это фактически символическая ссылка на какую-либо версию GCC, которую вы используете. Это означает, что мы можем создать символическую ссылку от GCC к любой версии GCC, которую мы хотим.
+
+Вы можете увидеть символическую ссылку:
+ls -la /usr/bin | grep gcc-9
+ls -la /usr/bin | grep g++-9
+Поэтому нам нужно удалить символическую ссылку GCC и символическую ссылку G ++, а затем воссоздать их, связанные с GCC 9 и G ++ 9:
+sudo rm /usr/bin/gcc
+sudo rm /usr/bin/g++
+
+создадим символические ссылки на gcc11
+sudo ln -s /usr/bin/gcc-11 /usr/bin/gcc
+sudo ln -s /usr/bin/g++-11 /usr/bin/g++
+
+
+//===========================================
+// создадим символические ссылки на gcc9
+// если надо вернуться на старую версию gcc9:
+sudo ln -s /usr/bin/gcc-9 /usr/bin/gcc
+sudo ln -s /usr/bin/g++-9 /usr/bin/g++
+//===========================================
+
+
+
+
+Теперь, если мы снова проверим символические ссылки, мы увидим, что GCC и G ++ теперь связаны с GCC 10 и G ++ 10:
+ls -la /usr/bin/ | grep gcc
+ls -la /usr/bin/ | grep g++
+Наконец, мы можем снова проверить наш GCC -v и убедиться, что мы используем правильную версию:
+gcc -v
+g++ -v

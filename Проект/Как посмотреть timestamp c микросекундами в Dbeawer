@@ -1,0 +1,12 @@
+https://stackoverflow.com/questions/57304476/dbeaver-display-datetime-with-milliseconds
+
+
+Как посмотреть timestamp c микросекундами в Dbeawer, см ответ на вопрос по адресу: https://stackoverflow.com/questions/57304476/dbeaver-display-datetime-with-milliseconds
+
+
+первый ответ на вопрос и есть правильный.
+
+There is format option for the date column (Right Click on date column / View/Format / Data Formats ...):
+here are Date, Time, Timestamp & Number types (w/o Datetime). I set yyyy-MM-dd HH:mm:ss.sss & yyyy-MM-dd HH:mm:ss.mmm patterns but without result.
+
+How can I display milliseconds/microseconds for datetime(6) in DBeaver (v. 6.1.3)?

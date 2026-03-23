@@ -1,0 +1,51 @@
+--- client_FakeCamera ---
+
+./client_FakeCamera  --ip_server=127.0.0.1 --port=30372 --path=/home/vadim/img_client00 --looping=object  --time=1s --portion=5 --height=2048 --width=2448 --pixelFormat=GRAY8 --cameraID=0 --client_name=factorycamera_0 --config=config.json --delay=1000
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=34889 --path=/home/vadim/img_client00 --looping=object  --time=1s --portion=5 --height=2048 --width=2448 --pixelFormat=GRAY8 --cameraID=0 --client_name=factorycamera_0 --config=config.json --delay=1000
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=34889 --path=/home/vadim/img_client00 --looping=object  --time=1s --portion=5 --height=2048 --width=2448 --pixelFormat=GRAY8 --cameraID=0 --client_name=factorycamera_0 --config=config.json --delay=1000
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=34895 --path=/home/vadim/img_client00 --looping=object  --time=1s --portion=5 --height=2048 --width=2448 --pixelFormat=GRAY8 --cameraID=0 --client_name=factorycamera_0 --config=config.json --delay=1000
+
+
+--- server_ImageCapture ---
+ --ringbuf --port=34880 --config=config.json --path=/home/vadim/img_server --rb=ringBuffer_camera1 --shm=segment_camera_1 --max_size=5300000 --num_obj=150 --maxReaders=10   --configSection=serverImageCapture00 --work_mode=Infrastructure
+ --ringbuf --port=34880 --config=config.json --path=/home/vadim/img_server --rb=ringBuffer_camera1 --shm=segment_camera_1 --max_size=5300000 --num_obj=150 --maxReaders=10   --configSection=serverImageCapture00 --work_mode=Standalone 
+ 
+ 
+ ./server_ImageCapture --ringbuf --port=30362 --config=config.json --path=/home/vadim/img_server --rb=ringBuffer_camera1 --shm=segment_camera_1 --max_size=5300000 --num_obj=150 --maxReaders=10   --configSection=serverImageCapture00 --work_mode=Standalone
+ ./server_ImageCapture --hdd --port=34889 --config=config.json --path=/home/vadim/img_server --rb=ringBuffer_camera1 --shm=segment_camera_1 --max_size=5300000 --num_obj=150 --maxReaders=10   --configSection=serverImageCapture00 --work_mode=Standalone  
+ ./server_ImageCapture --hdd --port=34889 --config=config.json --path=/home/vadim/img_server   --configSection=serverImageCapture00 --work_mode=Standalone  
+work_mode= Standalone
+ 
+             "args": "--ringbuf --port=34880 --path=/home/vadim/img_server --rb=ringBuffer_camera1 --shm=segment_camera_1 --max_size=5300000 --num_obj=150 --maxReaders=10 --configSection=serverImageCapture00  --work_mode=Infrastructure",
+
+--- saver_RawDataToSQLite_multiThread ---
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json --work_mode=Standalone
+
+//---------------------------------------------------------------------------             
+--- server_ImageCapture ---        
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=30331 --config=config.json --configSection=serverImageCapture00 --work_mode=Standalone
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --config=config.json --configSection=serverImageCapture00 --work_mode=Standalone
+./server_ImageCapture --ringbuf --config=config.json --configSection=serverImageCapture00 --work_mode=Standalone                                                    
+             
+
+--- client_FakeCamera ---
+./client_FakeCamera --ip_server=127.0.0.1 --port=30362 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=camera_0_settings
+./client_FakeCamera  --config=config.json --configSection=camera_0_settings             
+./client_FakeCamera --ip_server=127.0.0.1 --port=30331 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=camera_0_settings
+./client_FakeCamera --ip_server=127.0.0.1 --port=34889 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=camera_0_settings
+             
+--- saver_RawDataToSQLite_multiThread ---
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json --work_mode=Standalone
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,112 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал, замечания поправил
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+//---
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                     (+)  сделал
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                                  (-), пока отложить
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда      (+)  сделал
+TMKDCL-879   Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы (-)  приступить
+
+
+
+//--- ----------------------------------------------------------
+TMKDCL-883 - Сделать Wrapper для stmt SQLite 
+
+- в задаче TMKDCL-849 - здесь исправил все что относится к MandrelEventState, заменил все новые агрегатные конструкторы на классические
+
+сделал merge from release09
+TMKDCL-883 [sqlite] change count on index
+TMKDCL-883 [sqlite] replace TRACE on LOGSCOPE 
+TMKDCL-883 [sqlite] delegete to constructor SqlLiteWriter
+
+TMKDCL-883 [sqlite] change count on index in SQLWriter
+
+TMKDCL-883 [sqlite] del variable _used_before from process
+
+Олег, привет! В ветку TMKDCL-883 залил последнюю версию release09 + обработал твои замечания
+//=================================================================
+Залил изменения release09 в задачи:
+- 883
+- 806
+- 764
+- 780 
+
+//=================================================================
+//-----------------------
+- 764
+
+//------
+TMKDCL-780 
+работаю, пока ошибка
+
+W20221217 13:41:06.212194 19127 ResourceRegister.cpp:105] Service datasenderPort_forConnecting_datasenderDB_and_datasenderWinnum is not found
+
+
+в конфиге нужна секция:
+  "resource_register_settings": {
+        "object_name": "default",
+        "resources": [
+            {
+                "begin_value": 60002,
+                "end_value": 60100,
+                "name": "rpc_ports_pool",
+                "reuse": true,
+                "strategy": "INC"
+            },
+            {
+                "begin_value": 34502,
+                "end_value": 34510,
+                "name": "rpc_ports_serverDBPostgresql_pool3",
+                "reuse": true,
+                "strategy": "INC"
+            }
+        ],
+        "serialized_as": "resource_register_settings"
+    },
+    
+ в конфиге строчка порт изменить с string to int!!!   
+     "serverDB_settings": {
+        "object_name": "default",
+        "section00: [settings_DB]": {
+            "dbhost": "127.0.0.1",
+            "dbimage format": "PNG",
+            "dbname": "tmk_local4",
+            "dbpassword": "1234",
+            "dbpath to images": "http://79.173.96.138:5080/media/fsdb/templates/mandrels",
+            "dbport": 5432,                                   <---!!!------------------------------------------!!!!!! изменить с string to int!!!  
+            "dbuser": "vadim"
+        },
+//---------------------------------------------

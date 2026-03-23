@@ -1,0 +1,22 @@
+# <file system>           <mount point>                  <type>    <options>    <dump>   <pass>
+
+UUID=b492c68e-5a0b-4c2a-abcc-93cdc60e24e9	/	ext4	errors=remount-ro	0	1
+#UUID=13FD-2CFB	/boot/efi	vfat	umask=0077	0	1
+/swapfile	none	swap	sw	0	0
+#UUID=13FD-2CFB  /boot/efi       vfat    defaults      0       1
+UUID=13FD-2CFB   /boot/efi       vfat    defaults      0       1
+
+/dev/sda3: LABEL="MovB" BLOCK_SIZE="512" UUID="01D1FA5E7AA74F30" TYPE="ntfs" PARTUUID="f2662d1d-f857-55da-32a2-6f1f7c0e8aef"
+
+# add my old hdd disk from windows
+UUID="F2AEDC35AEDBF059"  /home/vadim/old_comp/MovA        ntfs-3g defaults,uid=1000    0 0   # /dev/sda2 
+UUID="01D1FA5E7AA74F30"  /home/vadim/old_comp/MovB        ntfs-3g defaults,uid=1000    0 0   # /dev/sda3
+UUID="01D1FA5E6F814E30"  /home/vadim/old_comp/Movie       ntfs-3g defaults,uid=1000    0 0   # /dev/sdc7 
+
+
+UUID="01D1FA5E6D085EF0"   /home/vadim/old_comp/CPP        ntfs-3g defaults,uid=1000    0 0   # /dev/sdc6 
+UUID="01D1FA5E596C3AB0"   /home/vadim/old_comp/Photo      ntfs-3g defaults,uid=1000    0 0   # /dev/sdd5
+UUID="01D1FA5E6A881CB0"   /home/vadim/old_comp/Family     ntfs-3g defaults,uid=1000    0 0   # /dev/sdc5
+UUID="A454D40854D3DADE"   /home/vadim/old_comp/Distr      ntfs-3g defaults,uid=1000    0 0   # /dev/sdc1
+UUID="340E957A0E9535B8"   /home/vadim/old_comp/Office     ntfs-3g defaults,uid=1000    0 0   # /dev/sdd1
+UUID="01D1FA5E5FC60DA0"   /home/vadim/old_comp/Books      ntfs-3g defaults,uid=1000    0 0   # /dev/sdd7

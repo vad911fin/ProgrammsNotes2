@@ -1,0 +1,99 @@
+репозиторий:
+https://github.com/tesseract-ocr/tesseract
+
+
+
+Установка tesseract c leptonica
+https://www.youtube.com/watch?v=vOdnt2h1U8U   // lept
+https://www.youtube.com/watch?v=WZLJucXZy-g   // tess
+
+
+
+sudo apt-get install autoconf automake libtool
+sudo apt-get install autoconf-archive
+sudo apt-get install pkg-config
+sudo apt-get install libpng12-dev
+sudo apt-get install lib-jpeg8-dev
+sudo apt-get install libtiff5-dev
+sudo apt-get install zlib1g-dev
+sudo apt-get install libicu-dev
+sudo apt-get install libpango1.0-dev
+sudo apt-get install libcairo2-dev
+
+**
+sudo apt-get install libleptonica-dev
+
+**
+
+
+sudo apt-get install xzgv  // to use leptonica on images
+**
+do not install it on newer system, it break other stuff
+=== *** libjpeg62-dev*** ===
+
+//-----------------------------------------------------------
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/tesseract_4/tesseract/build/tesseract-vadim_4.11.1-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r tesseract-vadim
+
+**********************************************************************
+
+
+
+Tesseract version abnd Leptonica minimum version of Leptonica required:
+
+Tesseract         Leptonica           Ubuntu
+---------------------------------------------
+4.00               1.74.0          Must build from source
+3.04               1.71.0          Ubuntu 16.04
+3.03               1.70.0          Ubuntu 14.04
+3.02               1.69.0          Ubuntu 12.04
+---------------------------------------------
+
+git clone https://github.com/DanBloomberg/leptonica.git
+cd leptonica
+
+autoreconf -i (the -i  only the first time)
+
+./autobuild
+./configure
+./make-for-auto
+
+
+*********
+sudo make
+sudo checkinstall
+
+
+*********
+
+make allheaders // puts everything into allheaders.h
+make allprotos  // generates a file leptprotos.h containing the function prototypes and includes it in allheaders.h
+
+
+
+check for lept.pc here  //usr/local/lib/pkgconfig
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

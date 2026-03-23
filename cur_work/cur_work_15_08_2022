@@ -1,0 +1,66 @@
+// --- рабоатю над : 
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+
+
+tmk::common::configuration::DBconnection_Config        serverDB_config        DBconnection_Config.h
+tmk::common::configuration::ServerSettings             serverSetts            ServerSettings.h
+tmk::common::configuration::WinnumConnection_Config;                                  #include <libcommon/WinnumConnection_Config.h>
+
+
+
+#include <libinfrastructure/channel_manager/RemoteChannelManager.h>
+//===========================================================================================================
+
+//----- делать ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+(+)- 685  - залить  v2/demo    
+посмотреть как в 738
+в 749 олег сделал для serverImageCapture
+  723 - datasender при завершении ловит сегфолт в 100% случаев
+  736 - множественные точки измерений
+    
+  667 - Расчет параметров гильзы
+  
+  
+  //--- текущая 
+  765 - Посылать в виннум массив диаметров (сигналы CVS.D2.2.5.[1-N])
+  761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+//-------------------------------------------------------------------------------------------------------------
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+v2/feature/TMKDCL-741_cutout_extra_unnecessary_structures
+
+
+  // --- работаю над задачей 707 ---
+  
+  
+ 1. вливаю v2/demo в 707
+ 2  создать ветку с новой задачей NNN , отпочковаться от v2/demo  в ветку TMKDCL-NNN
+ 3. влить ветку 707 в TMKDCL-NNN
+
+//-----------------------------------------------------------
+merge  v2/demo в 707
+//-------------------------
+/home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/tmk_fabricWriterWinnum.h
+--- tmk_fabricWriterWinnum.h ---
+
+//------------------------
+/home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_abstract.h
+--- tmk_writerDB_abstract.h ---
+
+
+ //----------------------
+  /home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_billet.h
+---   tmk_writerDB_billet.h ---
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

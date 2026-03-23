@@ -1,0 +1,9 @@
+Установить Python библиотеки 
+
+Установка pip:
+sudo apt-get install python3-pip
+
+
+Установка библиотек:
+sudo pip3 install numpy
+

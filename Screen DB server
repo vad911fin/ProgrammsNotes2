@@ -1,0 +1,73 @@
+vadim@YD19:~$ psql -U tmk -d test_db -h 79.173.96.138 -p 5432 -W
+Password: 
+psql (12.7 (Ubuntu 12.7-0ubuntu0.20.04.1), server 13.2 (Debian 13.2-1))
+WARNING: psql major version 12, server major version 13.
+         Some psql features might not work.
+SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
+Type "help" for help.
+
+test_db=> \dt
+              List of relations
+ Schema |        Name        | Type  | Owner 
+--------+--------------------+-------+-------
+ public | defects_dictionary | table | tmk
+ public | mandrels           | table | tmk
+ public | mandrels_defects   | table | tmk
+ public | object_types       | table | tmk
+ public | objects            | table | tmk
+(5 rows)
+
+test_db=> SELECT * FROM defects_dictionary;
+test_db=> SELECT * FROM defects_dictionary;
+ id |   name    |                     payload                      |                               template_url                               
+----+-----------+--------------------------------------------------+--------------------------------------------------------------------------
+  1 | notch     | {"description": {"id":"7", "name":"notch"}}      | http://85.26.137.119:5080/media/fsdb/templates/notch/notch_2.jpg
+  2 | birdhouse | {"description": {"id":"10", "name":"birdhouse"}} | http://85.26.137.119:5080/media/fsdb/templates/birdhouse/birdhouse_1.jpg
+  3 | flaw      | {"description": {"id":"9", "name":"flaw"}}       | http://85.26.137.119:5080/media/fsdb/templates/flaw/flaw_1.jpg
+(3 rows)
+
+test_db=> SELECT * FROM mandrels
+test_db-> ;
+ id | object_id |        in_timestamp        | diameter | condition 
+----+-----------+----------------------------+----------+-----------
+  2 |         3 | 2021-06-04 00:27:37.64244  |     0.63 | t
+  3 |         4 | 2021-06-04 00:27:51.832334 |     0.63 | f
+  4 |         5 | 2021-06-04 00:28:27.372662 |    0.632 | t
+  5 |         6 | 2021-06-04 00:28:42.562173 |    0.629 | t
+  6 |         7 | 2021-06-04 00:29:15.182674 |    0.598 | f
+(5 rows)
+
+test_db=> SELECT * FROM mandrels_defects;
+test_db=> SELECT * FROM mandrels_defects;
+ id |     detected_timestamp     | mandrel_id | defect_id | precision | position | depth | size  | dimention |                                                                            image_url                                                                             
+----+----------------------------+------------+-----------+-----------+----------+-------+-------+-----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1 | 2021-06-04 00:45:13.79521  |          3 |         2 |        -1 |     2.16 |    -1 |  42.3 | mm2       | http://85.26.137.119:5080/media/fsdb/long_term/object_2021-06-04_00-17-43.633966/frameset_0_2021-06-04_00-17-43.633966/frame_424_2021-06-04_00-18-01.127666.jpeg
+  2 | 2021-06-04 00:48:47.969242 |          6 |         1 |        -1 |     4.24 |   0.2 |  2.07 | cm        | http://85.26.137.119:5080/media/fsdb/long_term/object_2021-06-04_00-20-40.948631/frameset_0_2021-06-04_00-20-40.948631/frame_713_2021-06-04_00-21-39.319486.jpeg
+  3 | 2021-06-04 01:02:04.937438 |          6 |         3 |        -1 |     5.12 |   0.1 | 19.21 | mm        | http://85.26.137.119:5080/media/fsdb/long_term/object_2021-06-04_00-20-40.948631/frameset_0_2021-06-04_00-20-40.948631/frame_852_2021-06-04_00-21-57.919321.jpeg
+(3 rows)
+
+test_db=> SELECT * FROM object_types;
+ id |  name   
+----+---------
+  1 | mandrel
+  2 | billet
+  3 | pipe
+(3 rows)
+
+test_db=> SELECT * FROM object;
+ERROR:  relation "object" does not exist
+LINE 1: SELECT * FROM object;
+                      ^
+test_db=> SELECT * FROM objects;
+ id | obj_type | obj_number |         obj_generated_id          
+----+----------+------------+-----------------------------------
+  3 |        1 | 0000       | object_2021-06-04_00-17-04.702010
+  4 |        1 | 0000       | object_2021-06-04_00-17-43.633966
+  5 |        1 | ----       | object_2021-06-04_00-18-42.723380
+  6 |        1 | 1093       | object_2021-06-04_00-19-41.652473
+  7 |        1 | ----       | object_2021-06-04_00-20-40.948631
+(5 rows)
+
+test_db=> 
+
+

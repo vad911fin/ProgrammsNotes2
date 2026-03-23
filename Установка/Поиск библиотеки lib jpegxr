@@ -1,0 +1,325 @@
+// https://www.debian.org/doc/manuals/debian-faq/pkgtools.ru.html
+// https://tavportal.ru/blog/linux/183-rabota-s-paketami-pri-pomoshhi-dpkg
+// https://debian-handbook.info/browse/ru-RU/stable/sect.manipulating-packages-with-dpkg.html
+// https://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN77
+// https://wiki.merionet.ru/servernye-resheniya/66/upravlenie-bibliotekami-v-linux/
+
+поищем установленную библиотеку lib jpegxr в системе ubuntu
+
+ -ljxrglue
+ -ljpegxr
+ 
+ 
+sudo apt search ljxrglue
+sudo apt search ljpegxr
+
+
+
+
+
+//----------------------------------------------------------
+если сам собрал
+- jxrlib
+sudo apt search jxrlib
+
+
+//------------------------------ Поиск библиотеки [1]----------------------------
+если установлены библиотеки по умолчанию изubuntu репозитория
+установка уже скомпилированных библиотек:
+sudo apt install libjxr0
+sudo apt install libjxr-dev
+
+
+
+sudo apt search libjxr0
+sudo apt search libjxr-dev
+//------------------------------ Поиск библиотеки [2]----------------------------
+
+
+
+// ------------ Посмотреть какие библиотеки находятся в кеше ld [1] ----------
+Посмотреть какие библиотеки находятся в кеше ld.cache можно командой:
+
+ldconfig -p
+
+
+Также мы можем проверить находится ли там определенная библиотека:
+
+
+ldconfig -p | grep libjxr0
+ldconfig -p | grep libjxrglue  - есть
+
+
+// ------------ Посмотреть какие библиотеки находятся в кеше ld [2] ----------
+
+
+//------------------------------Удаление  библиотеки [1]----------------------------
+
+Удаление библиотеки
+
+
+sudo apt remove libjxr0
+sudo apt remove libjxr-dev
+//------------------------------Удаление  библиотеки [2]----------------------------
+
+// --------------------- указать программе где нужно искать библиотеки [1] --------------------------------
+
+Еще один способ указать программе где нужно искать библиотеки - это переменная LD_LIBRARY_PATH. Например:
+
+ export LD_LIBRARY_PATH=/home/user/lib/
+ 
+ 
+// --------------------- указать программе где нужно искать библиотеки [2] --------------------------------
+
+
+// ------------- Показать зависимости пакета: [1]--------------
+apt-cache depends пакет
+
+// ------------- Показать зависимости пакета: [2dpkg --list 'foo*']--------------
+
+//=================== dpkg =============================
+//------------------------------------------------------
+//--------------- Удаление своей сборки jpegxr [1]--------------------
+
+  dpkg -r jxrlib
+  dpkg -r libjpegxr
+  
+//--------------- Удаление своей сборки jpegxr [2]--------------------
+  
+  
+  
+//--------------- Посмотреть установленные пакеты [1] -------------------------
+
+// --- Эта команда выведет для каждого пакета однострочную сводку, включающую два символа состояния (объясняемые в заголовке), имя пакета, установленную версию и краткое описание.
+dpkg --list   
+
+// To learn the status of packages whose names match any pattern beginning with "foo", run the command:// 
+// узнать статус пакета чье имя совпадает с шаблоном 'foo*'
+dpkg --list 'foo*'
+
+// Чтобы получить более подробный отчёт о состоянии определённого пакета, выполните команду:
+dpkg --status имя_пакета
+
+// Чтобы вывести список файлов установленного пакета foo, выполните команду
+dpkg --listfiles foo
+
+
+// Чтобы определить, в каком пакете содержится файл с именем foo, выполните одну из следующих команд:
+dpkg --search foo
+
+//  Чтобы получить список всех установленных пакетов, введите:
+sudo dpkg-query -l | less
+
+// Вы можете отфильтровать вывод dpkg-query -l с помощью команды grep :
+sudo dpkg-query -l | grep package_name_to_search
+
+// Создайте список всех установленных пакетов
+sudo dpkg-query -f '${binary:Package}n' -W > packages_list.txt
+
+// Теперь, когда у вас есть список, вы можете установить те же пакеты на новый сервер с помощью:
+sudo xargs -a packages_list.txt apt install
+
+
+// Dpkg, установка пакета  Для установки .deb пакета используется ключ -i (--install):
+dpkg -i flashpluginnonfree_2.8.2+squeeze1_i386.deb
+
+// Dpkg, список установленных пакетов, Чтобы посмотреть установленные пакеты, используется ключ -l (--list):
+dpkg -l
+
+// Чтобы узнать установлен-ли конкретный пакет, нужно указать его имя:
+dpkg -l nginx
+
+//  Dpkg, удалить пакет, Для удаления .deb пакета используется ключ -r (--remove) с указанием имени пакета, например flashpluginnonfree, полное название flashplugin-nonfree_3.2_i386.deb, указывать не обязательно.
+// Ключ -r позволяет удалить только сам пакет, чтобы удалить пакет вместе с файлами конфигурации, вместо -r, используйте ключ -P (purge):
+dpkg -r flashpluginnonfree
+
+
+// Dpkg, просмотр содержимого пакета, Чтобы посмотреть содержимое пакета, используется ключ -c (--contents):
+dpkg -c flashplugin-nonfree_3.2_i386.deb
+
+// Dpkg, проверить, установлен пакет или нет, Для этого используется ключ -s (--status)
+dpkg -s flashplugin-nonfree
+
+//Dpkg, куда установлены файлы пакета, Чтобы посмотреть расположение, установленных пакетом файлов, используйте ключ -L (--listfiles):
+dpkg -L mysql-common
+
+// Dpkg, установить все пакеты из конкретной директории, Чтобы рекурсивно обойти указанную директорию и ее поддиректории, устанавливая все файлы *.deb, используйте ключи -R (--recursive) и -i (--install). Следующая команда установит все *.deb файлы из директории debpackages:
+
+dpkg -R --install debpackages/
+
+//  Dpkg, распаковать пакет, не конфигурируя его, Для распаковки пакета используется опция --unpack, при этом не будет выполняться конфигурирование или установка:
+dpkg --unpack flashplugin-nonfree_3.2_i386.deb
+
+// Dpkg, конфигурирование распакованного пакета, Опция --onfigure выполнит переконфигурацию уже распакованного пакета
+dpkg --configure flashplugin-nonfree
+
+// Dpkg, обновить информации о доступности пакета, Опция --update-avail обновляет устаревшую информацию о доступности пакета в файле пакетов:
+dpkg –-update-avail package_name
+
+// Dpkg, удаление информации о доступности пакетов, Опция --clear-avaial удалит текущую информацию о доступности пакетов
+dpkg –-clear-avail
+
+//  Dpkg, забыть удаленные и неиспользуемые пакеты, Чтобы система «забыла» удаленные и неиспользуемые пакеты, служит опция --forget-old-unavail:
+dpkg --forget-old-unavail
+
+// Раздельная распаковка и настройка
+ dpkg --unpack man-db_2.8.5-2_amd64.deb
+
+//  Иногда dpkg по той или иной причине не может установить пакет и возвращает ошибку; если пользователь даёт указание проигнорировать эту ошибку, 
+// будет выдано лишь предупреждение; для этого существуют различные опции --force-*. Команда dpkg --force-help, или документация этой команды, выдаст полный список таких опций. 
+// Самой частой ошибкой, с которой вам придётся рано или поздно столкнуться, является конфликт файлов. Когда пакет содержит файл, который уже установлен другим пакетом,
+// dpkg откажется устанавливать его, и мы получим такое сообщение:
+
+Распаковывается пакет libgdm (из файла .../libgdm_3.8.3-2_amd64.deb) …
+dpkg: ошибка при обработке параметра /var/cache/apt/archives/libgdm_3.8.3-2_amd64.deb (--unpack):
+ попытка перезаписать «/usr/bin/gdmflexiserver», который уже имеется в пакете gdm3 3.4.1-9
+
+
+// В этом случае, если вы считаете, что замена этого файла не представляет существенной опасности для стабильности вашей системы (зачастую это именно так), 
+// вы можете использовать опцию --force-overwrite, которая сообщит dpkg о необходимости проигнорировать эту ошибку и перезаписать файл.
+// Хотя есть много опций --force-*, только --force-overwrite рекомендуется для регулярного использования. Остальные предназначены только для исключительных случаев,
+// и лучше не трогать их, пока это возможно, чтобы соблюдать правила, заложенные при создании пакета. Не забывайте, что эти правила являются гарантией целостности и стабильности системы.
+
+//--------------- Посмотреть установленные пакеты [2] -------------------------
+
+
+
+
+//----------------- что такое LD_LIBRARY_PATH [1]---------------------------------------
+
+
+// набрать команду, где обязательно указатеть: $LD_LIBRARY_PATH: - чтобы сохранить старые настройки
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib 
+
+// затем 
+sudo ldconfig
+
+
+
+//--------
+// если надо подключить библиотеку которая находится в по пути /home/vadim/Projects/Project/libs/libmath.so
+// укажем путь до файла libmath.so:      /home/vadim/Projects/Project/libs/
+
+//export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/Projects/Project/libs/
+sudo export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/jxrlib-1.1/lib
+
+// затем 
+sudo ldconfig
+
+
+//-------------
+
+You should add more details about your distribution, for example under Ubuntu the right way to do this is to add a custom .conf file to /etc/ld.so.conf.d, for example
+
+sudo gedit /etc/ld.so.conf.d/randomLibs.conf
+inside the file you are supposed to write the complete path to the directory that contains all the libraries that you wish to add to the system, for example
+
+/home/linux/myLocalLibs
+remember to add only the path to the dir, not the full path for the file, all the libs inside that path will be automatically indexed.
+
+Save and run sudo ldconfig to update the system with this libs.
+//---------------------
+
+You can add it to your ~/.bashrc:
+
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/your/custom/path/' >> ~/.bashrc
+
+
+--- Проверка зависимостей библиотек---
+
+// вариант 1
+// Посмотреть от каких библиотек зависит программа 
+ldd -d path/to/the/programm
+ldd path/to/the/programm
+
+ldd -d /home/vadim/Project/TASK/TMK-DCL2/build/bin/storage_client_saveRAWData
+ldd /home/vadim/Project/TASK/TMK-DCL2/build/bin/storage_client_saveRAWData
+
+
+// вариант 2
+в mc midnigth commander навести на файл и нажать F3
+
+
+// в apt посмотреть библиотеку
+sudo apt list liblzma
+
+// еще посмотреть зависимости
+apt-cache rdepends liblzma
+
+// еще посмотреть пакет
+dpkg -l |grep 'ii  lib'
+
+
+// посмотреть для библиотеки liblzma
+dpkg -l |grep 'ii  liblzma'
+
+
+
+// удалить установленную библиотеку  libfmt-vadim
+apt-get --purge remove libfmt-vadim
+apt-get --purge remove liblzma
+
+// удалить библиотеку libfmt-v801-vadim
+for remove 
+dpkg -r libfmt-v801-vadim
+
+//========================================== PKG-CONFIG =====================================
+// Установим pkg-config 
+ sudo apt install pkg-config 
+
+// https://ru.bmstu.wiki/Pkg-config
+
+// содержание libjxr.pc файла
+
+Ниже приводится краткое описание полей ключевых слов.
+
+    Name: читаемое человеком имя библиотеки или пакета. Это не влияет на использование инструмента pkg-config, который использует имя файла .pc.
+    Description: Краткое описание пакета.
+    URL: URL, где люди могут получить дополнительную информацию и загрузить пакет.
+    Version: строка, определяющая версию пакета.
+    Requires: список пакетов, необходимых для этого пакета. Версии этих пакетов могут быть указаны с помощью операторов сравнения =, <,>, <= или> =.
+    Requires.private: Список частных пакетов, необходимых для этого пакета, но не предназначенных для приложений. Здесь также применяются правила, специфичные для версии, из поля Requires.
+    Conflicts: необязательное поле, описывающее пакеты, с которыми конфликтует этот. Здесь также применяются правила, специфичные для версии, из поля Requires. Это поле также принимает несколько экземпляров одного и того же пакета. Например, Conflicts: bar < 1.2.3, bar >= 1.3.0.
+    Cflags: флаги компилятора, специфичные для этого пакета, и любые требуемые библиотеки, которые не поддерживают pkg-config. Если требуемые библиотеки поддерживают pkg-config, их следует добавить в Requires или Requires.private.
+    Libs: флаги ссылок, специфичные для этого пакета, и любые необходимые библиотеки, которые не поддерживают pkg-config. Здесь применяется то же правило, что и Cflags.
+    Libs.private: флаги ссылок для частных библиотек, которые требуются для этого пакета, но не для приложений. Здесь применяется то же правило, что и Cflags.
+
+// посмотреть пути по которым по умолчанию ищет pkg-config
+pkg-config --variable pc_path pkg-config
+
+// установим путь до libjxr.pc где содержится информация об установленной библиотеке
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/lib/jxrlib-1.1/lib/pkgconfig
+
+// посмотреть значение переменной PKG_CONFIG_PATH - она указывает на дополнительные пути в которых pkg-config будет искать .pc файлы
+echo $PKG_CONFIG_PATH
+
+// использование pkg-config в CMAKE   
+// https://cmake.org/cmake/help/v3.0/module/FindPkgConfig.html
+
+//----------------------------
+
+
+// попытка найти и подключить библиотеку ljpegxr 
+ld -ljpegxr --verbose
+// то же для -ljxrglue
+ld -ljxrglue --verbose
+
+
+// добавлю путь до моей библиотеки
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/vadim/libjpegXR/build/
+
+// сделаю символическую ссылку
+// sudo ln -s /home/vadim/libjpegXR/build/libjpegxr.so /home/vadim/libjpegXR/build/libjxrglue.so
+// не сработало
+sudo ln -s /home/vadim/libjpegXR/build/libjpegxr.so   ljpegxr
+sudo ln -s /home/vadim/libjpegXR/build/libjxrglue.so  ljxrglue
+
+// скопировал по адресу /usr/local/lib - сработало
+
+
+//------------ посмотреть фукции в библиотеке ----------------------
+
+nm
+
+

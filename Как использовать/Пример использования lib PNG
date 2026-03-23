@@ -1,0 +1,53 @@
+// https://stackoverflow.com/questions/53237065/using-libpng-1-2-to-write-rgb-image-buffer-to-png-buffer-in-memory-causing-segme
+
+
+Using libpng 1.2 to write RGB image buffer to PNG buffer in memory causing segmentation fault
+
+
+
+
+
+
+// READING....
+
+png_image image; 
+memset(&image, 0, (sizeof image));
+image.version = PNG_IMAGE_VERSION;
+if (png_image_begin_read_from_memory(&image, file_buffer, length) == 0) 
+{
+    return -1;
+}
+
+png_bytep buffer;
+image.format = PNG_FORMAT_BGR;
+size_t input_data_length = PNG_IMAGE_SIZE(image);
+buffer = (png_bytep)malloc(input_data_length);
+memset(buffer, 0, input_data_length);
+
+if (png_image_finish_read(&image, NULL, buffer, 0, NULL) == 0) 
+{
+    return -1;
+}
+Writing to a memory buffer is also quite easy:
+
+// WRITING......
+
+png_image wimage;
+memset(&wimage, 0, (sizeof wimage));
+wimage.version = PNG_IMAGE_VERSION;
+wimage.format = PNG_FORMAT_BGR;
+wimage.height = 720;
+wimage.width = 720;
+
+// Get memory size
+bool wresult = png_image_write_to_memory(&wimage, nullptr, &wlength, 0, buffer, 0, nullptr);
+if (!wresult)
+{
+    cout << "Error: " << image.message << endl;
+}
+
+// Real write to memory
+unsigned char* wbuffer = (unsigned char*)malloc(wlength);
+wresult = png_image_write_to_memory(&wimage, wbuffer, &wlength, 0, buffer, 0, nullptr);
+
+write_png(Output_PNG, wbuffer, wlength);

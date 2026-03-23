@@ -1,0 +1,158 @@
+https://www.cyberforum.ru/boost-cpp/thread125784.html
+
+
+Здравствуйте!
+
+Я новичок в C++. Пытаюсь положить boost::unordered_map в shared memory со строкой в качестве ключа. На сколько я понял из документации, мне нужно выделять память под каждый ключ:
+
+C++: 
+	char_string key_object("test", alloc_inst);
+	map_value_type value(key_object, 1);
+	//Modify values and insert them in the map
+	mymap->insert(value);
+
+Проблема в том, что мне нужно добавлять элементы в unordered_map не только из той ф-ии, где инициируется разделяемая память, но и из других.
+
+Я пытался передать параметр alloc_inst в качестве аргумента, но получил segmentation fault на 33 строке.
+
+Вот полный код:
+
+#include <boost/interprocess/managed_shared_memory.hpp>
+#include <boost/interprocess/allocators/allocator.hpp>
+#include <boost/interprocess/containers/string.hpp>
+#include <iostream>
+#include <boost/unordered_map.hpp>     //boost::unordered_map
+#include <functional>                  //std::equal_to
+#include <boost/functional/hash.hpp>   //boost::hash
+ 
+using namespace boost::interprocess;
+ 
+//Typedefs of allocators and containers
+typedef managed_shared_memory::segment_manager                       segment_manager_t;
+typedef allocator<void, segment_manager_t>                           void_allocator;
+typedef allocator<char, segment_manager_t>                           char_allocator;
+typedef basic_string<char, std::char_traits<char>, char_allocator>   char_string;
+ 
+typedef int complex_data;
+ 
+//Definition of the map holding a string as key and complex_data as mapped type
+typedef std::pair<const char_string, complex_data>                      map_value_type;
+typedef std::pair<char_string, complex_data>                            movable_to_map_value_type;
+typedef allocator<map_value_type, segment_manager_t>                    map_value_type_allocator;
+typedef boost::unordered_multimap < char_string, complex_data
+         , boost::hash<char_string >  ,std::equal_to<char_string >
+         , map_value_type_allocator> complex_map_type2;
+ 
+ 
+complex_map_type2 * mymap;
+ 
+int f(void_allocator alloc_inst) {
+      for(int i = 0; i < 1000; ++i){
+         //Both key(string) and value(complex_data) need an allocator in their constructors
+         char_string key_object("test", alloc_inst);
+         map_value_type value(key_object, i);
+         //Modify values and insert them in the map
+         mymap->insert(value);
+      }
+}
+ 
+int main ()
+{
+   shared_memory_object::remove("MySharedMemory");
+   remove_shared_memory_on_destroy remove_on_destroy("MySharedMemory");
+   {
+      //Create shared memory
+      managed_shared_memory segment(create_only,"MySharedMemory", 65530);
+ 
+      //An allocator convertible to any allocator<T, segment_manager_t> type
+      void_allocator alloc_inst (segment.get_segment_manager());
+ 
+      complex_map_type2 *mymap = segment.construct<complex_map_type2>("MyHashMap")  //object name
+         ( 3, boost::hash<char_string>(), std::equal_to<char_string>()                  //
+         , segment.get_allocator<map_value_type>());                         //allocator instance
+     
+      std::cout << 1 << std::endl;
+      f(alloc_inst);
+      std::cout << 1 << std::endl;
+      for(complex_map_type2::iterator i = mymap->begin(); i != mymap->end(); ++i){
+        std::cout << i->first << "=" << i->second << std::endl;
+      }
+   }
+   return 0;
+}
+
+
+Пожалуйста, подскажите мне как добавлять элементы из других ф-ий в unordered_map в shared memory так, чтобы это не вызывало segfault'ов. Я уже три дня бьюсь над этим, перечесал весь гугль (возможно упустил что-то в английской документации).
+Помогите мне, пожалуйста!
+
+
+
+Решение найдено.
+
+
+
+#include <boost/interprocess/managed_shared_memory.hpp>
+#include <boost/interprocess/allocators/allocator.hpp>
+#include <boost/interprocess/containers/string.hpp>
+#include <iostream>
+#include <boost/unordered_map.hpp>     //boost::unordered_map
+#include <functional>                  //std::equal_to
+#include <boost/functional/hash.hpp>   //boost::hash
+
+using namespace boost::interprocess;
+
+//Typedefs of allocators and containers
+typedef managed_shared_memory::segment_manager                       segment_manager_t;
+typedef allocator<void, segment_manager_t>                           void_allocator;
+typedef allocator<char, segment_manager_t>                           char_allocator;
+typedef basic_string<char, std::char_traits<char>, char_allocator>   char_string;
+typedef allocator<int, segment_manager_t>                            int_allocator;
+
+typedef int complex_data;
+
+//Definition of the map holding a string as key and complex_data as mapped type
+typedef std::pair<const char_string, complex_data>                      map_value_type;
+typedef allocator<map_value_type, segment_manager_t>                    map_value_type_allocator;
+typedef boost::unordered_multimap < char_string, complex_data
+         , boost::hash<char_string >  ,std::equal_to<char_string >
+         , map_value_type_allocator> complex_map_type2;
+
+
+complex_map_type2 * mymap;
+managed_shared_memory segment(create_only,"MySharedMemory", 65530);
+void_allocator alloc_inst (segment.get_segment_manager());
+
+int f() {
+    for(int i = 0; i < 1000; ++i) {
+         char_string key_object("test", alloc_inst);
+         complex_data mapped_object(i);
+         std::cout << 1 << std::endl;
+         map_value_type value(key_object, mapped_object);
+         std::cout << 1 << std::endl;
+         mymap->insert(value);
+         std::cout << 1 << std::endl;
+      }
+}
+
+
+
+int main ()
+{
+   shared_memory_object::remove("MySharedMemory");
+   remove_shared_memory_on_destroy remove_on_destroy("MySharedMemory");
+   {
+      mymap = segment.construct<complex_map_type2>("MyHashMap")  //object name
+         ( 3, boost::hash<char_string>(), std::equal_to<char_string>()                  //
+         , segment.get_allocator<map_value_type>());                         //allocator instance
+     
+      std::cout << 1 << std::endl;
+      f();
+      std::cout << 1 << std::endl;
+      for(complex_map_type2::iterator i = mymap->begin(); i != mymap->end(); ++i){
+        std::cout << i->first << "=" << i->second << std::endl;
+      }
+   }
+   return 0;
+}
+
+

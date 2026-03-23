@@ -1,0 +1,27 @@
+-- insert data in table mandrels_defects_dictionary
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'scratch', 'long', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'nick', 'tiny size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'wear_out', 'big size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'abrasion', 'little size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'reflow', 'with rounded edges', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'crack', 'wide area', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+
+-- insert data in table pipes_defects_dictionary
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'scratch', 'long', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'nick', 'tiny size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'wear_out', 'big size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'abrasion', 'little size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'reflow', 'with rounded edges', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'crack', 'wide area', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');

@@ -1,0 +1,146 @@
+cur_work_13_09_2022
+
+//---- ---
+План работ на спринт: 12/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+
+
+//---- !!! ----
+origin/Winnum_module_get_connection_toDBPostgresql
+
+ветка:  Winnum_module_get_connection_toDBPostgresql  - связь datasender c базой данных
+//---- !!! ----
+
+------------------------------------------------------------------------
+--- select number records  with selected myobject_type  objects from table billets, or pipe or mandrels for selected Date---
+--- myobj_type_str - is a text 'mandrel', 'pipe' or 'billet'
+
+--- === billets=== ---
+CREATE OR REPLACE PROCEDURE find_number_billets_atDate_( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+LANGUAGE plpgsql
+AS $procedure$ 
+
+-- first transaction
+BEGIN
+
+
+number_objects_on_date :=   (         
+                                      SELECT COUNT(id)
+                                      FROM billets
+                                      WHERE (DATE(last_detection) == selected_date) );
+                            );
+
+ 
+COMMIT;
+END;
+$procedure$
+;
+
+
+--- === pipes=== ---
+CREATE OR REPLACE PROCEDURE find_number_pipes_atDate_( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+LANGUAGE plpgsql
+AS $procedure$ 
+
+-- first transaction
+BEGIN
+
+
+number_objects_on_date :=   (         
+                                      SELECT COUNT(id)
+                                      FROM pipes
+                                      WHERE (DATE(last_detection) == selected_date) );
+                            );
+
+ 
+COMMIT;
+END;
+$procedure$
+;
+
+
+
+--- === mandrels=== ---
+CREATE OR REPLACE PROCEDURE find_number_mandrels_atDate_( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+LANGUAGE plpgsql
+AS $procedure$ 
+
+-- first transaction
+BEGIN
+
+
+number_objects_on_date :=   (         
+                                      SELECT COUNT(id)
+                                      FROM mandrels
+                                      WHERE (DATE(last_detection) == selected_date) );
+                            );
+
+ 
+COMMIT;
+END;
+$procedure$
+;
+
+
+
+========================================================================
+-----
+2022-08-25 - 34 rows
+2022-08-26 - 32 rows
+2022-09-13 - 19 rows
+2022-09-15 - 42 rows
+2021-08-26 - 1
+2022-09-19 - 763 rows
+2022-09-21 - 14 rows
+
+======================================================
+                                    
+--- billet ---                                      
+SELECT COUNT(id)
+FROM billets
+WHERE  (DATE(last_detection) == selected_date) );
+
+--- pipe ---
+SELECT COUNT(id)
+FROM pipes
+WHERE  (DATE(last_detection) == selected_date) );
+
+--- mandrel ---
+SELECT COUNT(id)
+FROM mandrels
+WHERE  (DATE(last_detection) == selected_date) );
+=======================================================
+
+SELECT COUNT(id)
+FROM billets
+WHERE  (DATE(last_detection) = DATE('2022-08-25'));
+
+//------
+
+
+git checkout -b v2/feature/TMKDCL-792_fix_write_ordinates_of_lengths_values_forDB_billet
+работаю над 792          v2/feature/TMKDCL-792_fix_write_ordinates_of_lengths_values_forDB_billet
+
+//--------------------------------------------------------------------------------------------------------------------------------------
+работаю над 780:  сделать rpc соединение между приложениями datasender отправляющим данные в Winnum и отправляющим данные в DB
+приложение datasender отправляющее данные в Winnum может запросить некооторые данные от datasender отправляющее данные в DB, например 
+
+
+git checkout -b v2/feature/TMKDCL-780_make_rpc_connection_for_application_datasender_to_Winnum_Postgresql
+
+
+//--------------------------------------------------------------------------------------------------------------------------------------

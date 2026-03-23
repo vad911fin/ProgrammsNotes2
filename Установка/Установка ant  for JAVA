@@ -1,0 +1,3 @@
+ --- уставновка системы сборки ant ---
+    sudo apt install ant
+

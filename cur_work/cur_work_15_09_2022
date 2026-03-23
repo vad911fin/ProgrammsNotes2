@@ -1,0 +1,107 @@
+cur_work_13_09_2022
+
+//---- ---
+План работ на спринт: 12/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum. 
+ветка: 647 
+ветка: 632 
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.
+
+
+
+//------
+работаю над 781
+признак корректнотности данных - 
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum. 
+TMKDCL-781_add_inStructResult_base_classMember_enum_hasError
+
+git checkout -b TMKDCL-781_add_inStructResult_base_classMember_enum_hasError
+
+
+781 - сделать перечисление enum hasErrors {NOT_DEFINED, NOT_INIT, GOOD, BAD, PROBLEMS...};
+
+//------
+работаю над 785
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.
+
+boost::optional<int>         _forceTheSame;
+
+
+
+
+
+//--- from system disk --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db"
+
+//--- from other disk - Oleg's archive --- not Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_.*.db"
+
+// --- from system disk - Oleg's archive --- not Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+// --- from system disk - Oleg's archive ---     --- for cameraID = 1 --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=1 --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+actual filter mode: FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID
+
+
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --same_settings --cameraID=5 --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --same_settings --cameraID=0 --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --same_settings --cameraID=0 --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db"
+
+
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=1 --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db" 
+
+//---
+//--- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=1 --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//--- Work
+// --- camera_id =5 отсуствует 
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=5 --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=5 --same_settings  --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//--- Work
+// --- настройки для camera_id=0 отсуствует 
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=0 --same_settings  --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+
+//--- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//------------------------ Exception -------
+
+
+tmk::common::error::RuntimeError
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

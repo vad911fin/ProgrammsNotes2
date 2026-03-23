@@ -1,0 +1,98 @@
+Наверное надо в первую очередь надо три таблицы 
+для FrameData_mandrel, FrameData_pipe, FrameData_billet
+
+
+/* формат создание таблицы для Postgresql */
+CREATE TABLE mandrel_defect 
+( 
+ id                   SERIAL PRIMARY KEY,
+ mandrel_id           INTEGER NOT NULL,
+ defect_id            INTEGER NOT NULL,
+ detected_timestamp   TIMESTAMP NOT NULL, 
+ length               DOUBLE PRECISION NOT NULL,
+ depth                DOUBLE PRECISION NOT NULL,
+ position             DOUBLE PRECISION NOT NULL, 
+ image_url            TEXT NOT NULL,
+ name                 TEXT NOT NULL,
+ description_url TEXT NOT NULL,
+ defect_type          INTEGER NOT NULL,  // can be string:    TEXT NOT NULL,
+ dimention          TEXT NOT NULL,
+ precision            DOUBLE PRECISION NOT NULL,
+ size               DOUBLE PRECISION NOT NULL,
+ ); 
+ 
+//*** check
+CREATE TABLE mandrels 
+( 
+ id             SERIAL PRIMARY KEY,
+ tech_id        INTEGER NOT NULL,
+ camera_id      INTEGER NOT NULL,
+ condition      BOOLEAN NOT NULL,
+ number         TEXT NOT NULL,
+ diameter       DOUBLE PRECISION NOT NULL,
+ last_detection TIMESTAMP NOT NULL
+);
+
+
+ 
+/*=================== pipe (труба)=================*/
+
+
+//*** check
+CREATE TABLE pipes
+( 
+ id              SERIAL PRIMARY KEY,
+ id_num_in_day   INTEGER NOT NULL,
+ billet_id       INTEGER NOT NULL,
+ mandrel_id      INTEGER NOT NULL,
+ tech_id         INTEGER NOT NULL,
+ camera_id       INTEGER NOT NULL,
+ condition       BOOLEAN NOT NULL,
+ detected        TIMESTAMP NOT NULL,
+ detect_location INTEGER NOT NULL,
+);
+
+
+
+
+CREATE TABLE pipe_defects
+( 
+ id              SERIAL PRIMARY KEY,
+ pipe_id         INTEGER NOT NULL,
+ detected        TIMESTAMP NOT NULL,
+ length          DOUBLE PRECISION NOT NULL,
+ depth           DOUBLE PRECISION NOT NULL,
+ position        DOUBLE PRECISION NOT NULL,
+ image_url       TEXT NOT NULL,
+ name            TEXT NOT NULL,
+ description_url TEXT NOT NULL,
+ defect_type     INTEGER NOT NULL,  // can be string:    TEXT NOT NULL,
+ dimension       INTEGER NOT NULL,
+ precision       DOUBLE PRECISION NOT NULL,
+ description_id  INTEGER NOT NULL,
+ detect_location INTEGER NOT NULL,
+ );
+
+
+
+
+/*===================billets (гильзы) =================*/
+
+
+CREATE TABLE billets
+( 
+ id              SERIAL PRIMARY KEY,
+ description_id  INTEGER NOT NULL,
+ bar_id          INTEGER NOT NULL,
+ tech_id         INTEGER NOT NULL,
+ camera_id       INTEGER NOT NULL,
+ condition       BOOLEAN NOT NULL,
+ detected        TIMESTAMP NOT NULL,
+ diameter1       DOUBLE PRECISION NOT NULL,
+ diameter2       DOUBLE PRECISION NOT NULL,
+ diameter3       DOUBLE PRECISION NOT NULL,
+ length          DOUBLE PRECISION NOT NULL,
+ image_url       TEXT NOT NULL
+);
+
+

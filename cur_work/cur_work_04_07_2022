@@ -1,0 +1,17 @@
+ - 735  -  Добавить к urlencoded строке посылки в виннум таймстэмп ивента    
+ - 707  -  Добавить массив объектов класса Deffect в производный класс от структуры Result 
+ - 685  -  Service_Pack.h - лишний
+ 
+ //----------------------------------------------------------------------------------------
+  - 707  -  Добавить массив объектов класса Deffect в производный класс от структуры Result 
+ 
+tmk::dbpg
+ 
+tmk::dbpg::Connection_toDB 
+
+
+
+
+void work_billet(Connection_toDB& connectionToDB);
+void work_pipe(Connection_toDB& connectionToDB);
+void work_mandrel(Connection_toDB& connectionToDB);

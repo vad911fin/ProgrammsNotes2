@@ -1,0 +1,18 @@
+репозиторий: 
+git clone https://github.com/libarchive/libarchive.git
+
+
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/libarchive/build_libarchive/libarchive-vadim_3.5.2-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libarchive-vadim
+
+**********************************************************************
+

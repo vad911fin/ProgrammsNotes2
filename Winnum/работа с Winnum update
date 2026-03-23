@@ -1,0 +1,608 @@
+Сборка проекта
+// --- использовать эту строчку ---
+//---- первый вариант  ---
+git clone --recurse-submodules  git@github.com:tmk-org/TMK-DCL2.git
+в папке ссобмодулями перейти в нужную ветку
+
+
+//---- второй вариант более безопасный ---
+git clone git@github.com:tmk-org/TMK-DCL2.git
+cd TMK-DCL2
+git submodule update --init --recursive
+cd third-party
+cd colmap
+git checkout TMKDCL-512_oleg_dev    # change branch in submodule colmap
+
+
+//---------------------------------------------------------------------------------------------------
+// --- для скачивания библиотек, которые оформлены как субмодули нашего проекта делаем следующее: ---
+
+1. Зайти в главную, корневую папку проекта cd TMK-DCL2
+git submodule init
+git submodule update
+
+// --- в субмодуле colmap перейти на ветку: git checkout TMKDCL-512_oleg_dev ---
+git checkout TMKDCL-512_oleg_dev 
+
+// --- в субмодуле  rpclib перейти на ветку:  TMKDCL-758_enums_marshalling ---
+git checkout TMKDCL-758_enums_marshalling 
+//---------------------------------------------------------------------------------------------------
+
+
+
+
+--- набор сигналов  для BILLET ---
+CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR, CVS.D2.5.1, CVS.D2.5.2, CVS.D2.5.3, CVS.D2.5.4, CVS.D2.5.5, CVS.D2.5.99, CVS.D2.5.100, CVS.D2.5.101, CVS.D2.5.102 
+
+--- набор сигналов для PIPE ---
+CVS.D3, CVS.D3.1, CVS.D3.2, CVS.D3.6, CVS.D3.3, CVS.D3.4, CVS.D3.4.1, CVS.D3.4.3, CVS.D3.4.4, CVS.D3.5.5, CVS.D3.5.6, CVS.D3.5.7, CVS.D3.5.8, CVS.D3.5.9, CVS.D3.5.10, CVS.D3.5.11, CVS.D3.CR, CVS.D3.ERR
+
+
+
+--- набор сигналов для MANDREL ---
+//--- new pack ---
+CVS.D1, CVS.D1.1, CVS.D1.2, CVS.D1.3, CVS.D1.4, CVS.D1.5, CVS.D1.5.1, CVS.D1.5.2, CVS.D1.5.3, CVS.D1.5.4, CVS.D1.5.5, CVS.D1.5.6, CVS.D1.5.7, CVS.D1.5.8, CVS.D1.5.9, CVS.D1.5.10, CVS.D1.5.11, CVS.D1.CR, CVS.D1.ERR
+
+
+
+
+
+в поле вставить значение 
+ - Product ID (UUID):   F93ED274-BF15-4BFC-B8E6-1B906DF98FE3
+ - ASCI ID of one of several signals with comma as separator   CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR
+ - AGGREGATION
+ - DESC
+ 
+ - отметить чекбокс show hash Values
+
+
+
+//--- сгенерируем файл config.json 
+// конфиг можно создать при помощи команды :
+./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR
+
+
+
+использованные сигналы
+сигналы : CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR
+
+
+//--- запуск троицы clientFakeCamera - eer_ImageCapture - saver_RawDataToSQLite_multiThread ---
+
+
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60011 --config=config.json --configSection=defaultConfigName_serverImageCapture00
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60011 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client
+
+
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json
+ 
+ 
+// --- создатель и чтец из рингбуфера --- 
+./storage_creatorResult
+./storage_readerResult
+ 
+ 
+// --- запуск троицы генерация struct Result и сохранение в ringbuffer   и запись в БД и Winnum ---
+ 
+// --- генерация struct Result и сохранение в ringbuffer
+./storage_createStructResult
+./storage_creatorResult
+
+
+// чтение struct Result и из ringbuffer и сохранение  в Winnum
+./storage_client_saveToDB --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+// чтение struct Result и из ringbuffer и сохранение  в BD Postgresql
+./storage_client_saveToDB --DB --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+//---------------------------------------------------------------------
+
+// получить картинки из базы данных 
+
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1 --rec_to=20 --config=config.json
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1 --config=config.json
+
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=7 --rec_from=1 --rec_to=10
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=7 --rec_from=1
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=1 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=3 --rec_from=1
+
+
+
+//===========================================================================================
+Примеры команд для получения данных:
+//-------------------------------------------------------------------------------------------
+путь указываю в config.json в секции "SQLiteConnection_Config" , в поле : "name_DBSQLite"
+/home/vadim/Dataset/factory/compressedDB_2022-05-06_18_45_53.650398_0.db 
+
+ветка: v2/feature/TMKDCL-648_export_from_SQLiteDB_by_camera_id
+команды: 
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=1 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=3 --rec_from=1
+
+- 571 фраме
+
+SELECT id FROM " + table_name + " WHERE id >= " +  min_id + " AND id <= " + max_id + ";";
+
+
+SELECT id FROM table_data  WHERE id >=1 and camera_id = 0;
+SELECT data_id from table_raw_frame_index WHERE camera_id == 0 AND data_id >= 1;
+
+SELECT frame_id from table_data WHERE 
+
+144  - camera 0
+144  - camera 1
+147  - camera 2
+     - camera 3
+----
+435
+
+//-------------------------------------------------------------------------------------------
+
+ветка : v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG
+
+
+путь указываю в config.json в секции "SQLiteConnection_Config" , в поле : "name_DBSQLite" значение: 
+"compressedDB_2022-05-06_18_45_53.650398_0.db" 
+в поле : data_folder  :   "/home/vadim/Dataset/factory/"
+// default name of DB: "data_channelDB.db",
+// default folder:     "data_folder"
+команда:
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=1 --rec_from=1 --config=config.json
+
+
+
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1 --config=config.json
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=1 --rec_from=1 --config=config.json
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1 --config=config.json
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=3 --rec_from=1 --config=config.json
+
+//--- test string
+                                           "data_folder/data_channelDB_2022-07-14_17_06:38.868355_0.db"
+                                           
+
+SQLITE_ERROR
+*&_pDB: 0x5555555fa0d8
+
+                                           
+                                           
+./exporter_SQLite --path_toDB=data_folder  --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1 
+
+
+// --- work ---
+./exporter_SQLite --path_toDB='~/петя и иван' --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+
+./exporter_SQLite --path_toDB="/home/vadim/T1 2" --nameDBfile=data_channelDB_2022-07-14_17_06:38.868355_0.db   --path_load=/home/vadim/pic   --filename=image   --type_file=png   --cameraID=1 --rec_from=1
+
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=21 --rec_from=1 --config=config.json
+
+./exporter_SQLite --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=3 --rec_from=1 
+
+//===================================================
+//--- сохранить в Postgresql,  в Winnum ------
+
+//--- создание структуры Result в рингбуфере --- 
+./storage_creatorResult     // create struct Result in ringbuffer
+./storage_readerResult      // read struct  Result in ringbuffer
+
+
+//----------- ветка  v2/demo [1]------
+storage_client_saveToDB - старое название программы сохраняющей в Postgresql и Winnum (новое название в ветке 624 я предполагаю : datasender_to_Winnum_Postgresql)
+
+// --- save in DB postgresql struct Result---
+./storage_client_saveToDB --DB       --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+// --- save in Winnum struct Result---
+./storage_client_saveToDB --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+//----------- ветка  v2/demo [2]------
+
+
+./datasender_to_Winnum_Postgresql --DB       --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+// --- save in Winnum struct Result---
+./datasender_to_Winnum_Postgresql --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+//===================================================
+//--- создание ObjectDescriptor в shared memory Boost
+./storage_server_create   
+./storage_client_add
+
+// --- save in DB postgresql Object Descriptor---
+./datasender_to_Winnum_Postgresql --modeDB       --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+// --- save in Winnum Object Descriptor---
+./datasender_to_Winnum_Postgresql --modeWinnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+/// --- !!! old mode of Kate pipeline !!! dont work---
+./datasender_to_Winnum_Postgresql --modeDB       --nameRB=RBName  --nameSegment=segment_0  --config=config.json
+./datasender_to_Winnum_Postgresql --modeWinnum   --nameRB=RBName  --nameSegment=segment_0  --config=config.json
+
+
+./datasender_to_Winnum_Postgresql --DB       --nameRB=RBName  --nameSegment=segment_0  --config=config.json
+./datasender_to_Winnum_Postgresql --Winnum   --nameRB=RBName  --nameSegment=segment_0  --config=config.json
+//===================================================
+
+
+
+
+//  some commands
+// --- creates object Result in RB 
+    ./creatorResult3Types --object=pipe    --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+    ./creatorResult3Types --object=mandrel --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+    ./creatorResult3Types --object=billet  --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+//     
+//     --- read object Result in RB 
+    ./readerResult3types --object=pipe    --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+    ./readerResult3types --object=mandrel --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+    ./readerResult3types --object=billet  --rb=RBName --shm=segment_0  --max_size=100000 --num_obj=10000 --maxReaders=10
+//    
+//    
+//    // default object type = billet
+    ./readerResult3types
+//    // default object type = billet
+    ./creatorResult3Types    ./readerResult3types    
+    
+    
+//===================================================
+настройки для 3х камер  cameraID задается с консоли
+
+
+
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60000 --config=config.json --configSection=defaultConfigName_serverImageCapture00
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60001 --config=config.json --configSection=defaultConfigName_serverImageCapture01
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60002 --config=config.json --configSection=defaultConfigName_serverImageCapture02
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --cameraID=0
+./client_FakeCamera --ip_server=127.0.0.1 --port=60001 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client01 --cameraID=1
+./client_FakeCamera --ip_server=127.0.0.1 --port=60002 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client02 --cameraID=2
+
+
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json
+
+работает сполучением данных из командной строки, если установлено 3 сегмента
+
+
+//-----------------------------------------------------------
+ настройки для 3х камер  cameraID задается с config.json
+
+
+
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60000 --config=config.json --configSection=defaultConfigName_serverImageCapture00
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60001 --config=config.json --configSection=defaultConfigName_serverImageCapture01
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60002 --config=config.json --configSection=defaultConfigName_serverImageCapture02
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=fake_camera_settings_00
+./client_FakeCamera --ip_server=127.0.0.1 --port=60001 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client01 --config=config.json --configSection=fake_camera_settings_01
+./client_FakeCamera --ip_server=127.0.0.1 --port=60002 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client02 --config=config.json --configSection=fake_camera_settings_02
+
+
+./client_FakeCamera --config=config.json --configSection=fake_camera_settings_00
+./client_FakeCamera --config=config.json --configSection=fake_camera_settings_01
+./client_FakeCamera --config=config.json --configSection=fake_camera_settings_02
+
+
+
+./saver_RawDataToSQLite_multiThread --writeDB --use_jpegXR --config=config.json
+
+//====================================================================================================================================
+
+./exporter_SQLite
+
+
+//-------------------------------------------------------------------------------------------------------------------
+примеры команд при работе с версией Exporter в ветке TMKDCL-743
+   
+
+// --- work ---  Range On, cameraID On ---
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --rec_from=5  --rec_to=10 --cameraID=1  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+//--- work --- Range Off, cameraID Off
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+// --- work ---  Range On, cameraID On
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --rec_from=10  --cameraID=0  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+// --- work ---  Range On, cameraID On
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --rec_to=10  --cameraID=0  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+
+// --- work --- Range Off, cameraID On
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --cameraID=1 --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+
+// --- work --- Range On, cameraID Off --- all record with data_id=5 till data_id=10
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --rec_from=5  --rec_to=10  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --rec_from=5  --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db
+
+
+// --- try to use regex --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic  --cameraID=1 --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_[0-9].db
+
+
+// --- try to use regex --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB=data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db
+
+// --- try to use regex --- Work  filename with spaces
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="data_folder/data_channelDB_2023 -06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="data_folder/data_channelDB_2023 -06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db"
+
+
+//--- from system disk --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_.*.db"
+
+//--- from other disk - Oleg's archive --- not Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_.*.db"
+
+// --- from system disk - Oleg's archive --- not Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+// --- from system disk - Oleg's archive ---     --- for cameraID = 1 --- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=1 --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+
+actual filter mode: FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID
+//-----------------------------------------------------------------------------------------------------
+// --- запуск в режиме инфраструктура через приложение ./head-server
+// конфиги для запуска лежат в папке :  /home/vadim/Documents/ProgrammsNotes2/Config_json/config_infrastructure
+
+./storage_creatorResult
+./storage_readerResult
+
+// const std::string name_RingBuffer = "RBName";
+// const std::string name_SegmentSHM = "segment_0";
+
+./storage_creatorResult --nameRB=RBName --nameSegment=segment_0 --maxSizeObject=100000    --maxNumObjects=1000      --maxReaders=10
+
+
+
+//----------------------------------------------------
+
+ ./head-server --config=config.json
+ 
+ server start
+ ./storage_readerResult
+  
+ ./shm_deleteSHM
+ //----------------------------------------------
+
+// --- убить процесс по имени ---
+ pkill head-server
+ pkill -KILL  head-server
+
+
+
+// --- убить процесс по pid ---
+kill 20446
+
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "",
+        "command_queue_size": 3,
+        "main_soa_address": "127.0.0.1",
+        "main_soa_concurrency": 2,
+        "main_soa_port": 57929,
+        "minimal_boost_size": 0,
+        "object_name": "default",
+        "port": 0,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "",
+        "shmem_data_size": 0
+    }
+
+//-----------------------------------------------------
+
+./storage_creatorResult --nameRB=RBName   --nameSegment=segment_0  --maxSizeObject=10000 --maxNumObject=1000 --maxReaders=10 --work_mode=Infrastructure
+./storage_creatorResult --nameRB=RBName   --nameSegment=segment_0  --maxSizeObject=10000 --maxNumObject=1000 --maxReaders=10 --work_mode=Standalone
+./storage_creatorResult --nameRB=RBName --nameSegment=segment_0 --maxSizeObject=100000    --maxNumObjects=1000      --maxReaders=10
+
+
+
+
+
+    
+// ---storage_creatorResult  в режиме Standalone  работает--- 
+./storage_creatorResult --nameRB=RBName   --nameSegment=segment_0  --maxSizeObject=10000 --maxNumObject=1000 --maxReaders=10 --work_mode=Standalone --config=config.json
+
+./datasender_to_Winnum_Postgresql --DB       --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone // работает
+// --- save in Winnum struct Result---
+./datasender_to_Winnum_Postgresql --Winnum   --nameRB=RBName  --nameSegment=segment_0  --config=config.json  --work_mode=Standalone
+
+"shmem_data_name": "TMK_shm_memory", -> "shmem_data_name": "segment_0",
+
+
+//------------ Работает ----
+
+./server_ImageCapture  --config=config.json  --configSection=serverImageCapture00 --work_mode=Infrastructure
+./server_ImageCapture  --config=config.json  --configSection=serverImageCapture00 --work_mode=Standalone
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=6 --time=6s --path=/home/vadim/img_client00
+
+--looping=readDB
+Example: ./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=readDB --cameraID --portion=800 --time=40s --path=/home/user/pic
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=readDB --cameraID --portion=800 --time=40s --path=/home/user/pic
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=6 --time=6s --config=config.json
+
+//------------ Работает ----
+
+
+
+
+//==============================================================
+//===  Запись в БД и Winnum  объекта Result 3х типов (начало)===
+//==============================================================
+--- Для режима --work_mode=Infrastructure  ---
+ ./head-server --config=config.json
+
+в окне сервера набрать команду:    server start
+Запустятся две программы:
+
+ creatorResult3Types
+ datasender_to_Winnum_Postgresql
+ 
+ их настройки будут прочитаны из config.json
+Для контроля что что то пишется в рингбуфер можно запустить   readerResult3types с параметрами:
+ --- для pipe
+ ./readerResult3types --object=pipe    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+ 
+
+
+// --- Для режима Standalone --- 
+0. Конфиг использовал самый стандартный, который создается при отсуствии конфига в папке bin: 
+   ./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR
+   ./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR   --config=config.json  --work_mode=Standalone
+   отредактировать стандартные секции про сегменты и рингбуферы, чтобы указанный рингбуфер был прописан в конфиге:
+   
+   "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "RBName": {
+                "instanceName": "RBName",                       <-  имя рингбуфера 
+                "maxFrameSize": 10000,                          <-  размер объекта в байтах!!!
+                "max_readers": 10,                              <-  количество читателей
+                "max_writers": 10,                              <-  количество писателей
+                "poolSize": 1000,                               <-  количество объектов в рингбуфере в штуках
+                "sharedMemorySegment": "segment_0"              <-  название нужного сегмента
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "segment_0": {
+                "segmentName": "segment_0",                    <-  название нужного сегмента должно здесь существовать!
+                "segmentSize": 50000000                        <-  размер сегмента в байтах
+            }
+        }
+    },
+
+
+1. сначала запускаем ./creatorResult3Types с параметрами
+2. затем  для теста можем запустить запускаем ./readerResult3types с параметрами
+3. затем ./datasender_to_Winnum_Postgresql
+
+пример для billet
+    ./creatorResult3Types --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+    ./readerResult3types  --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./datasender_to_Winnum_Postgresql --DB       --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone
+
+//  Для режима Standalone
+//  Генерация фейковых данных
+// ---- Работа в режиме Standalone
+./creatorResult3Types --object=pipe       --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+./creatorResult3Types --object=mandrel    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+./creatorResult3Types --object=billet     --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+
+//     Проверка что эти данные сгенерированы и находятся в рингбуфере
+//     --- read object Result in RB 
+    ./readerResult3types --object=pipe    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./readerResult3types --object=mandrel --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./readerResult3types --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+
+
+
+// тип данных который должен записать  datasender_to_Winnum_Postgresql  записан в config.json 
+./datasender_to_Winnum_Postgresql --DB           --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone 
+./datasender_to_Winnum_Postgresql --Winnum       --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone 
+
+
+
+// место в config.json где указан тип объекта: MANDREL PIPE BILLET, откоректировать строки 2, 3, 5
+
+ "serverDB_settings": {
+ ...
+ 
+1  "section03: [type_of_object]": {
+2            "table name of Object": "billets",                        <- изменить на: "mandrels",         "pipes",          "billets"
+3            "table name of Object defect": "billets_defects",         <- изменить на: "mandrels_defects", "pipes_defects",  "billets_defects"
+4            "table name of ObjectMain": "objects",
+5            "type of Object": "BILLET"                                <- изменить на:  MANDREL,            PIPE,            BILLET
+6        },
+7         "serialized_as": "serverDB_settings"
+8    },
+
+
+// при записи в бд отредактировать свойства БД Postgresql
+ "serverDB_settings": {
+        "object_name": "default",
+        "section00: [settings_DB]": {
+            "dbhost": "127.0.0.1",
+            "dbimage format": "PNG",
+            "dbname": "tmk_local3",                                                   <-   указать нужное имя БД !!!
+            "dbpassword": "1234",
+            "dbpath to images": "http://79.173.96.138:5080/media/fsdb/templates/mandrels",
+            "dbport": "5432",
+            "dbuser": "vadim"
+        },
+
+
+новые игналы для Mandrel:
+CVS, CVS.D1, CVS.D1.1, CVS.D1.2, CVS.D1.3, CVS.D1.4, CVS.D1.5, CVS.D1.5.1, CVS.D1.5.2, CVS.D1.5.3, CVS.D1.5.4, CVS.D1.5.5, CVS.D1.5.6, CVS.D1.5.7, CVS.D1.5.8, CVS.D1.5.9, CVS.D1.5.10, CVS.D1.5.11, CVS.D1.CR, CVS.D1.ERR
+
+новые сигналы для PIPE:
+CVS, CVS.D3, CVS.D3.1, CVS.D3.2, CVS.D3.3, CVS.D3.4, CVS.D3.4.1, CVS.D3.4.2, CVS.D3.4.3, CVS.D3.4.4, CVS.D3.4.5, CVS.D3.4.6, CVS.D3.4.7, CVS.D3.4.8, CVS.D3.4.9, CVS.D3.4.10, CVS.D3.CR, CVS.D3.ERR
+
+//==============================================================
+//===  Запись в БД и Winnum  объекта Result 3х типов (конец)===
+//==============================================================
+
+
+// --- работа 7zip ---
+ lzma работает, распаковывается не через стандартный распаковщик ubuntu, а через программу 7zip
+
+
+
+// --- запуск saver_RawDataToSQLite_multiThread в Standalone ---
+./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR   --config=config.json  --work_mode=Standalone
+
+//---------------------- --- 785 
+
+
+
+/---
+//--- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=1 --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//--- Work
+// --- camera_id =5 отсуствует 
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=5 --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=5 --same_settings  --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//--- Work
+// --- настройки для camera_id=0 отсуствует 
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --same_settings --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+
+//--- Work
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --file_extension=png --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --file_extension=png --same_settings --path_toDB="/media/vadim/data/Dataset/FactoryDB_sample/billets_2022-09-14_14_47_4.359581_0.db"
+
+//---- Other DB ---
+// ---don't work ---
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=0   --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=0 --same_settings  --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic   --cameraID=2 --same_settings  --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/data_channelDB_2022-06-30_16_19:19.399437_0_2022-08-03_10_55:47.434895_0.db"
+
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --file_extension=png --path_toDB="/home/vadim/datasets/billets_2022-09-14_14_47_4.359581_0.db"
+./exporter_SQLite --save_to_folder=/home/vadim/pic    --cameraID=1 --same_settings --file_extension=png --path_toDB="/home/vadim/datasets/billets_2022-09-14_14_47_4.359581_0.db"
+
+

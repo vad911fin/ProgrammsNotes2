@@ -1,0 +1,39 @@
+
+
+https://gitlab.com/bzip2/bzip2/
+
+
+*********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdparty/bzip2/build/lib-bzip2-v11-byvadim_1.1.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r lib-bzip2-v11-byvadim
+
+**********************************************************************
+
+
+
+//-------------------------------------------------------------------
+
+или из репозитория 
+
+sudo apt install bzip2
+
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/bzip2/build/libbzip2-vadim_1.1-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libbzip2-vadim
+
+**********************************************************************
+

@@ -1,0 +1,67 @@
+[build] [ 68%] Building C object head_server/CMakeFiles/head-server.dir/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o
+[build] [ 68%] Building CXX object libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/commands_tests.cpp.o
+[build] [ 68%] Linking CXX executable ../../tests/streamoutput_test
+[build] [ 68%] Building CXX object libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/infrastructure-commands-tests_version.cpp.o
+[build] [ 68%] Building C object middleBlocks/Server_ImageCapture/CMakeFiles/server_ImageCapture.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o
+[build] [ 68%] Building C object libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/__/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o
+[build] [ 68%] Building CXX object libinfrastructure/tests/state_tracker/CMakeFiles/infrastructure-tracking-tests.dir/state_tracker_test.cpp.o
+[build] [ 68%] Building CXX object libcapture/GenTL/CMakeFiles/gen-api-utils.dir/src/utility/CameraCaptureService.cpp.o
+[build] [ 68%] Built target streamoutput_test
+[build] [ 68%] Building CXX object libinfrastructure/tests/di/CMakeFiles/infrastructure-di-tests.dir/head_server_tests.cpp.o
+[build] /home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp: In lambda function:
+[build] /home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp:73:14: error: format not a string literal and no format arguments [-Werror=format-security]
+[build]    73 |     mvwprintw(feedbackWindow, line_index, 0, msg.c_str());
+[build]       |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[build] /home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp: In lambda function:
+[build] /home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp:86:14: error: format not a string literal and no format arguments [-Werror=format-security]
+[build]    86 |     mvwprintw(feedbackWindow, line_index, 0, msg);
+[build]       |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[build] cc1plus: all warnings being treated as errors
+[build] gmake[2]: *** [libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/build.make:76: libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/commands_tests.cpp.o] Error 1
+[build] gmake[1]: *** [CMakeFiles/Makefile2:4880: libinfrastructure/tests/commands/CMakeFiles/infrastructure-commands-tests.dir/all] Error 2
+[build] gmake[1]: *** Waiting for unfinished jobs....
+
+//------------------------------------------------------------------------------------------------------------------------
+//       ПОЧИНКА  ошибки:
+                    /home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp:73:14: error: format not a string literal and no format arguments [-Werror=format-security]
+[build]    73 |     mvwprintw(feedbackWindow, line_index, 0, msg.c_str());
+[build]       |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+//------------------------------------------------------------------------------------------------------------------------
+
+/home/vadim/Projects/task_738/TMK-DCL2/libinfrastructure/tests/commands/commands_tests.cpp
+
+// --- было ---
+73       mvwprintw(feedbackWindow, line_index, 0, msg.c_str());
+86       mvwprintw(feedbackWindow, line_index, 0, msg);
+
+// --- стало ---
+
+73       mvwprintw(feedbackWindow, line_index, 0, "%s", msg.c_str());
+86       mvwprintw(feedbackWindow, line_index, 0, "%s", msg);
+
+
+//----- надо так --- 
+    feedbackWindow.touchWin();
+73! mvwprintw(feedbackWindow, line_index, 0, "%s", msg.c_str());
+    feedbackWindow.Refresh();
+    inputWindow.Refresh();
+  };
+
+  FINALLY(tmk::common::log::ConsoleOutput::getInstance().restoreOutputFunction(););
+  tmk::common::log::ConsoleOutput::getInstance().changeOutputFunction([&feedbackWindow, &inputWindow](const char* msg){
+    int line_index = feedbackWindow.cury() + 1;
+    if (line_index >= feedbackWindow.maxy()) {
+      wscrl(feedbackWindow, 1);
+      line_index = feedbackWindow.maxy() - 1;
+    }
+    feedbackWindow.touchWin();
+86! mvwprintw(feedbackWindow, line_index, 0, "%s", msg);
+    feedbackWindow.Refresh();
+    inputWindow.Refresh();
+  });  
+  
+  
+  
+  
+  mvwprintw(feedbackWindow, line_index, 0, "%s", msg);

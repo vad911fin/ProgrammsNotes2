@@ -1,0 +1,12 @@
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/libtga-1.0.1/libtga-v101-byvadim_1.0.1-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libtga-v101-byvadim
+
+**********************************************************************
+

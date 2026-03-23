@@ -1,0 +1,13 @@
+
+
+sudo apt-get install freeglut3-dev
+
+
+// -- если есть ошибка FindOpenGL found both a legacy GL library
+
+то использовать команду 
+cmake .. -DOpenGL_GL_PREFERENCE=LEGACY 
+или
+cmake .. -DOpenGL_GL_PREFERENCE=GLVND
+
+//----------------------------------------

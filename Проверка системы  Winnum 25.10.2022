@@ -1,0 +1,187 @@
+Анализ записи данных в Winnum и DB
+
+--- Создам копию базы данных куда велась тестовая запись ---2022-10-25, примерно 20:53:00
+pg_dump the_db_name > the_backup.sql
+pg_dump tmk_local4  > backup_tmk_local4.sql
+
+
+// --- пример запроса в Winnum ---
+
+--- для системы 1 billet ---
+http://online.winnum.io:81/WinnumCloud/rest/unauth/get/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5&from=2022-10-25%2020:30:00&limit=10
+или
+http://online.winnum.io:81/WinnumCloud/rest/unauth/get/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.1&from=2022-10-25%2010:30:00&limit=10
+// --- пример запроса в Winnum ---
+
+
+--- для системы 3 pipe ---
+http://online.winnum.io:81/WinnumCloud/rest/unauth/get/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D3.4.1&from=2022-10-25%2010:30:00&limit=10
+
+//=======================================================================================================
+
+--- mandrel ---  система 1   2022-10-25 20:53:22.000
+
+CVS.D1   -   225                       OK                       //
+CVS.D1.1 -   1                         OK
+CVS.D1.2 -   58624                     OK                       // номер оправки, выбит на ней
+CVS.D1.3 -   2022-10-25 20:53:22       OK                       // last_detection
+CVS.D1.4 -   0                                                  // condition
+CVS.D1.5 -   5                         OK                       // 
+CVS.D1.ERR - 0                                                  //  (is a global system error,0 - no error, 1 - is a  error, call to SKZ)
+CVS.D1.CR  - 1                                                  // (0 - no critical defects , 1 - is a critical defects)                          
+
+
+
+--- данные с Winnum, основной объект есть, возможно не успели обработаться---
+993.1	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.CR	25.10.2022 20:53:22.004	0	1	1		
+1993.2	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.ERR	25.10.2022 20:53:22.004	0	0	0		
+1994.1	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.3	25.10.2022 20:53:22.000	7	2022-10-25 20:53:22		25.10.2022 20:53:22.000	
+1994.2	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.4	25.10.2022 20:53:22.000	0	0	0		
+1994.3	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.5	25.10.2022 20:53:22.000	1	5	5		
+1994.4	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1	        25.10.2022 20:53:22.000	3	225	225		
+1994.5	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.1	25.10.2022 20:53:22.000	1	1	1		
+1994.6	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D1.2	25.10.2022 20:53:22.000	9	58624	
+
+
+
+--- данные с DB ---
+--- таблица mandrel ---
+id	object_id	diameter	has_defects	has_critical_defects	last_detection
+160	225	    444.0009138638897	false	              true	        2022-10-25 20:53:22.000
+
+
+--- таблица mandrel_defects ---
+id	detected_timestamp	 mandrel_id  defect_id	"position"	length	                   width	         "depth"	          "precision"	           square	   is_critical
+
+632	2022-10-25 20:53:22.000	  160	      2	3189.3426055561877	148.0186937471549	798.975719924364	4.35075400131029	309.2588259565266	947.9757981292648	true	
+633	2022-10-25 20:53:22.000	  160	      1	2167.1066738254763	380.853616428336	425.2580944359421	19.138749985028497	514.8370228824606	169.96182703564256	true	
+634	2022-10-25 20:53:22.000	  160	      1	6804.814766371983	74.9107612240406	19.208550823163776	14.187996803411545	470.6455890256726	523.267862468904	true	
+635	2022-10-25 20:53:22.000	  160	      2	4455.687284446044	492.76231334886205	929.5245988796091	1.5775558966288346	891.2236962821956	437.44285464134015	true	
+636	2022-10-25 20:53:22.000	  160	      1	3522.078467174741	615.3341085896154	314.7414784494307	1.3959048768865003	739.8866341867742	887.5301742995888	true	
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                {"system_CVS",                "CVS"        },  // -- add as header
+                                                                                {"object_id",                 "CVS.D1"     },
+                                                                                {"num_record_froms_dayStart", "CVS.D1.1"   },
+                                                                                {"number",                    "CVS.D1.2"   },
+                                                                                {"last_detection",            "CVS.D1.3"   },
+                                                                                {"condition",                 "CVS.D1.4"   },
+                                                                                {"defect_TotalNumbers",       "CVS.D1.5"   },
+                                                                                {"defect_number",             "CVS.D1.5.1" },
+                                                                                {"mandrel_number",            "CVS.D1.5.2" },    //-- i hadn't such parameter, i'm  use "number" CVS.D1.2
+                                                                                {"defect_last_detection",     "CVS.D1.5.3" },
+                                                                                {"defect_length",             "CVS.D1.5.4" },    //   -- i hadn't such parameter, i have only defect_size 
+                                                                                {"defect_width",              "CVS.D1.5.5" },    //   -- i hadn't such parameter, i have only defect_size 
+                                                                                {"defect_depth",              "CVS.D1.5.6" },
+                                                                                {"defect_position",           "CVS.D1.5.7" },
+                                                                                {"defect_url",                "CVS.D1.5.8" },
+                                                                                {"defect_condition",          "CVS.D1.5.9" },    // --- i hadn't such parameter,take  it from DB or calculate
+                                                                                {"defect_square",             "CVS.D1.5.10"},    // defect_square = defect_length * defect_width
+                                                                             // {"defect_template",           "CVS.D1.5.11"},    // not in table !!! delete it--- i hadn't such parameter
+                                                                                {"defect_criticalLevel",      "CVS.D1.CR"  },    // i haven't this value
+                                                                                {"systemMandrel_error",       "CVS.D1.ERR" }     // i haven't this value, will compile
+
+
+
+
+--- billet --- система 2   2022-10-25    20:54:00.000
+
+20:54:00.000
+
+CVS.D2   - 237                      ? // (в таблице 240, но в эту таблицу пишутся все три объекта, поэтому для базы с одним объектом должно быть правильно, я проверял на одной системе все правильно )
+CVS.D2.1 - 2                       OK // number record in DB from the start of the DayS  (не проверял обнуление в 12.00 ночи)
+CVS.D2.2  - 2022-10-25 20:54:00    OK // time of the start proccesing billet
+
+CVS.D2.2.1 -  24690 OK  // diameter of billet in the  start of billet
+CVS.D2.2.2 -  24690 OK  // diameter of billet in the middle of billet
+CVS.D2.2.3 -  24690 OK  // diameter of billet in the middle of billet
+CVS.D2.2.4 -  12345 OK  // length of billet
+CVS.D2.5.1 - 935        //   double diameter of slice - from 0 till N  (for this case 0 till 101)
+CVS.D2.5.2 - 971
+CVS.D2.5.3 - 989
+CVS.D2.5.4 - 929
+...
+CVS.D2.5.99  - 958
+CVS.D2.5.100 - 967
+CVS.D2.5.101 - 974
+CVS.D2.5.102 - 999
+
+--- данные с Winnum ---
+946.1	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.ERR	25.10.2022 20:54:00.000	0	0	0		
+946.2	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2         	25.10.2022 20:54:00.000	3	237	237		
+946.3	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.99	25.10.2022 20:54:00.000	1	958	958		
+946.4	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.1	25.10.2022 20:54:00.000	1	2	2		
+946.5	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.2	25.10.2022 20:54:00.000	7	2022-10-25 20:54:00		25.10.2022 20:54:00.000	
+946.6	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.2.3	25.10.2022 20:54:00.000	1	24690	24690		
+946.7	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.2.2	25.10.2022 20:54:00.000	1	24690	24690		
+946.8	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.3	25.10.2022 20:54:00.000	0	1	1		
+946.9	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.100	25.10.2022 20:54:00.000	1	967	967		
+946.10	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.2	25.10.2022 20:54:00.000	1	971	971		
+946.11	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.2.4	25.10.2022 20:54:00.000	1	12345	12345		
+946.12	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.1	25.10.2022 20:54:00.000	1	935	935		
+946.13	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.101	25.10.2022 20:54:00.000	1	974	974		
+946.14	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.2.1	25.10.2022 20:54:00.000	1	24690	24690		
+946.15	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.102	25.10.2022 20:54:00.000	1	999	999		
+946.16	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.4	25.10.2022 20:54:00.000	1	929	929		
+946.17	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.3	25.10.2022 20:54:00.000	1	989	989		
+946.18	F93ED274-BF15-4BFC-B8E6-1B906DF98FE3	CVS.D2.5.5	25.10.2022 20:54:00.000	1	983	983
+
+            {"system_CVS",              "CVS"        },  // sign what this is company 'SKZ'
+            {"object_id",               "CVS.D2"     },  // number record in DB                               // TODO !!!
+            {"object_id_from_start_day","CVS.D2.1"   },  // number record in DB from the start of the DayS    // TODO !!!
+            {"last_detection",          "CVS.D2.2"   },  // time of the start proccesing billet
+            {"diameter1",               "CVS.D2.2.1" },  // diameter of billet in the  start of billet
+            {"diameter2",               "CVS.D2.2.2" },  // diameter of billet in the middle of billet
+            {"diameter3",               "CVS.D2.2.3" },  // diameter of billet in the middle of billet
+            {"length",                  "CVS.D2.2.4" },  // length of billet
+            {"condition",               "CVS.D2.3"   },  // condition of the pipe (1- without defects, 0 - with defects)
+            {"diameter_of_slice",       "CVS.D2.5."  },  // double diameter of slice - from 0 till N  (for this case 0 till 101)
+            {"systemBillet_error",      "CVS.D2.ERR" }   // i haven't this value, is a global system error,0 - no error, 1 - is a  error, call to SKZ
+
+//------------------------------------------------------------------------
+
+
+--- pipe --- система 3
+25.10.2022 20:45:48.000
+
+CVS.D3     - 219                   OK   // number record in DB
+CVS.D3.1   - 15                    OK   // number record in DB from the start of the DayS
+CVS.D3.2   - 2022-10-25 20:45:48   OK   // time of the start proccesing pipe 
+CVS.D3.3   - 0                     OK   // (condition of the pipe (1- without defects, 0 - with defects))  // 
+CVS.D3.4   - 5                     OK   // total numbers of the defects
+
+CVS.D3.ERR - 0                     OK   // (is a global system error,0 - no error, 1 - is a  error, call to SKZ)
+CVS.D3.CR  - 1                     OK   // (0 - no critical defects , 1 - is a critical defects)
+
+в основной таблице сигналов  в  Winnum сигналов дефектов не наблюдаю, информация о дефектах только в viewшке:
+http://online.winnum.io/Winnum/views/pages/app/dynamic/dgw.jsp?puuid=7346990F-8C38-4328-BC00-3B7BD17DE087&appid=winnum.org.app.WNApplicationInstance:58&data=2022-10-25%2020:45:48.000&amount=5&mode=yes
+
+дефекты - 5 шт (значения сравнил со значениями в моей локальной таблице - ОК)
+
+id      pipe_id defect_id  position               length                   width                     depth                   precision            square                 is_critical
+144	39	2	94.27998569349964	435.38048506214585	278.6783610133056	15.387074429887026	946.2497681312126	240.70564109441693	true
+145	39	1	4566.930341639347	786.0406675299606	957.6815063892891	12.744774396692122	281.5215656777623	131.20860659235814	true
+146	39	2	6861.566015718822	482.924634407898	868.5042993712243	8.701238707987404	395.66744741037274	80.36711549096184	true
+147	39	2	6974.475491249678	934.5810175296326	54.836063960041585	4.876714953678539	538.9399328154376	415.48864485936014	true
+148	39	2	6637.14356402264	731.2919575463992	995.5800861975207	6.7695451180453325	361.5203287113518	572.0271726511588	true
+
+//------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+

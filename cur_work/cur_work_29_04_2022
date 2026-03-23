@@ -1,0 +1,88 @@
+/home/vadim/Dataset/Factory_3camera/compressedDB_2022-04-16_19_44_19.839455_0.db
+
+
+/home/vadim/Dataset/Factory_3camera/compressedDB_2022-04-16_19_44_19.839455_0.db
+
+
+
+/home/vadim/Dataset/Factory_3camera
+
+compressedDB_2022-04-16_19_44_19.839455_0_2022-04-29_13_36:44.220497_0.db
+
+
+compressedDB_2022-04-16_19_44_19.839455_0_2022-04-29_13_50:16.415545_0.db
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1 --rec_to=10
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1
+
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=7 --rec_from=1
+
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic_2"  --type_file=png   --cameraID=0 --rec_from=1
+
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/result"  --type_file=png   --cameraID=7 --rec_from=1
+
+
+
+diff myfile1 myfile2 > changes.diff
+
+
+diff test_rawdata_camera_id_7_frame_id_24.png test_rawdata_camera_id_7_frame_id_25.png > changes.diff
+
+
+
+
+tmk::types::
+
+#include <storage/image_types.h>
+
+#include <libcommon/image_types.h>
+
+
+
+
+
+
+
+
+
+
+
+
+saverSQLite/tmk_saver_rawDataToSQLite_write.h
+
+
+
+
+
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source/tmk_saver_rawDataToSQLiteClass.cpp:2:10
+
+
+изменить старое расположение:
+
+#include <saverSQLite/tmk_saver_rawDataToSQLite_write.h>
+#include <saverSQLite/tmk_saver_rawDataToSQLite_load.h>
+
+на новое:
+#include <storage/sqlite_interop/tmk_saver_rawDataToSQLite_write.h>
+#include <storage/sqlite_interop/tmk_saver_rawDataToSQLite_load.h>
+
+
+
+tmk::service_func::
+
+
+void read_header_byOpenCV(tmk::types::ImageInfo& imageInfo, cv::Mat& image);
+
+
+
+
+

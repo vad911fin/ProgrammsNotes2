@@ -1,0 +1,19 @@
+Установка lib Unwind:
+
+ https://github.com/libunwind/libunwind
+ 
+ #in general, this library can be built and installed with the following commands:
+
+
+    $ autoreconf -i # Needed only for building from git. Depends on libtool.
+    $ ./configure
+    $ make
+    $ make install prefix=PREFIX
+
+
+
+#where PREFIX is the installation prefix. By default, a prefix of /usr/local is used, such that #libunwind.a is installed in /usr/local/lib and unwind.h is installed in /usr/local/include. #For testing, you may want to use a prefix of /usr/local instead.
+
+
+
+sudo apt install libunwind-dev

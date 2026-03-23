@@ -1,0 +1,70 @@
+// -- list on current machine
+Clang 14.0.0              C=/bin/clang-14  CXX=/bin/clang++-14
+Clang 15.0.7              C=/bin/clang-15  CXX=/bin/clang++-15
+Clang 16.0.6              C=/bin/clang-16  CXX=/bin/clang++-16
+Clang 17.0.2              C=/bin/clang     CXX=/bin/clang++
+Clang-cl 14.0.0           C=/bin/clang-cl-14  CXX=/bin/clang-cl-14
+Clang-cl 17.0.2           C=/bin/clang-cl     CXX=/bin/clang-cl
+
+
+GCC 10.5.0                C=/bin/gcc-10     CXX=/bin/g++-10
+GCC 11.4.0                C=/bin/gcc        CXX=/bin/g++
+GCC 12.3.0                C=/bin/gcc-12     CXX=/bin/g++-12
+GCC 9.5.0                 C=/bin/gcc-9      CXX=/bin/g++-9
+
+
+// -- для GCC
+sudo update-alternatives --config gcc
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 10
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 10
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 20
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 20
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 30
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 30
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 40
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 40
+
+
+// -- для Clang
+
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-14   10
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-14 10
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-15   20
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-15 20
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-16   30
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-16 30
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-17   40
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-17 40
+
+
+
+
+-- Install multiple C and C++ compiler versions:
+
+$ sudo apt install build-essential
+$ sudo apt -y install gcc-7 g++-7 gcc-8 g++-8 gcc-9 g++-9
+
+
+-- Use the update-alternatives tool to create list of multiple GCC and G++ compiler alternatives:
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 7
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 7
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 8
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-8 8
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 9
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 9
+
+
+
+// -- Check the available C and C++ compilers list on your Ubuntu 20.04 system and select desired version by entering relevant selection number:
+
+sudo update-alternatives --config gcc
+There are 3 choices for the alternative gcc (providing /usr/bin/gcc).
+
+  Selection    Path            Priority   Status
+------------------------------------------------------------
+  0            /usr/bin/gcc-9   9         auto mode
+  1            /usr/bin/gcc-7   7         manual mode
+* 2            /usr/bin/gcc-8   8         manual mode
+  3            /usr/bin/gcc-9   9         manual mode
+Press  to keep the current choice[*], or type selection number: 

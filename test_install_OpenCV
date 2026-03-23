@@ -1,0 +1,6 @@
+
+// -- work --
+EXT_MODULES
+CUDA
+PKG
+OpenCV

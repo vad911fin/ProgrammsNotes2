@@ -1,0 +1,34 @@
+       
+        
+//-------------------------------
+работал над 707 задачей, WinnumWriter mandrel, WinnumWriter pipe
+
+Result_pipe&  object_res = static_cast<Result_pipe&>(ref_object_res);        
+
+
+//------------------------------
+
+проверка рефакторинг 624
+
+        
+        
+новая задача 735 Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+
+-----------------------------------------
+
+использую 
+
+
+    //--- set property of conditional what to read ---
+    sqlReader.set_rec_from(rec_from);
+    sqlReader.set_rec_to(rec_to);
+    sqlReader.set_cameraID(cameraID);
+    
+   
+//------------------------------
+закоментировал все printf меткой
+ // JXRprintf
+
+
+
+//------------------------------

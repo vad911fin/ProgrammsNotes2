@@ -1,0 +1,170 @@
+
+
+/usr/bin/ld: lib/libgloo.a(store.cc.o):(.rodata+0x0): multiple definition of `gloo::rendezvous::Store::kDefaultTimeout'; caffe2/CMakeFiles/torch_cpu.dir/__/torch/csrc/distributed/c10d/ProcessGroupGloo.cpp.o:(.rodata._ZN4gloo10rendezvous5Store15kDefaultTimeoutE[_ZN4gloo10rendezvous5Store15kDefaultTimeoutE]+0x0): first defined here
+collect2: error: ld returned 1 exit status
+[6027/6996] Performing build step for 'nccl_external'
+make -C src build BUILDDIR=/media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl
+make[1]: Entering directory '/media/vadim/data/3rdParty_II/Torch_Source/pytorch/third_party/nccl/nccl/src'
+Grabbing   include/nccl_net.h                  > /media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl/include/nccl_net.h
+Generating nccl.h.in                           > /media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl/include/nccl.h
+Generating nccl.pc.in                          > /media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl/lib/pkgconfig/nccl.pc
+Compiling  init.cc                             > /media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl/obj/init.o
+Compiling  channel.cc                          > /media/vadim/data/3rdParty_II/Torch_Source/pytorch/build/nccl/obj/channel.o
+
+
+// ----
+
+
+/usr/bin/ld: lib/libgloo.a(store.cc.o):(.rodata+0x0): multiple definition of `gloo::rendezvous::Store::kDefaultTimeout'; caffe2/CMakeFiles/torch_cpu.dir/__/torch/csrc/distributed/c10d/ProcessGroupGloo.cpp.o:(.rodata._ZN4gloo10rendezvous5Store15kDefaultTimeoutE[_ZN4gloo10rendezvous5Store15kDefaultTimeoutE]+0x0): first defined here
+collect2: error: ld returned 1 exit status
+
+
+//---
+такая же ошибка 
+https://github.com/pytorch/pytorch/issues/90448  -- cmake -DBUILD_SHARED_LIBS:BOOL=ON -DCMAKE_BUILD_TYPE:STRING=Release -DPYTHON_EXECUTABLE:PATH=`which python3` -DCMAKE_INSTALL_PREFIX:PATH=../pytorch-install -DUSE_OPENMP:BOOL=OFF ..
+                                                 -- make -j100
+                                                  -- не работает
+                                                 
+https://github.com/pytorch/pytorch/issues/91328  -- совет использовать gcc9 вместо gcc11  --- это проблема версий с++14/с++17
+                                                 -- указать для CMake версию компилятора не 11 а gcc9 :    
+                                                 -- cmake -G "Your Generator" -D CMAKE_C_COMPILER=gcc-4.2 -D CMAKE_CXX_COMPILER=g++-4.2 path/to/your/source
+                                                 cmake -G Ninja -D CMAKE_C_COMPILER=gcc-4.2 -D CMAKE_CXX_COMPILER=g++-4.2 path/to/your/source
+                                                 
+https://githubplus.com/pytorch/pytorch/issues/90448      
+
+
+//---
+
+в папке pytorch используют команды 
+
+conda create -n py310 python=3.10
+conda activate py310
+conda install astunparse numpy ninja pyyaml mkl mkl-include setuptools cmake cffi typing_extensions future six requests dataclasses
+export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
+python setup.py clean
+python setup.py develop                          
+
+
+//----  --- Отредактировать файл --- Плохой вариант решения
+
+a horrible workaround that lets me finish the build is
+
+diff --git a/gloo/rendezvous/store.cc b/gloo/rendezvous/store.cc
+index 1e38840..ac85e8b 100644
+--- a/gloo/rendezvous/store.cc
++++ b/gloo/rendezvous/store.cc
+@@ -11,7 +11,7 @@
+ namespace gloo {
+ namespace rendezvous {
+ 
+-constexpr std::chrono::milliseconds Store::kDefaultTimeout;
++// constexpr std::chrono::milliseconds Store::kDefaultTimeout;
+ 
+ // Have to provide implementation for pure virtual destructor.
+ Store::~Store() {}
+
+
+//---
+Установить версию компилятора ---
+
+https://www.linuxcapable.com/how-to-install-gcc-compiler-on-ubuntu-22-04-lts/
+
+
+sudo apt install gcc-9 g++-9 gcc-10 g++-10 gcc-11 g++-11 g++-12 gcc-12
+//----
+---  Torch установился ---
+
+Adding torch 2.0.0a0+gitd7dc1c2 to easy-install.pth file
+Installing convert-caffe2-to-onnx script to /home/vadim/anaconda3/bin
+Installing convert-onnx-to-caffe2 script to /home/vadim/anaconda3/bin
+Installing torchrun script to /home/vadim/anaconda3/bin
+
+Installed /media/vadim/data/3rdParty_II/Torch_Source/pytorch
+Processing dependencies for torch==2.0.0a0+gitd7dc1c2
+Searching for networkx==2.8.4
+Best match: networkx 2.8.4
+Adding networkx 2.8.4 to easy-install.pth file
+
+Using /home/vadim/anaconda3/lib/python3.9/site-packages
+Searching for sympy==1.10.1
+Best match: sympy 1.10.1
+Adding sympy 1.10.1 to easy-install.pth file
+Installing isympy script to /home/vadim/anaconda3/bin
+
+Using /home/vadim/anaconda3/lib/python3.9/site-packages
+Searching for typing-extensions==4.3.0
+Best match: typing-extensions 4.3.0
+Adding typing-extensions 4.3.0 to easy-install.pth file
+
+Using /home/vadim/anaconda3/lib/python3.9/site-packages
+Searching for mpmath==1.2.1
+Best match: mpmath 1.2.1
+Adding mpmath 1.2.1 to easy-install.pth file
+
+Using /home/vadim/anaconda3/lib/python3.9/site-packages
+Finished processing dependencies for torch==2.0.0a0+gitd7dc1c2
+//--------------
+
+running develop
+/usr/lib/python3/dist-packages/setuptools/command/easy_install.py:158: EasyInstallDeprecationWarning: easy_install command is deprecated. Use build and pip and other standards-based tools.
+  warnings.warn(
+/usr/lib/python3/dist-packages/setuptools/command/install.py:34: SetuptoolsDeprecationWarning: setup.py install is deprecated. Use build and pip and other standards-based tools.
+  warnings.warn(
+error: can't create or remove files in install directory
+
+The following error occurred while trying to add or remove files in the
+installation directory:
+
+    [Errno 13] Permission denied: '/usr/local/lib/python3.10/dist-packages/test-easy-install-52008.write-test'
+
+The installation directory you specified (via --install-dir, --prefix, or
+the distutils default setting) was:
+
+    /usr/local/lib/python3.10/dist-packages/
+
+Perhaps your account does not have write access to this directory?  If the
+installation directory is a system-owned directory, you may need to sign in
+as the administrator or "root" account.  If you do not have administrative
+access to this machine, you may wish to choose a different installation
+directory, preferably one that is listed in your PYTHONPATH environment
+variable.
+
+For information on other options, you may wish to consult the
+documentation at:
+
+  https://setuptools.pypa.io/en/latest/deprecated/easy_install.html
+
+Please make the appropriate changes for your system and try again.
+
+//---------------------------- -----------------------------------//
+
+Делаю установку чистую без питона и anaconda
+
+git clone --recursive https://github.com/pytorch/pytorch
+cd pytorch
+# if you are updating an existing checkout
+git submodule sync
+git submodule update --init --recursive
+
+Запускаю CMakelist.txt из корня каталога pytorch
+
+
+// -- No CMAKE_CUDA_COMPILER could be found. --
+export CUDA_HOME=/usr/local/cuda
+export =$LD_LIBRARY_PATH:/usr/local/cuda/lib64:/usr/local/cuda/extras/CUPTI/lib64
+export PATH=$PATH:$CUDA_HOME/bin
+
+// -- No JAVA_HOME could be found. --
+export JAVA_HOME="/usr/lib/jvm/java-1.18.0-openjdk-amd64"
+export PATH=$JAVA_HOME/bin:$PATH
+
+//---------------------------- -----------------------------------//
+[ 11%] No install step for 'nccl_external'
+[ 11%] Completed 'nccl_external'
+[ 11%] Built target nccl_external
+make: *** [Makefile:146: all] Error 2
+
+// --- возможно е решение ---
+https://russianblogs.com/article/8594171796/
+
+

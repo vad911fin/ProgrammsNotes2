@@ -1,0 +1,45 @@
+библиотека liblzma создается из репозитория xz:
+https://github.com/xz-mirror/xz.git
+
+// с поддержкой инструкций AVX AVX256 AVX 512 c моего репозитория
+https://github.com/vad911/liblzma_avx
+
+
+
+
+
+// for compress/decompress LZMA
+// установить liblzma-dev
+sudo apt-get install -y liblzma-dev
+
+// удалить liblzma-dev
+sudo apt-get remove имя_программы
+sudo apt-get remove liblzma-dev
+
+
+//------------------------------------------------------------------
+
+если собрал и установил через sudo checkinstall
+//-----------------------------------------------------------------------------
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/liblzma_avx/build/liblzma-vadim_5.2.2-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r liblzma-vadim
+
+**********************************************************************
+
+
+ репозитории с  https://git.tukaani.org
+ 
+git clone https://git.tukaani.org/lzma.git 
+git clone https://git.tukaani.org/xz.git   <-- looks it liblzma-dev
+git clone https://git.tukaani.org/xz-embedded.git
+git clone https://git.tukaani.org/pkgtools.git
+git clone https://git.tukaani.org/libxzfile.git 
+

@@ -1,0 +1,8 @@
+# установить
+sudo apt-get install exfat-utils exfat-fuse 
+
+// флешка у меня имеет имя:  /dev/sde1
+// отформатировать в exfat
+sudo mkfs.exfat -n "vault" /dev/sde1
+
+

@@ -1,0 +1,28 @@
+git submodule status
+
+git submodule init
+
+
+git submodule updtae
+
+
+//--------------------------------------------------------------
+path   - путь до директории в проекте к субмодулю
+url    - откуда скачивать репозиторий
+branch - какую ветку качать
+//--------------------------------------------------------------
+содержание файла с описанием субмодулей:    [ .gitmodules ]  :
+
+
+[submodule "third-party/fruit"]
+	path = third-party/fruit
+	url = https://github.com/tmk-org/fruit.git
+	branch = fruit_cvs
+[submodule "third-party/rpclib"]
+	path = third-party/rpclib
+	url = https://github.com/tmk-org/rpclib.git
+	branch = rpclib_cvs
+[submodule "third-party/colmap"]
+	path = third-party/colmap
+	url = https://github.com/tmk-org/colmap.git
+	branch = TMKDCL-512_oleg_dev

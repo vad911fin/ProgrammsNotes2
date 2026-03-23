@@ -1,0 +1,31 @@
+Саша привет! 
+
+
+У тебя проект собирается v2/demo или release.0.9? 
+
+у меня ошибка сборки:
+[build] /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/src/MandrelDetector.cpp: In member function ‘bool MandrelDetector::HandleData(const void*, size_t, const void*, size_t, MandrelEvent&)’:
+[build] /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/src/MandrelDetector.cpp:65:51: error: designated initializers cannot be used with a non-aggregate type ‘MandrelEvent’
+[build]    65 |             .timestamp_system = ms_from_ts.count()};
+[build]       |                                                   ^
+[build] /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/src/MandrelDetector.cpp:65:51: error: no matching function for call to ‘MandrelEvent::MandrelEvent(<brace-enclosed initializer list>)’
+[build] /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/src/MandrelDetector.cpp:80:34: error: no match for ‘operator=’ (operand types are ‘MandrelEvent’ and ‘<brace-enclosed initializer list>’)
+[build]    80 |             .timestamp_system = 0};
+[build]       |                                  ^
+[build] In file included from /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/include/RasterImageDetectorBase.h:7,
+[build]                  from /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/include/MandrelDetector.h:15,
+[build]                  from /home/vadim/Projects/task/task_849/TMK-DCL2/libdclalgo/src/MandrelDetector.cpp:1:
+
+
+
+//----
+
+Агрегат - это массив или класс (пункт 9)
+      - без пользовательских конструкторов (12.1),
+      - без инициализаторов в виде фигурных скобок или равных для нестатических элементов данных (9.2),
+      - без закрытых или защищенных нестатических элементов данных (пункт 11),
+      - без базовых классов (пункт 10),
+      - и никаких виртуальных функций (10.3).
+      
+      
+      если у MandrelEvent запретить конструкторы то все компилируется нормально

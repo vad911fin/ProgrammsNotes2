@@ -1,0 +1,93 @@
+
+template template parameters
+
+
+Если Вы хотите просто передать шаблону какой-то тип, то в качестве параметра шаблона надо использовать параметр-тип:
+
+template<class X> struct foo { X x; };
+//       ^ параметр-тип.       ^ используется как тип.
+
+foo<int> obj;         // ОК, передали тип int, получили поле "int x;"
+foo<vector<int>> obj; // ОК, передали тип vector<int>, получили поле "vector<int> x;"
+foo<vector>           // не ок. "vector x;" не компилируется
+
+А если же надо передать шаблону шаблон, то параметром должен быть параметр-шаблон:
+
+template<template<class> class X> struct foo { X<int> x; };
+//       ^ параметр-шаблон.                    ^ используется как шаблон.
+
+foo<vector> obj;      // ОК, передали шаблон vector<T>, получилось поле "vector<int> x;"
+foo<int> obj;         // не ок. "int<int> x;" не компилируется
+foo<vector<int>> obj; // не ок. "vector<int><int> x;" не компилируется
+
+Понятие "шаблон шаблонов" мне незнакомо. Шаблоны в С++ могут иметь в качестве параметра целочисленную константу времени компиляции, конкретный тип (в том числе и инстанциацию шаблона) и шаблон (у буржуев такое модно называть template template parameters). Шаблон A, принимающий в качестве параметра шаблон B, обычно делает это затем, чтобы так или иначе инстанциировать B. Например, создавая какой-то шаблон, занимающийся работой с набором данных, мы можем указывать ему, в каком контейнере он должен хранить данные: динамический массив, список или что-то другое.
+C++
+Выделить код
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+
+	
+
+template <typename Data, template<typename T> class Container>
+class MyDataProcessor {
+public:
+// ...
+private:
+    Container<Data> myData;
+};
+ 
+// Стандартные контейнеры имеют дополнительный параметр шаблона - аллокатор.
+// А в MyDataProcessor нужен контейнер с одним параметром.
+template<typename T> class StdVector: public std::vector<T> {};
+template<typename T> class StdList: public std::list<T> {};
+ 
+// Создадим обработчик данных на основе списка для int и на основе вектора для float
+MyDataProcessor<int, StdList> intProcessor;
+MyDataProcessor<float, StdVector> floatProcessor;
+
+
+//================================================
+
+#include <iostream>
+#include <vector>
+#include <deque>
+#include <list>
+
+template<typename T, template<class,class...> class C, class... Args>
+std::ostream& operator <<(std::ostream& os, const C<T,Args...>& objs)
+{
+    os << __PRETTY_FUNCTION__ << '\n';
+    for (auto const& obj : objs)
+        os << obj << ' ';
+    return os;
+}
+
+int main()
+{
+    std::vector<float> vf { 1.1, 2.2, 3.3, 4.4 };
+    std::cout << vf << '\n';
+
+    std::list<char> lc { 'a', 'b', 'c', 'd' };
+    std::cout << lc << '\n';
+
+    std::deque<int> di { 1, 2, 3, 4 };
+    std::cout << di << '\n';
+
+    return 0;
+}
+

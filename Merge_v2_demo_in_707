@@ -1,0 +1,231 @@
+--- Merge branch v2_demo in TMKDCL 707 ---
+
+Mactracler -- prog for Mac
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/CMakeLists.txt
+--- CMakeLists.txt ---
+
+раскоментировал несколько строк
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/writer.h
+--- writer.h ---
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_fabricWriterWinnum.h
+--- tmk_fabricWriterWinnum.h ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_abstract.h
+--- tmk_writerDB_abstract.h --- 
+
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/libcommon/CMakeLists.txt
+--- CMakeLists.txt ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_billet.h
+--- tmk_writerDB_billet.h ---
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_mandrel.h
+--- tmk_writerDB_mandrel.h ---
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerDB_pipe.h
+--- tmk_writerDB_pipe.h ---
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerWinnum_abstract.h
+--- tmk_writerWinnum_abstract.h ---
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerWinnum_billet.h
+--- tmk_writerWinnum_billet.h ---
+
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerWinnum_mandrel.h
+--- tmk_writerWinnum_mandrel.h ---
+
+!!! добавить !!!
+private:
+        tmk::common::configuration::WinnumConnection_Config _winnumConfig;
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/tmk_writerWinnum_pipe.h
+--- tmk_writerWinnum_pipe.h ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/libstorage/CMakeLists.txt
+-- CMakeLists.txt ---
+
+добавилось:
+
+src/IObject.cpp
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/src/tmk_fabricWriterWinnum.cpp
+--- tmk_fabricWriterWinnum.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon/config_factory.h
+--- config_factory.h ---
+убрали строку :
+ #include <libcommon/ImageContoursConfig.h>
+ 
+**************************
+ в 707 ветке была строка 
+
+ typedef Fabrics<meta_info, ServerSettings, PipelineConfig, FakeCameraConfig,GraphConfig,
+                ChannelSettings, CameraIntrinsicSettings,SiftExtractionSettings, 
+                SiftMatchingSettings,MandrelDetectorSettings,DBconnection_Config, 
+                WinnumConnection_Config,SQLiteConnection_Config, SaverSQLiteDB_Config,
+                CaptureServiceSettings, ServerImageCaptureConfig,MandrelProcessingSettings,
+                ImageContoursConfig ,IncrementalMapperSettings, CylinderFittingConfig, StructResult_Config>
+    TheFabrics;
+    
+    
+       в v2/demo стала:
+**************************
+    typedef Fabrics<meta_info, ServerSettings, PipelineConfig, FakeCameraConfig,GraphConfig,
+                ChannelSettings, CameraIntrinsicSettings,SiftExtractionSettings, 
+                SiftMatchingSettings,MandrelDetectorSettings,DBconnection_Config, 
+                WinnumConnection_Config,SQLiteConnection_Config, SaverSQLiteDB_Config,
+                CaptureServiceSettings, ServerImageCaptureConfig,MandrelProcessingSettings,
+                ShellCalculatorConfig ,IncrementalMapperSettings, CylinderFittingConfig>
+    TheFabrics;
+    
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/DataSender_to_Winnum_Postgresql/src/middle_taskSaveToDB.cpp
+--- middle_taskSaveToDB.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/libcommon/src/libstorage_types.cpp
+--- libstorage_types.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/src/tmk_writerDB_abstract.cpp
+---  tmk_writerDB_abstract.cpp ---
+
+--- добавить ---
+WriterDB_abstract::~WriterDB_abstract()=default;
+
+--- удалить ---
+    auto exec_status = PQresultStatus(res);
+    if (exec_status != PGRES_COMMAND_OK) 
+    {
+        TRACE_N_CONSOLE(INFO,"PQprepare failed:\n\"%s\"\nerror \"%s\"\ncode %#.8X", name_prepare, PQresultErrorMessage(res), exec_status);
+        throw;
+    }
+// --------------------------------------------------
+/home/vadim/Project/TASK/TMK-DCL2/dbpg/src/tmk_writerDB_billet.cpp
+--- tmk_writerDB_billet.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/dbpg/src/tmk_writerDB_mandrel.cpp
+--- tmk_writerDB_mandrel.cpp ---
+
+
+удалить эту функцию заглушку
+int WriterDB_mandrel::write(Result& object_res) 
+{
+     TRACE_N_CONSOLE(WARNING,"WriterDB_mandrel::write( tmk::ns_connection_toDB::Connection_toDB&, tmk::common::Result& ) - not implementet yet");
+     return 0;
+
+}
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/middleBlocks/DataSender_to_Winnum_Postgresql/src/middle_taskSaveToDB.cpp
+--- middle_taskSaveToDB.cpp ---
+
+#include <storage/service_pack.h>                     // some service function   // this file deleted now
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/libcommon/CMakeLists.txt
+--- CMakeLists.txt ---
+
+
+
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/libstorage/CMakeLists.txt
+--- CMakeLists.txt ---
+
+
+добавил к CMakeLists.txt строку:
+
+src/simpleReader3Types_threadSafe.cpp
+
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/libcommon/include/libcommon/libstorage_types.h
+--- libstorage_types.h ---
+
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/dbpg/src/tmk_writerDB_pipe.cpp
+---  tmk_writerDB_pipe.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/dbpg/src/tmk_writerWinnum_billet.cpp
+--- tmk_writerWinnum_billet.cpp ---
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/dbpg/src/tmk_writerWinnum_mandrel.cpp
+--- tmk_writerWinnum_mandrel.cpp ---
+
+
+добавить namespace 
+namespace tmk::dbpg
+{
+
+
+
+// --------------------------------------------------
+/home/vadim/Project/TMK-DCL2/dbpg/src/tmk_writerWinnum_pipe.cpp
+--- tmk_writerWinnum_pipe.cpp ---
+
+
+
+//=============================================================
+//----- содержание файла .gitmodules в ветке v2/demo:
+
+[submodule "third-party/fruit"]
+	path = third-party/fruit
+	url = https://github.com/tmk-org/fruit.git
+[submodule "third-party/rpclib"]
+	path = third-party/rpclib
+	url = https://github.com/tmk-org/rpclib.git
+[submodule "third-party/colmap"]
+	path = third-party/colmap
+	url = https://github.com/tmk-org/colmap.git
+	branch = cvs_tmk_dev
+//=============================================================
+
+diff --cc third-party/colmap
+index f781c7b3,ddafc146..00000000
+--- a/third-party/colmap
++++ b/third-party/colmap
+// --------------------------------------------------
+// --- сброс субмодуля до бесконфликтной версии 
+
+// --- 707
+ImageContoursConfig ,IncrementalMapperSettings, CylinderFittingConfig, StructResult_Config>
+
+#include <libcommon/StructResult_Config.h>       // configure some settings in struct Result
+#include <libcommon/ImageContoursConfig.h>
+
+
+// v2/demo
+
+ShellCalculatorConfig ,IncrementalMapperSettings, CylinderFittingConfig>
+
+
+
+#include <libcommon/ShellCalculatorConfig.h>
+
+
+
+
+
+
+
+
+
+

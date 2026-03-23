@@ -1,0 +1,16 @@
+https://github.com/LuaDist/lcms
+
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/lcms/build/liblcms-v1-19-byvadim_1.19.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r liblcms-v1-19-byvadim
+
+**********************************************************************
+

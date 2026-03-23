@@ -1,0 +1,14 @@
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/rpclib/build/rpclib-vadim_2.3.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r rpclib-vadim
+
+**********************************************************************
+
+
+не выставлять в checkbox что бы создавались тесты и примеры б тк. SFML скомпилирована под 17 -20 стандарт а rpclib под 11 стандарт

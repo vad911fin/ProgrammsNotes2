@@ -1,0 +1,50 @@
+dpkg -r libboost-date-time1.71.0
+
+
+
++++-===============================-===============-============-====================================================>
+ri  libboost-date-time1.71.0:amd64  1.71.0-6ubuntu6 amd64        set of date-time libraries based on generic programm>
+ii  libboost-filesystem1.71.0:amd64 1.71.0-6ubuntu6 amd64        filesystem operations (portable paths, iteration ove>
+ii  libboost-iostreams1.71.0:amd64  1.71.0-6ubuntu6 amd64        Boost.Iostreams Library
+ii  libboost-locale1.71.0:amd64     1.71.0-6ubuntu6 amd64        C++ facilities for localization
+ii  libboost-regex1.71.0:amd64      1.71.0-6ubuntu6 amd64        regular expression library for C++
+un  libboost-regex1.71.0-icu66      <none>          <none>       (no description available)
+ii  libboost-thread1.71.0:amd64     1.71.0-6ubuntu6 amd64        portable C++ multi-threading
+
+
+
+//------------------- uninstall boost dif ways ------------------------
+
+1. apt-get --purge remove libboost-dev libboost-doc   # --- not work if installed from site boost.org
+
+
+
+2. I have installed , a while ago , boost 1.35 , from source , downloaded from the official website.
+now that I need the source , to make the uninstall (./configure ... make uninstall) , 
+I cant find it anywhere , so , is there any way to uninstall it? (using HH8.04 32bit)
+
+Been doing some reading , and eventually I deleted the header files from the /usr/local/include
+and the libs (rm libbosst*) from /usr/local/lib
+
+
+3. Delete / usr / local / include / boost folder, delete / usr / local / lib and Boost related files
+
+sudo rm -rf /usr/local/include/boost
+sudo rm -rf /usr/local/lib/libboost*
+
+
+//------------------- uninstall boost ------------------------
+dpkg: error: failed to open package info file `/var/lib/dpkg/available' for reading
+
+Open a terminal(Ctrl+Alt+t) and type the following, one line at a time:
+
+sudo dpkg --configure -a
+sudo apt-get -f install
+sudo apt-get --fix-missing install
+sudo apt-get clean
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get dist-upgrade
+sudo apt-get clean
+sudo apt-get autoremove
+This should repair/recreate your /var/lib/dpkg/available file.

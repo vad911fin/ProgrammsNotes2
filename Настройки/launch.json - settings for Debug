@@ -1,0 +1,41 @@
+создать launch.json -> blb в debuger (иконки слева "жук на треугольнике 'start'" )
+выбрать пункт create a launch.json file
+
+
+содержание launch.json::
+см строки : 
+            "cwd": "${command:cmake.LaunchTargetDirectory}"
+            "program": "${command:cmake.launchTargetPath}"
+            
+            
+
+// Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+
+            "name": "(gdb) Launch storage_server_create",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            //"program": "${workspaceFolder}/build/bin/storage_server_create",
+            "args": [],
+            "stopAtEntry": false,
+            //"cwd": "${fileDirname}",
+            "cwd": "${command:cmake.LaunchTargetDirectory}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+       
+    ]
+}

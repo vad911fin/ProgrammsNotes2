@@ -1,0 +1,61 @@
+       
+        
+//-------------------------------
+работал над 707 задачей, WinnumWriter mandrel, WinnumWriter pipe
+
+Result_pipe&  object_res = static_cast<Result_pipe&>(ref_object_res);        
+
+
+//------------------------------
+
+проверка рефакторинг 624
+
+        
+        
+новая задача 735 Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+        
+        
+        
+TRACE_N_CONSOLE(ERROR, "[CLIENT] Exception: %s", e.what() );
+        
+        
+       #include <log/trace.h> 
+        
+
+CONSOLE("");
+CONSOLE("\n");
+
+
+TRACE_N_CONSOLE(ERROR, "");
+TRACE_N_CONSOLE(ERROR, "%s", err.what());
+TRACE_N_CONSOLE(INFO, "%s", err.what());
+
+
+TRACE_N_CONSOLE(ERROR,"PQexecPrepared failed: %s", name_prepare_2);
+TRACE_N_CONSOLE(ERROR,"PQexecPrepared failed: %s", PQresultErrorMessage(res));
+TRACE_N_CONSOLE(WARNING, "Frameset id: %ld already belongs to object : %ld",ref()._id,  this->_id) ;
+
+
+CONSOLE("result of quare max_objectID = %d", v_maxID_objects);
+CONSOLE("result of quare max_billetsID = %d", v_maxID_billets);
+
+
+
+CONSOLE("getCameraCommandString: input is not a file name. Try to parse it as JSON file: %s, line: %d", __FILE__ , __LINE__);
+
+
+TRACE_N_CONSOLE(ERROR, "file: %s is not exist", filename );
+CONSOLE("file: %s is exist", filename);
+
+//--------------------------------------
+                Тип       используемый символ
+format printf   double         %f
+                size_t         %zu
+                time_t         %lld, %llu
+
+                int            %d
+                std::string    %s
+                char           %c
+                pointer        %p
+                uint64_t      %ld
+                unsigned long  %lu

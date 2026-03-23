@@ -1,0 +1,110 @@
+1. Посмотреть почту
+2. Составить список дел
+
+3. -- TMKDCL-440  Cоздать функции отправки данных в Winnum
+4. -- TMKDCL-469  Middle block для сохранения raw information с камеры
+
+5. -- TMKDCL-485 проверить несколько алгоритмов, выбрать компромисс по сжатию vs. время
+      -- TMKDCL-486 PNG Lossless
+      -- TMKDCL-487 WebP lossless
+      -- TMKDCL-488 Jpeg XR
+      -- lzma 
+      
+      
+Тестирование архива образца  (20 файлов по 5 013 504 bytes)  общим объемом 100.3 Мб -----------------------------------------------------------
+
+   
+   method       level          время         объем          Thread
+   --- используя программу P7zip Desktop ---
+7z lzma2       Fastest                10c          54.8 мб         1
+7z lzma2       Normal           1 мин 19с          48.6 мб         1
+7z lzma2       Ultra            1 мин 39с          48.4 мб         1
+ 
+zip lzma       Normal                 45c          49.3 мб         1  
+zip Deflate    Fastest                4 c          60,6 мб         1
+zip Deflate    Normal                 10c          58   мб         1
+zip Deflate    Ultra            1 мин 21с          57,8 мб         1
+
+//=======================================================================
+-- middle module
+вставка в DB SQLite с сжатием lzma
+middle lzma2   Default           45 c              44.4 мб         1 
+System real time, sec : 45.275
+System proc time, sec : 44.4672
+CPU load %            : 98.2158
+CPU load % ver2       : 100
+CPU load, not rounded%(for Debug): 111.968
+m_proc_start          : 6.22607
+m_proc_end            : 50.6933
+m_proc_result         : 44.4672
+--------------------------------------------
+ time in user mode
+ sec: 50
+ μs : 693283
+ total sec  : 50.6933
+--------------------------------------------
+ time in kernel mode
+ sec: 0
+ μs : 492051
+Total bytes was writes : 100270080
+Total real time        : 45.275
+
+//=======================================================================
+--вставка в DB SQLite без сжатия
+middle none   none          0.48 c              100.3 мб         1 
+
+System real time, sec : 0.481875
+System proc time, sec : 0.090069
+CPU load %            : 18.6914
+CPU load % ver2       : 100
+CPU load, not rounded%(for Debug): 1295.19
+m_proc_start          : 6.1511
+m_proc_end            : 6.24117
+m_proc_result         : 0.090069
+--------------------------------------------
+ time in user mode
+ sec: 6
+ μs : 241172
+ total sec  : 6.24117
+--------------------------------------------
+ time in kernel mode
+ sec: 0
+ μs : 132534
+Total bytes was writes : 100270080
+Total real time        : 0.481875
+//=======================================================================
+
+
+// установил в программе параметры :  
+uint32_t Level_compression = 0;   // 0 - 9   0 - is faster, 9 - is slower
+uint32_t preset = Level_compression;
+lzma_ret ret = lzma_easy_encoder(strm, preset, LZMA_CHECK_CRC64);
+
+System real time, sec : 9.25584
+System proc time, sec : 8.94254
+CPU load %            : 96.6151
+CPU load % ver2       : 100
+CPU load, not rounded%(for Debug): 166.255
+m_proc_start          : 6.44574
+m_proc_end            : 15.3883
+m_proc_result         : 8.94254
+--------------------------------------------
+ time in user mode
+ sec: 15
+ μs : 388278
+ total sec  : 15.3883
+--------------------------------------------
+ time in kernel mode
+ sec: 0
+ μs : 123744
+Total bytes was writes : 100270080
+Total real time        : 9.25584
+
+
+
+//---------------------------
+конверсия в  PNG: 37 сек
+            WEBP: 12 cек
+          JPEGXR: 
+
+

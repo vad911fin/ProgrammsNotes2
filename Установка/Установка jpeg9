@@ -1,0 +1,26 @@
+https://ijg.org
+
+// 
+
+	./configure
+	make
+	make test
+If that doesn't complain, do
+	make install
+	
+	
+//-----------------------------------------------------	
+# на команду 
+./configure
+
+#выскакивает ошибка:
+configure: error: cannot run /bin/bash ./config.sub
+
+# установить dos2unix
+sudo apt install dos2unix
+
+# в текущей папке где нахожится файл configure выполнить команду
+dos2unix *
+
+# можно снова попробовать команду
+ ./configure

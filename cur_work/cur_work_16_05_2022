@@ -1,0 +1,66 @@
+
+
+//--- удалить папку ---
+git rm -r client_FakeCamera
+
+
+//--- переместим папку для FakeCamera_testDataLoader ---
+
+
+
+git mv CMakeLists.txt /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/tests/CMakeLists.txt
+
+git mv FakeCamera_testDataLoader.cpp /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/tests/FakeCamera_testDataLoader.cpp
+git mv FakeCamera_testDecompressor.cpp /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/tests/FakeCamera_testDecompressor.cpp
+git mv FakeCamera_testOptions.cpp /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/tests/FakeCamera_testOptions.cpp
+
+
+FakeCamera_testDataLoader.cpp
+FakeCamera_testDecompressor.cpp
+FakeCamera_testOptions.cpp
+
+
+
+//--- удалить 
+
+//--- удалить файлы  ---
+git rm -r simpleReader.h
+git rm -r simpleReader.cpp
+
+
+
+TRACE_N_CONSOLE(WARNING,"WriterWinnum_mandrel::writeToWinnum( tmk::ns_connection_toDB::Connection_toDB&, tmk::common::Result& ) - not implementet yet");
+
+TRACE_N_CONSOLE(WARNING,"WriterWinnum_pipe::writeToWinnum( tmk::ns_connection_toDB::Connection_toDB&, tmk::common::Result& ) - not implementet yet");
+
+
+TRACE_N_CONSOLE(WARNING,"WriterDB_pipe::writeToDB( tmk::ns_connection_toDB::Connection_toDB&, tmk::common::Result& ) - not implementet yet");
+TRACE_N_CONSOLE(WARNING,"WriterDB_mandrel::writeToDB( tmk::ns_connection_toDB::Connection_toDB&, tmk::common::Result& ) - not implementet yet");
+
+
+
+TRACE(WARNING, чо нить...
+
+
+WriterDB_billet::writeToDB(tmk::ns_connection_toDB::Connection_toDB& , tmk::common::Result&) 
+
+TRACE_N_CONSOLE(WARNING,"something wrong in func: WriterDB_billet::writeToDB(tmk::ns_connection_toDB::Connection_toDB& , tmk::common::Result&)");
+
+
+
+WriterDB_billet::writeToDB(
+                                tmk::ns_connection_toDB::Connection_toDB& connection_toDB,
+                                const tmk::storage::ObjectRef<tmk::storage::FrameData>& framedata_ref,
+                                const tmk::storage::ObjectRef<tmk::storage::Frame>& frame_ref,
+                                const tmk::storage::ObjectRef<tmk::storage::ObjectDescriptor>& Object_ref
+                              )
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+

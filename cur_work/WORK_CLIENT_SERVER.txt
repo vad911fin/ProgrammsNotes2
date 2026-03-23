@@ -1,0 +1,27 @@
+img_client
+img_server
+
+// --- Server ---
+./server_ImageCapture --hdd --path=/home/vadim/img_server --port=60000
+
+./server_ImageCapture --hdd --path=/home/user/pic_res --port=60000
+
+
+// --- Client ---
+./client_tmk_camera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5 --path=/home/vadim/img_client
+
+./client_tmk_camera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5ms --path=/home/vadim/img_client
+
+
+
+
+//--------------- Ошибки ---------------
+
+*** stack smashing detected ***: terminated
+Aborted (core dumped)
+vadim@SKZTMK3:~/Project/TASK/V2_demo/TMK-DCL2/build/bin$ ./server_ImageCapture --hdd --path=/home/vadim/img_server --port=60000
+terminate called after throwing an instance of 'boost::interprocess::interprocess_exception'
+  what():  File exists
+Aborted (core dumped)
+
+

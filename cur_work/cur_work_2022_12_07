@@ -1,0 +1,164 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал, замечания поправил
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+//---
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                     (-)
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                                  (-), пока отложить
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда      (-)
+TMKDCL-879   Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы (-)
+
+
+
+//------------------------------------------------------------------------------------------------------
+Делал задачи:
+TMKDCL-849  DBconnection_Config::_port должен быть int а не std::string
+Удалял агрегатное конструирование
+
+
+TMKDCL-849 [libalgo, middleblocks: billet_processing, mandrel_dnn_postprocessor] changed new aggregate construction c++20 on old version of  construction of object with used constructors
+TMKDCL-849 [libalgo, middleblocks: billet_processing, mandrel_dnn_postprocessor] changed new aggregate construction c++20 on old version of  construction of object with constructors
+TMKDCL-849 [libcommon, DBconnection_Config.cpp] in command fmt::format()  delete  cast to string by boost::lexical_cast<std::string>, it isn't  nessesary
+
+TMKDCL-849 [all project] del boost::lexical_cast<std::string>
+TMKDCL-849 [all project] change boost::lexical_cast<std::string> on std::to_string()
+
+boost::lexical_cast<std::string>
+std::to_string
+
+fs::path(path) / (
+//------------------------------------------------------------------------------------------------------
+Разобраться с непонятным включением JXRGlue.c 
+TMKDCL-764_understand_the_purpose_of_the_JXRGlue_file
+
+
+release/0.9/feature
+git checkout -b release/0.9/feature/TMKDCL-764_understand_the_purpose_of_the_JXRGlue_file
+
+TMKDCL-764 [lib jpegXR] move file JXRGlue.c in private field
+
+сделать
+h PUBLIC
+c PRIVATE
+
+
+
+set(SOURCES_GLUE_PRIVATE ${DIR_SRC_GLUE}/JXRGlue.c)
+
+
+
+build] [ 62%] Building CXX object dbpg/CMakeFiles/dbpg.dir/src/DescriptorsDB.cpp.o
+[build] Consolidate compiler generated dependencies of target infrastructure
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `WMPAlloc'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrDecTerm'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `WMPhotoTranscode'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrDecGetInfo'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrDecInit'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrEncTerm'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `WMPFree'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrEncInit'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `CreateWS_File'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrDecDecode'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `CreateWS_Memory'
+[build] /usr/bin/ld: ../../../lib/libjxrglue.so: undefined reference to `ImageStrEncEncode'
+[build] collect2: error: ld returned 1 exit status
+
+
+[build] [ 62%] Building CXX object dataprocessing/libdatasources/libfakecamera/CMakeFiles/fakecamera.dir/src/netSession.cpp.o
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrDecTerm'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `WMPhotoTranscode'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrDecGetInfo'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrDecInit'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrEncTerm'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `WMPFree'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrEncInit'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `CreateWS_File'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrDecDecode'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `CreateWS_Memory'
+[build] /usr/bin/ld: ../../lib/libjxrglue.so: undefined reference to `ImageStrEncEncode'
+[build] collect2: error: ld returned 1 exit status
+
+
+build] [ 65%] Building CXX object dbpg/CMakeFiles/dbpg.dir/src/tmk_writerDB_abstract.cpp.o
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrDecTerm'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrDecGetInfo'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `WMPFree'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrDecDecode'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `CreateWS_File'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `CreateWS_Memory'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrEncEncode'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `WMPAlloc'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `WMPhotoTranscode'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrDecInit'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrEncTerm'
+[build] /usr/bin/ld: ../lib/libjxrglue.so: undefined reference to `ImageStrEncInit'
+[build] collect2: error: ld returned 1 exit status
+
+
+
+strcodec.c
+
+  "saver": {
+            "args": "//home//vadim//Projects//task//task_764//TMK-DCL2//build//bin//config.json --writeDB --use_jpegXR  --work_mode=Infrastructure ",
+            "configNode": "saver",
+            "cwd": "//home//vadim//Projects//task//task_764//TMK-DCL2//build//bin",
+            "dependsOn": [
+                "fakecameraServer0"
+            ],
+            "id": 2,
+            "path": "//home//vadim//Projects//task//task_764//TMK-DCL2//build//bin//saver_RawDataToSQLite_multiThread",
+            "restartPolicy": "full"
+        },
+
+
+
+
+//-----------------------------------------------------------------------------------------------------------------
+// Работаю над задачей TMKDCL-806
+// --- TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда
+
+git checkout -b release/0.9/feature/TMKDCL-806_crash_inDatasender_after_throwing_exception
+
+
+ассинхронная функция получить excepton
+
+https://radioprog.ru/post/1413
+
+
+
+
+
+
+

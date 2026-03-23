@@ -1,0 +1,132 @@
+class MultipleThreadMultiBufferWriter
+      -------------------------------
+      
+в конструкторе создается std::shared_ptr<Process_saveSQLiteDB>  _sqlProcess
+
+std::list<std::unique_ptr<Process_readRB> >   _readersRB;
+std::list<std::unique_ptr<Process_Compress> > _compressors;
+std::shared_ptr<Process_saveSQLiteDB>         _sqlProcess;
+
+
+
+
+в функции MultipleThreadMultiBufferWriter::startMultiThreadProcess()
+
+создается процесс сжатия по имени  fabric    -> std::function<PersisterBasePtr()> fabric;   [ PersisterBasePtr = PersisterBase* ]
+
+
+- в контейнер local_compressors хранятся процессы fabric для компрессиии
+
+- контейнер _readersRB хранит несколько процессов readerRB для чтения из рингбуфера
+
+- на 1 reader создается number_threadworkers  процессов для компрессии
+
+
+ссылка на очередь передается из процесса readerRB в  процесс compressor
+
+//---------------------------
+class Process_readRB 
+      --------------
+      
+std::atomic_bool            _production_stopped;
+boost::signals2::connection _readerConnection;
+CompressorSharedQueue       _q_storage_readData;
+PEvent&                     _startEvent;
+
+
+//---------------------------
+class Process_Compress
+      ----------------
+      
+CompressorSharedQueue&            _q_storage_readData;
+std::atomic_bool                  _production_stopped;
+
+std::thread                       _thread;      
+std::function<PersisterBase*()>   _compressorFabric;  ->синоним  pCompressor->compress(pIn,curr_in_size,pOut,temp_in_size,ImageInfoExtension::CreateFromFrameHeader( curr_info) )
+
+std::mutex                        _mtx;
+PEvent&                           _startEvent;
+
+//---------------------------
+class Process_saveSQLiteDB
+      --------------------
+      
+CompressorSharedQueue                               _sharedQueue;
+std::thread                                         _writeThread;
+size_t WriteObject(ReadData& rd,tmk::sqlite_interop::RawCameraFrameSqlWriter& writer);
+std::atomic_bool                                    _production_stopped;
+
+
+
+
+//-------------------------------
+принцип работы 
+class Process_Compress
+
+void compress_process()
+{
+    neosmart::WaitForEvent(_startEvent);
+    try
+    {    
+        //--- читаем данные из очереди с файлами прочитанными из ринг буферами
+        data = _q_storage_readData._deque.at(0);
+        _q_storage_readData._deque.pop_front();
+    
+        std::unique_lock lock(_mtx);
+        auto& [curr_info,curr_in_buffer,curr_in_size] = data;
+        auto& [temp_info ,temp_in_buffer,temp_in_size] = temp_data;
+
+        unsigned char* pOut = curr_in_buffer.get();
+        size_t compressedSize=0;
+
+    compressedSize=pCompressor->compress(pIn,curr_in_size,pOut,temp_in_size,ImageInfoExtension::CreateFromFrameHeader( curr_info) )
+    }
+}
+
+//-------------------------------
+принцип работы MultipleThreadMultiBufferWriter
+
+ for(auto& compressor : local_compressors)
+    {
+        compressor.get()->OnDataCompressed.connect([this](auto data){_sqlProcess->AddData(std::move(data));});
+    } 
+    _readersRB.swap(local_readersRB);
+    _compressors.swap(local_compressors);
+    neosmart::SetEvent(_startEvent);
+    
+    
+    //=======================================
+    
+    
+    WriteThreadRoutine()
+    
+
+
+   ptr = 0
+   
+   if (ptr)
+   {
+       print ("we in proc");
+   }
+   else {
+       print ("we out from proc");
+   }
+
+_mutex_writerSQLite
+std::lock_guard lk(_mutex_writerSQLite);
+
+
+
+
+ // std::shared_mutex           _mutex_readerSQLite;
+    std::mutex                  _mutex_readerSQLite;
+    
+std::shared_lock lk(_mutex_writerSQLite);
+std::unique_lock lk(_mutex_writerSQLite);
+
+std::shared_lock lk(_mutex_readerSQLite);
+std::unique_lock lk(_mutex_readerSQLite);
+
+
+
+

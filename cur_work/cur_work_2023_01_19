@@ -1,0 +1,590 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал, замечания поправил
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+//---
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                     (+)  сделал
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                                  (-), пока отложить
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда      (+)  сделал
+
+TMKDCL-879   Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы (-)  приступить
+Подзадачи:
+TMKDCL-899   Выбрать подходящий сигнал среди таковых у DNNObjectsDetector  ()
+TMKDCL-900   Отдельная опция-список типов объектов для дебажного дампа в бд SQLLite
+TMKDCL-901   Запись объектов по опции из TMKDCL-900 в рингбуфер,опция для имени этого рингбуфера
+TMKDCL-902   Видоизменение блока записи в SqlLite и самого SQLLiteReader'а для записи как графических данных так и добавочных метаданных по распознованию.
+TMKDCL-903   Saver_toSqlLite должен иметь функциональность получения конфигурационных секций по имени,а не только дефолтовых.
+
+
+//----
+Задачи были в папке
+
+849
+868
+883
+764
+780
+806
+788
+
+// ------------
+
+Текущие задачи на 09.01.2023:
+TMKDCL-803 убрать goto и метки из кода использующего jpegxr
+TMKDCL-879 Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы  (mandrel_dnn_postprocessor)
+
+
+
+//---------------------------------------------------------------
+TMKDCL-879 Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы, задачу делать от release 1.0
+
+// --- переключимся на ветку release09
+git checkout release.1.0
+
+
+// --- создадим новую ветку ---
+git checkout -b  release/1.0/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+
+
+// --- удалить ветку локально ---
+git branch -d release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+// --- удалить ветку удаленно ---
+git push origin --delete release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+или
+git push origin -d release/0.9/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+
+// --- commite 
+TMKDCL-879 [libdclalgo] fix for building the project
+
+
+//--------------------
+
+TMKDCL-900 Отдельная опция-список типов объектов для дебажного дампа в бд SQLLite
+TMKDCL-900_separete_option_for_list_of_object_types_fordebug_dump_inDB_SQLite
+// --- создадим новую ветку ---
+git checkout -b  release/1.0/feature/TMKDCL-900_separete_option_for_list_of_object_types_fordebug_dump_inDB_SQLite
+
+
+// --- commite 
+TMKDCL-900 [libdclalgo] implement boost::signals2::connection  in DNNObjectsDetector
+TMKDCL-900 [libdclalgo] ComplexDetectedObjectSignalType -> BaseObjectDetectionSignalType
+TMKDCL-900 [libdclalgo] new signal TestMandrelSignalType as ComplexDetectedObjectSignalType plus MatPtr
+TMKDCL-900 [libdclalgo] option for RBname for test Mandrel in MandrelNeuralPostProcessingSettings
+TMKDCL-900 [libdclalgo] started to serialize data for Test Data of Mandrel
+TMKDCL-900 [libdclalgo] started to serialize data for Test Data of Mandrel continue Part2
+TMKDCL-900 [libstorage] add DataVault_forRB - container for holding seriaze/desialize data for Ringbuffer
+TMKDCL-900 [libstorage] minimal edits
+TMKDCL-900 [libdclalgo] del some properties in class DNNObjectsDetector
+TMKDCL-900 [libdclalgo] add func  virtual func getTestMandrelSignal()
+TMKDCL-900 [libdclalgo] serialize FrameHeader, AbstractDetectedObject CVMat
+
+TMKDCL-900 [libdclalgo] fix connect signal _SendMandrelData_inTestDB_Signal
+TMKDCL-900 [libdclalgo] deserialize deserializeToRB_Frameheader()
+TMKDCL-900 [libdclalgo] func deserializeToRB_cvMat()
+TMKDCL-900 [libdclalgo] min edits 
+TMKDCL-900 [libdclalgo] work tests for container DataVault
+TMKDCL-900 [libdclalgo] minor info
+
+
+
+
+// ---------------------------
+TMKDCL-901   Запись объектов по опции из TMKDCL-900 в рингбуфер,опция для имени этого рингбуфера
+
+TMKDCL-901_saveMandrelTestNumberData_inRingbuffer
+// --- создадим новую ветку ---
+git checkout -b  release/1.0/feature/TMKDCL-901_saveMandrelTestNumberData_inRingbuffer
+
+TMKDCL-901 [libdclalgo] ...
+TMKDCL-901 [libdclalgo] delete ObservableType type_object  in constructor  SimpleReader3Types_ThreadSafe 
+
+
+TMKDCL-901 [libdclalgo]  rename Aux_DNNObjects ->   SerializeContainer
+TMKDCL-901 [libdclalgo]  implement RBufer& rb for TestMandrelNumber in DNNObjectsDetector.cpp and MandrelDnnWorker.cpp of mandrel_dnn_postprocessor
+
+
+//---------------------------------------------------------------------------------------------------------------------------------
+// --- TMKDCL-903   Saver_toSqlLite должен иметь функциональность получения конфигурационных секций по имени,а не только дефолтовых.
+git checkout -b  release/1.0/feature/TMKDCL-903_Saver_can_use_confgJson_byTagName
+
+
+
+
+
+
+
+
+
+-- commits:
+
+TMKDCL-903 [Saver] ...
+
+
+TMKDCL-903 [Saver] fix MODE_SAVER_DATATYPE
+TMKDCL-903 [Saver] func for convert ModeSaverDataType   enum <-> string
+TMKDCL-903 [Saver] rename    enum <-> string
+TMKDCL-903 [Saver] rename _test_MandrelNumber -> _dnn_predictedMandrelNumber
+TMKDCL-903 [Saver] rename _opt_RBname_forTestMandrel -> _opt_RBname_forPredictedMandrel
+
+TMKDCL-903 [libdclalgo] rename _test -> _predicted
+TMKDCL-903 [libdclalgo] rename _test -> _predicted (part4)
+TMKDCL-903 [libdclalgo] rename test_id -> predictedMandrelNumber_id
+
+TMKDCL-903 [Saver] saver load config section for saverSQLiteDB by tag_name 
+
+TMKDCL-903 [Saver] rename enum
+
+TMKDCL-903 [Saver] mode_datatype
+----
+rename:
+_test_MandrelNumber            ->  _dnn_predictedMandrelNumber
+_test_vecRoiClassifiedEntry    ->  _dnn_vecRoiClassifiedEntry
+_test_RoiClassifiedType        ->  _dnn_RoiClassifiedType
+_opt_RBname_forTestMandrel     ->  _opt_RBname_forPredictedMandrel
+
+TestMandrelSignalType    ->  PredictedMandrelSignalType
+getTestMandrelSignal     ->  getPredictedMandrelSignal
+getRBname_forTestMandrel ->  getRBname_forPredictedMandrelData
+_SendMandrelData_inTestDB_Signal   ->  _SendPredictedMandrelData_inDB_Signal
+
+_connection_forWrite_testData_inRB -> _connection_forWrite_PredictedMandrelNumber_inRB
+RBname_TestRecognitionMandrelNumber -> RBname_PredictedMandrelNumber
+
+
+
+
+MODE_TESTDATA_MANDRELNUMBER -> MODE_PREDICTED_MANDRELNUMBER
+
+
+//--
+ std::string             tag_name_ofSaverSectionConfigJson;
+ MODE_SAVER_DATATYPE     mode_datatype;
+
+
+
+MandrelNeuralPostProcessingSettings
+
+
+
+
+//---------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+//-----------------
+TMKDCL-902   Видоизменение блока записи в SqlLite и самого SQLLiteReader'а для записи как графических данных так и добавочных метаданных по распознованию.
+
+// -- перейдем на ветку release/1.0/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+git checkout release/1.0/feature/TMKDCL-879_bad_result_with_indexes_and_option_Save_picture_in_separate_files
+
+// --  создание новой ветки release/1.0/feature/TMKDCL-902_change_SQLLiteWriter_and_SQLiteDB_scripts
+git checkout -b release/1.0/feature/TMKDCL-902_change_SQLLiteWriter_and_SQLiteDB_scripts
+
+
+// ######## Удаление ветки ###########
+// --- удалить ветку удаленно ---
+git push <remote_name> --delete <branch_name>
+git push origin --delete TMKDCL-902_change_SQLLiteWriter_and_SQLiteDB_scripts
+
+// --- удалить ветку локально ---
+git branch -d TMKDCL-902_change_SQLLiteWriter_and_SQLiteDB_scripts
+
+
+// --- table --- table_testMandrelNumber
+    size_t       id                        INTEGER      <- this id = test_id      test_id -> predictedMandrelNumber_id
+    size_t       timestamp                 INTEGER
+    std::string  time_text                 TEXT
+    size_t       sync_info                 INTEGER
+    std::string  number_text               TEXT   
+    double       number_confidence_result  REAL
+    blob         data_pic                  BLOB  
+    
+// --- table --- table_testMandrelRoiClassified
+    int        id
+    int        test_id                     INTEGER
+    int        left;                       INTEGER
+    int        top;                        INTEGER
+    int        right;                      INTEGER
+    int        bottom;                     INTEGER
+    double     confidence;                 REAL
+    RoiClassifiedType type                 INTEGER
+    
+    
+
+// --- table --- table_testRoiClassifiedType
+    int          RoiClassified_id          INTEGER 
+    int          id_type             INTEGER NOT NULL PRIMARY KEY
+    std::string  RoiClassified_type        TEXT
+    
+//-------------------------------------------------------------------------------    
+-- table_testRoiClassifiedType
+
+CREATE TABLE IF NOT EXISTS table_test_RoiClassifiedType(
+id                  INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+id_type             INTEGER NOT NULL,
+RoiClassified_type  TEXT NOT NULL
+);
+
+
+
+std::string sql =  "CREATE TABLE IF NOT EXISTS table_testRoiClassifiedType("
+"id                  INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"
+"id_type             INTEGER NOT NULL,
+"RoiClassified_type  TEXT                                       "
+");";
+
+
+make_stmt_fillDataIn_table_test_RoiClassifiedType(std::vector<std::string, int> vec_RoiClassifiedType )
+{
+     for (auto& item : vec_RoiClassifiedType)
+     {
+          std::string value = item
+          std::string sql = "INSERT INTO table_test_RoiClassifiedType(id, RoiClassified_type) VALUES(?,?);
+     }
+     std::string sql = "INSERT INTO table_test_RoiClassifiedType(      \
+                        id, RoiClassified_type) VALUES(?,?);
+
+
+    int rc = make_prepared_stmt (pStmt, sql.c_str());
+    return rc;
+}
+
+
+    
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES ( -1,  'MIN_BAD'   );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  0,  'COMET'     );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  1,  'OTHER'     );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  2,  'JOINT'     );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  3,  'NUMBER'    );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  4,  'TUBE'      );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  5,  'SINK'      );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  6,  'BIRDHOUSE' );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  7,  'PRINT'     );
+    INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES (  8,  'MAX_BAD'   );
+
+
+INSERT INTO table_test_RoiClassifiedType(id_type, RoiClassified_type) VALUES
+    ( -1,  'MIN_BAD'   ),
+    (  0,  'COMET'     ),
+    (  1,  'OTHER'     ),
+    (  2,  'JOINT'     ),
+    (  3,  'NUMBER'    ),
+    (  4,  'TUBE'      ),
+    (  5,  'SINK'      ),
+    (  6,  'BIRDHOUSE' ),
+    (  7,  'PRINT'     ),
+    (  8,  'MAX_BAD'   );
+
+
+//-----------------------------------------------------------------------
+
+  
+CREATE TABLE IF NOT EXISTS table_test_vecRoiClassifiedEntry(
+           id                          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+           test_id                     INTEGER,
+           left                        INTEGER,
+           top                         INTEGER,
+           right                       INTEGER,
+           bottom                      INTEGER,
+           confidence                  REAL,
+           RoiClassified_type_id       INTEGER
+);
+
+std::string sql =  "CREATE TABLE IF NOT EXISTS table_test_vecRoiClassifiedEntry("
+"id                          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "
+"test_id                     INTEGER, "
+"left                        INTEGER, "
+"top                         INTEGER, "
+"right                       INTEGER, "
+"bottom                      INTEGER, "
+"confidence                  REAL,    "
+"RoiClassified_type_id       INTEGER  "
+");";
+
+
+           id,
+           test_id,
+           left,
+           top,
+           right,
+           bottom,
+           confidence,
+           RoiClassified_type_id
+
+
+
+//-------------------------------------------------------------------------
+// --- table --- table_test_MandrelNumber
+    
+    
+ 
+CREATE TABLE IF NOT EXISTS table_test_MandrelNumber(
+    id                        INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,     -- this is test_id
+    timestamp                 INTEGER,
+    time_text                 TEXT,
+    sync_info                 INTEGER,
+    number_text               TEXT,
+    number_confidence_result  REAL,
+    camera_id,                INTEGER,
+    data_pic                  BLOB  
+);   
+    
+    id                        
+    timestamp                 
+    time_text                 
+    sync_info                 
+    number_text               
+    number_confidence_result  
+    data_pic                  
+    
+    
+std::string sql =  "CREATE TABLE IF NOT EXISTS table_test_MandrelNumber("
+"id                        INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"
+"timestamp                 INTEGER, "
+"time_text                 TEXT,    "
+"sync_info                 INTEGER, "
+"number_text               TEXT,    "
+"number_confidence_result  REAL,    "
+"camera_id                 INTEGER, "
+"data_pic                  BLOB     "  
+");";
+    
+    
+    
+    
+    
+    
+//-------------------------------------------------------------------------
+
+
+
+// --- commite 
+TMKDCL-902 [libstorage]  funcs: createTables for testMandrelNumber
+
+
+TMKDCL-902 [libstorage]  start to implement stmts for write testData of MandrelNumber 
+TMKDCL-902 [libstorage]  made stmts for write testData of MandrelNumber
+
+TMKDCL-902 [libstorage]  funcs:  insert_data_inTable_test_vecRoiClassifiedEntry, insert_data_inTable_test_MandrelNumber
+
+TMKDCL-902 [libstorage]  init stmts
+//--- работа ---
+
+[ mandrel_dnn_postprocessor ] 
+
+вся работа по поиску номера оправки происходит в функции :
+void MandrelDnnWorker::HandleMandrelHandle(const MandrelReconstructorHandle& mre)
+
+
+
+tmk_config::MandrelNeuralPostProcessingSettings   loadedMandrelNeuralPostProcessingSettings;
+
+
+в блоке : 
+
+...
+
+if(obj.type== RoiClassifiedType::NUMBER)
+        {
+            NumberObject no = std::get<NumberObject>(obj.Internal);
+            if(no.hdr.frameId >= mre.StartEvent.frameId && no.hdr.frameId<= mre.LastEvent.frameId)
+            {
+                numberObjects.push_back(no);
+            }
+        }
+
+...
+
+// --- Вся магия происходит здесь ---
+
+
+void DNNObjectsDetector::DNNRoutine()
+
+# используется  в функциях:
+    IDNNObjectsDetector& DNNObjectsDetector::Start()        // #include <DNNObjectsDetector.h>
+
+
+// подключение файла #include <DNNObjectsDetector.h>   используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/libdclalgo/src/IDNNObjectsDetector.cpp    ---> #include <IDNNObjectsDetector.h>
+// подключение файла #include <IDNNObjectsDetector.h>  используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/middleBlocks/mandrel_dnn_postprocessor/include/MandrelDnnWorker.h 
+// подключение файла #include <MandrelDnnWorker.h>     используется в  /home/vadim/Projects/task/task_879/TMK-DCL2/middleBlocks/mandrel_dnn_postprocessor/src/main.cpp  программа [mandrel_dnn_postprocessor]     
+
+
+# функция IDNNObjectsDetector& DNNObjectsDetector::Start() используется
+
+    в функциях:  
+         TEST(BaseDNNRoiClassifierTest,ComplexDetectorTest)
+// ---         
+в функции void DNNObjectsDetector::DNNRoutine()
+
+FirstLevelQueueType element;   
+using FirstLevelQueueType = std::tuple<u_int64_t,tmk::capture::FrameHeader,MatPtr>;   // (видимо здесь храним картинку)
+
+
+std::vector<RoiClassifiedEntry> Results;                                              // (здесь храним результат распознавания )
+
+RoiClassifiedEntry
+
+struct RoiClassifiedEntry
+{
+    int left;
+    int top;
+    int right;
+    int bottom;
+    double confidence;
+    RoiClassifiedType type;                                                         <<-- здесь тип распознанного объекта 
+    bool operator==(const RoiClassifiedEntry& other) const;
+    bool operator^(const RoiClassifiedEntry& other) const;
+};
+
+
+enum class RoiClassifiedType
+{
+    MIN_BAD     =   -1,
+    COMET       =   0,
+    OTHER       =   1,
+    JOINT       =   2,
+    NUMBER      =   3,
+    TUBE        =   4,
+    SINK        =   5,
+    BIRDHOUSE   =   6,
+    PRINT       =   7,
+    MAX_BAD     =   8
+};
+
+
+Распознавание типа объекта происходит в функции :
+                std::tie(Results,std::ignore,phi_prepared,rho_prepared) = classifier.Predict(predictionTime,gray_tens,phi_tens,rho_tens);
+                
+ auto digitResultsRaw = digitsClassifier.Predict(gray_tens,phi_prepared,rho_prepared,Results);      << -- здесь храним распознанные Цифры 
+
+ auto parsedDigitResults = DigitsDNNClassifier::ParseResults(digitResultsRaw,0.5f);                 <<-- здесь храним распознанные Цифры  в виде std::string
+
+
+
+ComplexDetectedObjectSignalType _ComplexObjectSignal;
+
+
+ // -- Выбор сигнала --
+TMKDCL-899   Выбрать подходящий сигнал среди таковых у DNNObjectsDetector  ()
+    BaseObjectDetectionSignalType    _objectSignal; 
+    FrameProcessedSignalType         _FrameProcessedSignal; 
+    ComplexDetectedObjectSignalType  _ComplexObjectSignal;
+    TestMandrelSignalType            _SendMandrelData_inTestDB_Signal;
+
+using BaseObjectDetectionSignalType   = boost::signals2::signal<void(const tmk::capture::FrameHeader& header,const std::vector<tmk::algo::RoiClassifiedEntry>&,MatPtr)> ;//_objectSignal;   // -- может быть,  но здесь нет Number,  есть frameheader, vec , img 
+using FrameProcessedSignalType        = boost::signals2::signal<void(const tmk::capture::FrameHeader& header)> /*_FrameProcessedSignal*/;                                                   // -- нет 
+using ComplexDetectedObjectSignalType = boost::signals2::signal<void(const tmk::capture::FrameHeader& hdr ,const AbstractDetectedObject& obj)> ;                                            // не подходит, тк AbstractDetectedObject делится на дефект с Mat и на Number,  который не имеет Mat  подходит если в MaskPtr можно хранить свое изображение  а не маску, используется,  std::shared_ptr<cv::Mat> MaskPtr - это для маски? 
+
+// -- new signal for send test info about mandrel --
+using TestMandrelSignalType = boost::signals2::signal<void(const tmk::capture::FrameHeader& hdr, const AbstractDetectedObject& obj, MatPtr )> ;   
+
+
+
+
+struct RoiClassifiedEntry
+{
+    int left;
+    int top;
+    int right;
+    int bottom;
+    double confidence;
+    RoiClassifiedType type;
+    bool operator==(const RoiClassifiedEntry& other) const;
+    bool operator^(const RoiClassifiedEntry& other) const;
+};
+
+struct AbstractDetectedObject
+{
+    std::variant<DefectSegmentationObject,NumberObject> Internal;
+    RoiClassifiedType type;
+};
+
+
+struct AbstractDetectedObject
+{
+    std::variant<DefectSegmentationObject,NumberObject> Internal;
+    RoiClassifiedType type;
+};
+
+
+struct DefectSegmentationObject : public BaseObject
+{
+    DefectSegmentationObject();
+    std::shared_ptr<cv::Mat> MaskPtr;
+    double Prob;
+    double sq_in_pixels;
+    double w_def;
+    double h_def;
+    double depth_def;
+};
+
+
+struct NumberObject : public BaseObject
+{
+    NumberObject();
+    std::string number;
+    //std::vector<float> Probs;
+};
+
+
+struct BaseObject
+{
+    BaseObject(RoiClassifiedType type);
+    RoiClassifiedType type;
+    tmk::capture::FrameHeader hdr;
+    std::vector<tmk::algo::RoiClassifiedEntry> rois;
+};
+
+std::__cxx11::list<tmk::algo::DigitsDNNClassifier::DigitResult> &resultsList
+
+std::optional<std::pair<std::string, std::__cxx11::list<tmk::algo::DigitsDNNClassifier::DigitResult>>> parsedDigitResults
+
+using DigitResult = std::tuple<int,double,RoiClassifiedEntry>;
+
+
+tmk::algo::BaseDNNRoiClassifier::PredictionResults 
+
+
+
+boost::signals2
+
+std::placeholders::_1, std::placeholders::_2,
+                                 std::placeholders::_3
+std::bind
+

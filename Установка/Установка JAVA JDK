@@ -1,0 +1,41 @@
+Установка JDK:
+
+// 
+https://www.8host.com/blog/ustanovka-java-s-pomoshhyu-apt-v-ubuntu-20-04/
+
+
+// инструкция от Oracle
+https://docs.oracle.com/en/java/javase/16/install/installation-jdk-linux-platforms.html#GUID-4907E1A6-7B4B-4E98-9DA5-BF2A4D01AA57 
+
+
+https://linux24.ru/ubuntu/ustanovka-java-na-ubuntu-20-04.html // короткая инструкция
+
+
+
+// обновить
+sudo apt update
+
+// установить нужный пакет
+sudo apt install openjdk-8-jdk        // становка 8 й версии JDK
+sudo apt install openjdk-11-jdk       // становка 11 й версии JDK
+sudo apt install openjdk-18-jdk       // становка 18 й версии JDK
+
+// поменять версию установленной JDK
+update-alternatives --config java
+
+
+
+  0            /usr/lib/jvm/java-16-openjdk-amd64/bin/java      1611      auto mode
+  1            /usr/lib/jvm/java-11-openjdk-amd64/bin/java      1111      manual mode
+  2            /usr/lib/jvm/java-16-openjdk-amd64/bin/java      1611      manual mode
+* 3            /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java   1081      manual mode
+
+
+// установить переменную JAVA_HOME путь до текущей директории bin
+JAVA_HOME="/usr/lib/jvm/java-18-openjdk-amd64"			// для 16й версии
+JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"			// для 11й версии
+JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64"			        // для 8й версии
+
+
+// после установки переменной JAVA_HOME посмотрим что она содержит
+echo $JAVA_HOME

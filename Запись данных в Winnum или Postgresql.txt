@@ -1,0 +1,125 @@
+
+//==============================================================
+//===  Запись в БД и Winnum  объекта Result 3х типов (начало)===
+//==============================================================
+--- Для режима --work_mode=Infrastructure  ---
+ ./head-server --config=config.json
+
+в окне сервера набрать команду:    server start
+Запустятся две программы:
+
+ creatorResult3Types
+ datasender_to_Winnum_Postgresql
+ 
+ их настройки будут прочитаны из config.json
+Для контроля что что то пишется в рингбуфер можно запустить   readerResult3types с параметрами:
+ --- для pipe
+ ./readerResult3types --object=pipe    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+ 
+
+
+// --- Для режима Standalone --- 
+0. Конфиг использовал самый стандартный, который создается при отсуствии конфига в папке bin: 
+   ./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR
+   ./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR   --config=config.json  --work_mode=Standalone
+   отредактировать стандартные секции про сегменты и рингбуферы, чтобы указанный рингбуфер был прописан в конфиге:
+   
+   "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "RBName": {
+                "instanceName": "RBName",                       <-  имя рингбуфера 
+                "maxFrameSize": 10000,                          <-  размер объекта в байтах!!!
+                "max_readers": 10,                              <-  количество читателей
+                "max_writers": 10,                              <-  количество писателей
+                "poolSize": 1000,                               <-  количество объектов в рингбуфере в штуках
+                "sharedMemorySegment": "segment_0"              <-  название нужного сегмента
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "segment_0": {
+                "segmentName": "segment_0",                    <-  название нужного сегмента должно здесь существовать!
+                "segmentSize": 50000000                        <-  размер сегмента в байтах
+            }
+        }
+    },
+
+
+1. сначала запускаем ./creatorResult3Types с параметрами
+2. затем  для теста можем запустить запускаем ./readerResult3types с параметрами
+3. затем ./datasender_to_Winnum_Postgresql
+
+пример для billet
+    ./creatorResult3Types --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+    ./readerResult3types  --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./datasender_to_Winnum_Postgresql --DB       --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone
+
+//  Для режима Standalone
+//  Генерация фейковых данных
+// ---- Работа в режиме Standalone
+./creatorResult3Types --object=pipe       --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+./creatorResult3Types --object=mandrel    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+./creatorResult3Types --object=billet     --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10 --config=config.json --work_mode=Standalone
+
+//     Проверка что эти данные сгенерированы и находятся в рингбуфере
+//     --- read object Result in RB 
+    ./readerResult3types --object=pipe    --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./readerResult3types --object=mandrel --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+    ./readerResult3types --object=billet  --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10
+
+
+
+./datasender_to_Winnum_Postgresql --DB           --nameRB=RBName  --nameSegment=segment_0  --config=config.json --max_size=10000 --num_obj=1000 --maxReaders=10  --work_mode=Infrastructure
+./datasender_to_Winnum_Postgresql --DB           --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Infrastructure
+
+ 
+// тип данных который должен записать  datasender_to_Winnum_Postgresql  записан в config.json 
+./datasender_to_Winnum_Postgresql --DB           --nameRB=RBName  --nameSegment=segment_0  --config=config.json --work_mode=Standalone 
+./datasender_to_Winnum_Postgresql --Winnum       --nameRB=RBName  --nameSegment=config_segment  --0=config.json --work_mode=Standalone 
+
+
+
+// место в config.json где указан тип объекта: MANDREL PIPE BILLET, откоректировать строки 2, 3, 5
+
+ "serverDB_settings": {
+ ...
+ 
+1  "section03: [type_of_object]": {
+2            "table name of Object": "billets",                        <- изменить на: "mandrels",         "pipes",          "billets"
+3            "table name of Object defect": "billets_defects",         <- изменить на: "mandrels_defects", "pipes_defects",  "billets_defects"
+4            "table name of ObjectMain": "objects",
+5            "type of Object": "BILLET"                                <- изменить на:  MANDREL,            PIPE,            BILLET
+6        },
+7         "serialized_as": "serverDB_settings"
+8    },
+
+
+// при записи в бд отредактировать свойства БД Postgresql
+ "serverDB_settings": {
+        "object_name": "default",
+        "section00: [settings_DB]": {
+            "dbhost": "127.0.0.1",
+            "dbimage format": "PNG",
+            "dbname": "tmk_local3",                                                   <-   указать нужное имя БД !!!
+            "dbpassword": "1234",
+            "dbpath to images": "http://79.173.96.138:5080/media/fsdb/templates/mandrels",
+            "dbport": "5432",
+            "dbuser": "vadim"
+        },
+
+
+новые игналы для Mandrel:
+CVS, CVS.D1, CVS.D1.1, CVS.D1.2, CVS.D1.3, CVS.D1.4, CVS.D1.5, CVS.D1.5.1, CVS.D1.5.2, CVS.D1.5.3, CVS.D1.5.4, CVS.D1.5.5, CVS.D1.5.6, CVS.D1.5.7, CVS.D1.5.8, CVS.D1.5.9, CVS.D1.5.10, CVS.D1.5.11, CVS.D1.CR, CVS.D1.ERR
+
+новые сигналы для PIPE:
+CVS, CVS.D3, CVS.D3.1, CVS.D3.2, CVS.D3.3, CVS.D3.4, CVS.D3.4.1, CVS.D3.4.2, CVS.D3.4.3, CVS.D3.4.4, CVS.D3.4.5, CVS.D3.4.6, CVS.D3.4.7, CVS.D3.4.8, CVS.D3.4.9, CVS.D3.4.10, CVS.D3.CR, CVS.D3.ERR
+
+набор сигналов для BILLET:
+CVS.D2, CVS.D2.1, CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR, CVS.D2.5.1, CVS.D2.5.2, CVS.D2.5.3, CVS.D2.5.4, CVS.D2.5.5, CVS.D2.5.99, CVS.D2.5.100, CVS.D2.5.101, CVS.D2.5.102 
+//====================
+
+
+==========================================
+//===  Запись в БД и Winnum  объекта Result 3х типов (конец)===
+//==============================================================

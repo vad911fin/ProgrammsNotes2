@@ -1,0 +1,11 @@
+# on Ubuntu 20
+# Update the package index:
+ sudo apt-get update
+# Install libprocps8 deb package:
+ sudo apt-get install libprocps8
+
+
+# on Ubuntu 21
+sudo apt install libprocps-dev
+sudo apt install libprocps8 
+

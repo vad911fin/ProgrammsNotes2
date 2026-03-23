@@ -1,0 +1,32 @@
+
+
+   Установка Postgresql из исходников
+   1. Скачать и распаковать дистрибутив исходников, зайти в корневой каталог исходников и начать сборку и установку
+   
+    ./configure
+    make -j8
+    su
+    // make install- не надо,  лучше:    $ sudo checkinstall
+    adduser postgres
+    mkdir /usr/local/pgsql/data
+    chown postgres /usr/local/pgsql/data
+    sudo su - postgres
+    /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data
+    /usr/local/pgsql/bin/pg_ctl -D /usr/local/pgsql/data -l logfile start
+    /usr/local/pgsql/bin/createdb test
+    /usr/local/pgsql/bin/psql test
+    
+    
+    теперь надо установить путь до psql, по умолчанию отсуствует
+    
+      Postgresql по умолчанию ставится по пути /usr/local/pgsql
+      psql находится по пути : /usr/local/pgsql/bin
+    
+    
+    
+    дописать в 
+    $ sudo gedit ~/.bashrc
+    
+    строчку в конец
+    export PATH=$PATH:/usr/local/pgsql/bin
+    

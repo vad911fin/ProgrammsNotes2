@@ -1,0 +1,189 @@
+{
+    "SQLiteConnection_Config": {
+        "data_folder": "/home/vadim/datasets",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "only_first_camera10hz.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+    "Saver_SQLiteDB_settings": {
+        "SharedQueueCapacity": 800,
+        "UsedCameras": [],
+        "object_name": "default",
+        "saver_camera_00": {
+            "id": 0,
+            "name_RingBuffer": "ringBuffer_camera1",
+            "nodeName": "saver_camera_00",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 12
+        },
+        "serialized_as": "Saver_SQLiteDB_settings"
+    },
+    "camera_0_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 0,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera0",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "DAT",
+        "image_width": 2448,
+        "images_path": "/home/vadim/img_client00",
+        "images_pixel_format": "GRAY8",
+        "object_name": "camera_0_settings",
+        "port": 30372,
+        "portion": 5,
+        "serialized_as": "fake_camera_settings",
+        "time": "5s"
+    },
+    "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "out_EventringBuffer_1": {
+                "instanceName": "out_EventringBuffer_1",
+                "maxFrameSize": 1024,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "out_segment_2"
+            },
+            "out_RawringBuffer_0": {
+                "instanceName": "out_RawringBuffer_0",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "out_segment_1"
+            },
+            "out_RawringBuffer_1": {
+                "instanceName": "out_RawringBuffer_1",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 64,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "out_ReconstructBuffer_0": {
+                "instanceName": "out_ReconstructBuffer_0",
+                "maxFrameSize": 3000000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 10,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "outputResultToWinnumRB": {
+                "instanceName": "outputResultToWinnumRB",
+                "maxFrameSize": 1024,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 10,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "ringBuffer_camera0": {
+                "instanceName": "ringBuffer_camera0",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 150,
+                "sharedMemorySegment": "segment_camera_0"
+            },
+            "ringBuffer_camera1": {
+                "instanceName": "ringBuffer_camera1",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 150,
+                "sharedMemorySegment": "segment_camera_1"
+            },
+            "ringBuffer_camera2": {
+                "instanceName": "ringBuffer_camera2",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 150,
+                "sharedMemorySegment": "segment_camera_2"
+            },
+            "ringBuffer_camera3": {
+                "instanceName": "ringBuffer_camera3",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 150,
+                "sharedMemorySegment": "segment_camera_3"
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "out_segment_1": {
+                "segmentName": "out_segment_1",
+                "segmentSize": 1500000000
+            },
+            "out_segment_2": {
+                "segmentName": "out_segment_2",
+                "segmentSize": 10000000
+            },
+            "out_segment_3": {
+                "segmentName": "out_segment_3",
+                "segmentSize": 1000000000
+            },
+            "segment_camera_0": {
+                "segmentName": "segment_camera_0",
+                "segmentSize": 1600000000
+            },
+            "segment_camera_1": {
+                "segmentName": "segment_camera_1",
+                "segmentSize": 1600000000
+            },
+            "segment_camera_2": {
+                "segmentName": "segment_camera_2",
+                "segmentSize": 1600000000
+            },
+            "segment_camera_3": {
+                "segmentName": "segment_camera_3",
+                "segmentSize": 1600000000
+            }
+        }
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 3611793,
+            "readable": "03/12/22 17:35:15.3",
+            "sec": 1647106515
+        },
+        "lastModificationTime": {
+            "nsec": 448044775,
+            "readable": "11/30/22 10:22:03.448",
+            "sec": 1669803723
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "serverImageCapture00": {
+        "name_RingBuffer": "ringBuffer_camera1",
+        "object_name": "serverImageCapture00",
+        "path": "/home/vadim/img_server",
+        "port": 30372,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "serverImageCapture00",
+        "server_mode": "MODE_SAVEON_HDD",
+        "server_name": "server_ImageCapture_00_forCollectingData"
+    },
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "boostsegment",
+        "command_queue_size": 500,
+        "main_soa_address": "127.0.0.1",
+        "main_soa_concurrency": 2,
+        "main_soa_port": 57972,
+        "minimal_boost_size": 10485760,
+        "object_name": "default",
+        "port": 9000,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "TMK_shm_memory",
+        "shmem_data_size": 10485760
+    }
+}

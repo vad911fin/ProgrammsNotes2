@@ -1,0 +1,33 @@
+
+проверка рефакторинг 624
+
+        
+        
+новая задача 735 Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+
+-----------------------------------------
+
+использую 
+
+
+    //--- set property of conditional what to read ---
+    sqlReader.set_rec_from(rec_from);
+    sqlReader.set_rec_to(rec_to);
+    sqlReader.set_cameraID(cameraID);
+    
+   
+//------------------------------
+закоментировать все printf меткой
+ // JXRprintf
+
+
+
+//------------------------------
+Закрыть задачи
+
+678  - Ворнинг при сборке libjpegxr, предупреждение: the use of `tmpnam' is dangerous, better use `mkstemp'
+684  - разобраться с netClient_FakeCamera.cpp
+685  - Service_Pack.h - лишний
+686  - убрать зависимости от Gtest отовсюду,кроме тестов
+687  - не должно быть тестов рядом с исполняемыми файлами.
+

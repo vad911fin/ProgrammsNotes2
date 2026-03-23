@@ -1,0 +1,53 @@
+
+TMKDCL-295 Конвертер данных БД - Winnum:   (Stanislav Seredkin)
+           TMKDCL-402 Конфигурирование конвертера из БД в Winnum.(Maria Mamaeva)
+           TMKDCL-403 Проверка статуса отправки запроса на Winnum. Логгирование работы. (Maria Mamaeva)
+           
+           
+TMK_CVS-DCL       https://github.com/tmk-org/DCL_winnum_interface          
+TMKDCL-314 Взаимодействие с Winnum       
+TMKDCL-296 - Реализация конвертера для системы оправок            - Конвертер для системы "CVS - DefInd1" (Маша Мамаева)
+TMKDCL-297 - Реализация конвертера для системы гильз              - Конвертер для "CVS - DefInd2"  (Маша Мамаева)
+TMKDCL-298 - Реализация конвертера для системы дефектоскопии труб - конвертер для "CVS - DefInd3"  (Маша Мамаева)
+TMKDCL-440 - Вадим Ярмушов
+
+
+{
+  "mandrel": {
+    "object_id": "CVS.D1",
+    "number": "CVS.D1.2",
+    "diameter": "CVS.D1.6",
+    "condition": "CVS.D1.4",
+    "last_detection": "CVS.D1.3",
+    "defect_name": "CVS.D1.5.10",
+    "defect_position": "CVS.D1.5.7",
+    "defect_depth": "CVS.D1.5.6",
+    "defect_size": "CVS.D1.5.5",
+    "dimention": "CVS.D1.5.4",
+    "defect_preview": "CVS.D1.5.8",
+    "defect_template": "CVS.D1.5.11"
+  },
+  "pipe": {
+    "object_id": "CVS.D3",
+    "number": "CVS.D3.2",
+    "diameter": "CVS.D3.6",
+    "condition": "CVS.D3.3",
+    "last_detection": "CVS.D3.3",
+    "defect_name": "CVS.D3.5.10",
+    "defect_position": "CVS.D3.5.7",
+    "defect_depth": "CVS.D3.5.6",
+    "defect_size": "CVS.D3.5.5",
+    "dimention": "CVS.D3.5.4",
+    "defect_preview": "CVS.D3.5.8",
+    "defect_template": "CVS.D3.5.11"
+  },
+  "billet": {
+    "object_id": "CVS.D2",
+    "length": "CVS.D2.2.4",
+    "diameter1": "CVS.D2.2.1",
+    "diameter2": "CVS.D2.2.2",
+    "diameter3": "CVS.D2.2.3",
+    "condition": "CVS.D2.3",
+    "last_detection": "CVS.D2.2"
+  }
+}

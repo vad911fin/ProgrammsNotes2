@@ -1,0 +1,408 @@
+// --- рабоатю над : 
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+
+
+tmk::common::configuration::DBconnection_Config        serverDB_config        DBconnection_Config.h
+tmk::common::configuration::ServerSettings             serverSetts            ServerSettings.h
+tmk::common::configuration::WinnumConnection_Config;                                  #include <libcommon/WinnumConnection_Config.h>
+
+
+
+#include <libinfrastructure/channel_manager/RemoteChannelManager.h>
+//===========================================================================================================
+
+//----- делать ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+(+)- 685  - залить  v2/demo    
+посмотреть как в 738
+в 749 олег сделал для serverImageCapture
+  723 - datasender при завершении ловит сегфолт в 100% случаев
+  736 - множественные точки измерений
+    
+  667 - Расчет параметров гильзы
+  
+  
+  //--- текущая 
+  765 - Посылать в виннум массив диаметров (сигналы CVS.D2.2.5.[1-N])
+  761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+//-------------------------------------------------------------------------------------------------------------
+
+ring_buffer::SharedMemoryPtr                            _segment;
+tmk::storage::ring_buffer::RingBufferReader<Buffer>     _reader;
+    
+    
+SimpleReader_ThreadSafe::SimpleReader_ThreadSafe( 
+                                                  const  std::string& name_Ringbuffer,
+                                                  const  std::string& name_Segment,
+                                                  size_t maxNumObjects) 
+: 
+    _name_Ringbuffer(name_Ringbuffer),
+    _name_Segment(name_Segment),
+    _maxNumObjects(maxNumObjects),
+    _q_storage_readData(_maxNumObjects),
+    _currSize(0),
+    _segment(std::make_shared<bi::managed_shared_memory>(bi::open_only, _name_Segment.c_str())),
+    _reader(_name_Ringbuffer, _segment)
+{
+    auto cb = [this] (BufferType handle){ HandleBuffer(handle);};
+    _readerConnection= _reader.addListener(cb);
+}
+
+
+ using Buffer     = ring_buffer::RingBuffer<char>;
+ 
+ Buffer                                     _buffer;               // ring buffer in shared memory
+ 
+ 
+_buffer(t_name_RingBuffer, _segment, t_maxReaders, t_maxSizeObject,t_maxNumObjects)
+
+//-------------------
+
+
+
+ -     диаметр для оправок 
+ 
+ 
+ -     CVS.D1.5.10   площадь дефекта, мм^2
+ 
+ 
+ -     CVS.D3.4.10   площадь дефекта, мм^2
+ 
+ 
+ -     вектор диаметров 102 шт для гильз
+       CVS.D2.2.5.1  диаметры гильз 1 с сеткой 10 см
+       ... 
+       CVS.D2.2.5.N  диаметры гильз 1 с сеткой 10 см
+ //-----------------------------------------------------------
+ 
+ Buffer buffer{buffName(), seg, max_readers, data_length, 100, 12};
+ 
+ 
+ 
+ 
+ auto writer = buffer.getWriter();
+ 
+ for (auto i = 0; i < frames; i++) {
+        std::this_thread::sleep_for(
+            std::chrono::milliseconds(1000 / 30 ));
+
+        auto writer_holder = writer.InitiateWriting(strings[i % sz].length());   // prepare for writing - reserve size 
+        writer_holder.write(strings[i % sz].c_str(), strings[i % sz].length());  // send images(char* pbuf, size_t buf)  writer_holder.write(const char* pImage, size_t imageSize);
+        writer_holder.commit();                                                  // move on next step in buffer
+    }
+ 
+ 
+ 
+ 
+ 
+ RingBufferReader<Buffer> reader{buffName(), open_segment()};
+ size_t cb_cnt{0};
+    auto cb = [&strings, sz, &cb_cnt, &reader](BufferType handle) {
+        auto result = reader.read(handle);
+        if (!result)
+            return;
+        auto [ptr, dt_sz] = *result;
+        char *str = new char[dt_sz + 1];
+        memset(str, 0, dt_sz + 1);
+        memcpy(str, ptr, dt_sz);
+        EXPECT_EQ(dt_sz, strings[cb_cnt % sz].length());
+        EXPECT_EQ(std::string(str), strings[cb_cnt % sz]);
+        ++cb_cnt;
+        delete (str);
+    };
+    buffer.addListener(cb);
+ 
+ 
+ 
+ 
+ 
+ ring_buffer::RingBuffer<unsigned char> bufferRB;
+ 
+ 
+ 
+ 
+ 
+ 
+void WriterResultRB::write(tmk::common::Result& obj_result)
+{
+    auto serialized_buff= obj_result.Serialize();
+    
+    //    auto pResultObj = &(obj_result);
+    //    char* buf       = reinterpret_cast<char*>(pResultObj);
+    //    size_t buf_size = sizeof(obj_result);
+    //    
+    //    size_t max_size_object_inRingBuffer =  _maxSizeObject;
+
+    //--- check whar size of ringbuff is biggest than size of writen object ---
+    if (_maxSizeObject < serialized_buff.second )
+    {   
+    
+        TRACE(WARNING,"[SERVER] size of ringbuffer: %d is smaller than size of object: %d bytes",serialized_buff.second, _maxSizeObject );
+    }
+
+    
+    TRACE_N_CONSOLE(INFO,"[SERVER] image in RingBuffer: %d bytes",serialized_buff.second);
+    auto _writer =  _holderRB.get_buffer().getWriter();
+
+    tmk::storage::ring_buffer::RingBufferWriterHolder writer_holder = _writer.InitiateWriting(serialized_buff.second);   // prepare for writing - reserve size 
+    writer_holder.write((const char*)serialized_buff.first.get(),serialized_buff.second,0 );                             // send struct Result in ringbuffer(char* pbuf, size_t buf)  writer_holder.write(const char* pObj, size_t objSize);
+    writer_holder.commit();                                                                                              // move on next step in buffer
+
+}
+ 
+ ring_buffer::RingBuffer<unsigned char> bufferRB;
+ 
+ ActualRingBufferWriter = RingBufferWriter<RingBuffer_Base<type> >;
+ 
+ ActualRingBuffer = RingBuffer_Base<type>;
+ 
+ 
+ 
+ void write_in_rinbuffer (tmk::common::Result& obj_result, ring_buffer::RingBuffer<unsigned char>& bufferRB )
+ {
+     auto serialized_buff= obj_result.Serialize();
+  
+    if (_maxSizeObject < serialized_buff.second )
+    {   
+         TRACE(WARNING,"[SERVER] size of ringbuffer: %d is smaller than size of object: %d bytes",serialized_buff.second, _maxSizeObject );
+    }
+    
+    TRACE_N_CONSOLE(INFO,"[SERVER] image in RingBuffer: %d bytes",serialized_buff.second);
+    auto _writer =  bufferRB.getWriter();
+  
+    tmk::storage::ring_buffer::RingBufferWriterHolder writer_holder = _writer.InitiateWriting(serialized_buff.second);   // prepare for writing - reserve size 
+    writer_holder.write((const char*)serialized_buff.first.get(),serialized_buff.second,0 );                             // send struct Result in ringbuffer(char* pbuf, size_t buf)  writer_holder.write(const char* pObj, size_t objSize);
+    writer_holder.commit();  
+ }
+ 
+ 
+
+
+//------- config ----- 
+в задаче  748
+ 
+ секция : graph_settings
+ 
+//------------------------
+
+
+ 
+  "graph_settings": {
+        "fakecameraClient": {
+            "args": "--config=//home//skylark//datasets//TMKDCL-738//1fakecamera_viz_full.json --configSection=camera_0_settings --delay=1000",
+            "configNode": "fakecameraClient",
+            "cwd": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin",
+            "dependsOn": [
+                "vizualizer"
+            ],
+            "id": 2,
+            "path": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin//client_FakeCamera",
+            "restartPolicy": "full"
+        },
+        "fakecameraServer0": {
+            "args": "--config=//home//skylark//datasets//TMKDCL-738//1fakecamera_viz_full.json --configSection=serverImageCapture00 --work_mode=Infrastructure",
+            "configNode": "fakecameraServer0",
+            "cwd": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin",
+            "dependsOn": [],
+            "id": 0,
+            "path": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin//server_ImageCapture",
+            "restartPolicy": "full"
+        },
+        "object_name": "default",
+        "serialized_as": "graph_settings",
+        "vizualizer": {
+            "args": "//home//skylark//datasets//TMKDCL-738//1fakecamera_viz.json",
+            "configNode": "vizualizer",
+            "cwd": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin",
+            "dependsOn": [
+                "fakecameraServer0"
+            ],
+            "id": 1,
+            "path": "//home//skylark//dev//tmkdcl-738//TMK-DCL2//build//bin//tmk-gentl-capture-block-visualiser",
+            "restartPolicy": "full"
+        },
+        "wrapp": ""
+    },
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ ./pro_boost_withZLIB --name=Vadim
+ 
+ 
+ ./pro_boost_withZLIB --name=Vadim  --Last_name=Yarmushov
+ 
+ 
+ 
+ 
+ 
+ //---------------------------------------------------------------------------------------------------
+ 
+ ./head-server 
+ 
+ server start
+ ./storage_readerResult
+  
+ ./shm_deleteSHM
+ 
+ 
+ //-----------------------------------
+ --- настройки  ---
+  --nameRB=RBName --nameSegment=segment_0 
+    size_t maxSizeObject = 100000;
+    size_t maxNumObjects = 1000;
+    size_t maxReaders    = 10;
+ //------------------------------------
+./storage_creatorResult
+./storage_readerResult
+ 
+залить данные из ветки  738 
+ 
+ //---------------------------------------------------------------------------------------------------------------------
+ //---  было ---
+ //--- стало ---
+ //--------------------------------------------------------------------------------------------------
+// --- class_DBWorker_RB.h ---   +
+/home/vadim/Projects/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/class_DBWorker_RB.h
+
+
+using Buffer       = tmk::storage::ring_buffer::IRingBuffer<char>;
+
+
+
+
+using Buffer       = tmk::storage::ring_buffer::RingBuffer<unsigned char>;
+// using Buffer       = tmk::storage::ring_buffer::RingBuffer<char>;
+//--------------------------------------------------------------------------------------------------
+// /home/vadim/Projects/TMK-DCL2/dbpg/include/dbpg/tmk_fabricWriterDB.h
+// --- tmk_fabricWriterDB.h ---
+ //---  было ---
+        Connection_toDB       _connection;
+        WriterDB_billet       _writerDB_billet;
+        WriterDB_mandrel      _writerDB_mandrel;
+        WriterDB_pipe         _writerDB_pipe;
+ //--- стало ---
+        Connection_toDB   _connection;
+        WriterDB_billet   _writerDB_billet;
+        WriterDB_mandrel  _writerDB_mandrel;
+        WriterDB_pipe     _writerDB_pipe;
+
+ 
+//---------------------------------------------------------------------------------------
+// /home/vadim/Projects/TMK-DCL2/libstorage/include/storage/holderRB.h
+//  --- holderRB.h ---     + 
+
+//--- было ---
+        using Buffer     = ring_buffer::RingBuffer<unsigned char>;
+        using BufferType = Buffer::bufferType;
+        using DataType   = Buffer::dataType;
+        
+//--- стало ---
+        using IBuffer     = ring_buffer::IRingBuffer<char>;
+//      using IBuffer     = ring_buffer::IRingBuffer<unsigned char>;
+        using BufferType = IBuffer::bufferType;
+        using DataType   = IBuffer::dataType;
+ //------------------------------------------------------------------------------------------
+//   /home/vadim/Projects/TMK-DCL2/libstorage/include/storage/simpleReader_threadSafe.h
+//  --- simpleReader_threadSafe.h ---     + 
+
+//--- было ---
+// using Buffer     = tmk::storage::ring_buffer::RingBuffer<char>;
+    using Buffer     = tmk::storage::ring_buffer::RingBuffer<unsigned char>;
+    using BufferType = Buffer::bufferType;
+    using DataType   = Buffer::dataType;
+    
+//--- стало ---
+
+ 
+
+    using BufferReader     = tmk::storage::ring_buffer::RingBufferReader<char>;
+    // using BufferReader     = tmk::storage::ring_buffer::RingBufferReader<unsigned char>;
+    using BufferType = BufferReader::bufferType;
+    using DataType   = BufferReader::dataType;
+ 
+ //-----------------------------------------------------------------------------------------
+ //  /home/vadim/Projects/TMK-DCL2/libstorage/include/storage/writerResultRB.h
+ // --- writerResultRB.h ---  + 
+ // ---  было ---
+ using Buffer         = tmk::storage::ring_buffer::RingBuffer<char>;
+        // using Buffer         = tmk::storage::ring_buffer::RingBuffer<unsigned char>;
+ 
+ // --- стало ---
+  using Buffer         = tmk::storage::ring_buffer::IRingBuffer<char>;
+  // using Buffer         = tmk::storage::ring_buffer::IRingBuffer<unsigned char>;
+ 
+//-----------------------------------------------------------------------------------------
+//   /home/vadim/Projects/TMK-DCL2/middleBlocks/DataSender_to_Winnum_Postgresql/src/middle_taskSaveToDB.cpp
+// --- middle_taskSaveToDB.cpp ---
+//---  было ---
+  
+#include <libcommon/Result.h>
+#include <storage/service_pack.h>     
+//--- стало ---
+
+ 
+//-----------------------------------------------------------------------------------------
+//  /home/vadim/Projects/TMK-DCL2/tools/Reader_Result/src/app_readerResult.cpp
+// --- app_readerResult.cpp ---
+//---  было ---
+using Buffer     = RingBuffer<unsigned char>;
+  
+//--- стало ---
+using Buffer     = IRingBuffer<char>;
+
+ //-----------------------------------------------------------------------------------------
+ 
+ 
+ 
+ 
+ 
+ tmk::dbpg::DBWorker_RB
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+tmk::dbpg::DBWorker_RB::DBWorker_RB       (    std::string&,
+                                               std::string&,
+                                               std::string&,
+                                               tmk::program_options::MODE_MIDDLE_BLOCKDB&,
+                                               tmk::common::configuration::DBconnection_Config&,
+                                               tmk::infrastructure::channel_manager::RBHolder::RB&,
+                                               size_t&,
+                                               tmk::dbpg::Writer&
+                                             )
+[build]   217 |                                                               maxNumObjects_inQueue, *pWriter);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

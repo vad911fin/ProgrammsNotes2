@@ -1,0 +1,45 @@
+
+
+// --- work at Date 25.11.2022 ---
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --config=config.json --configSection=serverImageCapture00  --work_mode=Standalone
+./client_FakeCamera --ip_server=127.0.0.1 --port=38738 --looping=object --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=camera_0_settings
+
+
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=38738 --looping=object --cameraID=14 --portion=1 --time=1s --path=/home/vadim/img_client00 --config=config.json --configSection=camera_0_settings
+
+
+--- Обновить порты, увеличить на 1 в секциях---
+ "serverImageCapture00": 
+{
+ ...
+ "port": 38739 ,  // Inc ++1
+ ...
+}
+
+
+"server_settings": 
+{
+ ...
+ "main_soa_port": 57943,
+ ...
+ "port": 60101,
+ 
+}
+------------------------------------
+
+
+killall  server_ImageCap
+killall  -9 server_ImageCap
+killall  -9 client_FakeCame
+
+
+
+
+std::string ModeFakeCamera2String(tmk::program_options_client_IC::MODE_CLIENT_IMAGECAPTURE mode);
+tmk::program_options_client_IC::MODE_CLIENT_IMAGECAPTURE String2ModeFakeCamera(const std::string& str_mode);
+
+
+
+tmk::common::configuration

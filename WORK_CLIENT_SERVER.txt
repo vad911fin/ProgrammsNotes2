@@ -1,0 +1,37 @@
+img_client
+img_server
+
+/home/victor/img_server
+/home/victor/img_client
+
+
+./server_ImageCapture --hdd --path=/home/vadim/img_server --port=60000
+
+./server_ImageCapture --ringbuf --path=/home/vadim/img_server --port=60000
+
+./server_ImageCapture --hdd --path=/home/victor/img_server --port=60000
+
+
+./client_tmk_camera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5 --path=/home/victor/img_client
+
+
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5 --path=/home/vadim/img_client
+
+
+
+./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5s --path=/home/vadim/img_client
+
+
+
+
+
+/// --- save in DB SQLite ---
+
+./saver_RawDataToSQLite --writeDB --use_jpegXR
+
+./saver_RawDataToSQLite --writeDB --use_png
+
+./saver_RawDataToSQLite --writeDB
+

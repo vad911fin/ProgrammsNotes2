@@ -1,0 +1,25 @@
+Катя, Привет! меня попросили описать где у меня 
+падает проект TMK_DCL.  ветка dev2
+падение происходит в файле: dclprocessor.cpp
+
+в функции void connect_to_pipeline(enum PC_TYPE module_type, void *collector, void (*exec_object) (ObjectDescriptor &obj, char *, char *)) 
+
+в коде: 
+
+ 
+switch (module_type) {
+        case PC_FIRST:
+            dclproc.source_number = 3; //collector->source_number;
+            if (collector) {
+
+            fprintf(stdout, "Debug shared memory name: %s\n", dclproc.boost_path);                   // debug строчка, введена для контроля где мы находимся, эта строчка отрабатывается
+            strcpy((dclproc.collector)->segment, dclproc.boost_path);                                // эта строчка отрабатывается
+            fprintf(stdout, "Debug we copy :dclproc.boost_path in (dclproc.collector)->segment\n");  // эта строчка отрабатывается 
+            generate_new_object_name((dclproc.collector)->data);                                     // <- !!! здесь происходит разрушение стека: "stack smashed" !!!
+            fprintf(stdout, "\nDebug get name of Object\n");                                         // debug строчка, введена для контроля где мы находимся
+                
+                
+                
+                
+выполнение доходит до строчки:  generate_new_object_name((dclproc.collector)->data); (строка )
+не доходит до строки :   fprintf(stdout, "\nDebug get name of Object\n");

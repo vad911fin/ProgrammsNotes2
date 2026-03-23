@@ -1,0 +1,7 @@
+
+Обновить VScode
+sudo dpkg -r code
+sudo dpkg -i code_downloaded_package.deb
+
+пример:
+sudo dpkg -i code_1.58.0-1625728071_amd64.deb

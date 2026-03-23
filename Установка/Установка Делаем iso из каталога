@@ -1,0 +1,6 @@
+сделать iso из каталога 
+
+файлы из каталога  /home/vadim/NC попадут в iso nc.iso
+
+mkisofs -o nc.iso /home/vadim/NC
+

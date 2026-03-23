@@ -1,0 +1,37 @@
+CMAKE ответы на некоторые вопросы.
+
+
+1. Как запустить многопоточную сборку в cmake, что бы можно было зать количество потоков как в make:   make -j8
+Ответ примерно так:
+    cmake --build . --config Release -- -j8
+    cmake --build . --config Debug -- -j8
+//======================================================================================    
+CMake provides a command-line signature to build an already-generated project binary tree:
+
+cmake --build <dir> [<options>...] [-- <build-tool-options>...]
+This abstracts a native build tool’s command-line interface with the following options:
+
+--build <dir>
+Project binary directory to be built. This is required and must be first.
+
+-j [<jobs>], --parallel [<jobs>]
+The maximum number of concurrent processes to use when building. If <jobs> is omitted the native build tool’s default number is used.
+
+The CMAKE_BUILD_PARALLEL_LEVEL environment variable, if set, specifies a default parallel level when this option is not given.
+
+--target <tgt>
+Build <tgt> instead of default targets. May only be specified once.
+
+--config <cfg>
+For multi-configuration tools, choose configuration <cfg>.
+
+--clean-first
+Build target clean first, then build. (To clean only, use --target clean.)
+
+--use-stderr
+Ignored. Behavior is default in CMake >= 3.0.
+
+--
+Pass remaining options to the native tool.
+
+//======================================================================================

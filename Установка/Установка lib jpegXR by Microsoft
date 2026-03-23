@@ -1,0 +1,65 @@
+установка уже скомпилированных библиотек:
+sudo apt install libjxr0
+sudo apt install libjxr-dev
+
+
+// ------- подключение к проекту [1]----------------
+export CFLAGS = -w -O -I/usr/include/jxrlib -D__ANSI__ -DDISABLE_PERF_MEASUREMENT src/load.c src/save.c src/utils.c
+export LIBS = -ljxrglue -ljpegxr
+// ------- подключение к проекту [2]----------------
+
+
+сайт: git clone https://github.com/4creators/jxrlib.git
+либо с своего репозитория(добавил параметры к компилятору для работы с avx)
+
+
+Установка в терминале:
+
+1. Зайти в коррневую папку библиотеки
+2. make SHARED=1 -j4
+3. sudo checkinstall
+
+(Должен стоять python2, если нет то поставить!) либо сделать псевдоним чтобы python3 откликался на команду python
+Простой безопасный способ - использовать псевдоним. Поместите это в ~/.bashrcили ~/.bash_aliasesфайл:
+
+alias python=python3
+
+
+добавить  в Makefile к строке флагов компиляции следующие флаги:
+-march=native -ftree-vectorize -O3 -mavx
+
+дома
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/jxrlib/jxrlib_1.0.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r jxrlib
+
+**********************************************************************
+
+
+на работе
+      
+      
+***********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/libjpegXR/libjpegxr_1.1-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libjpegxr
+
+**********************************************************************
+
+
+
+
+**********************************************************************
+
+

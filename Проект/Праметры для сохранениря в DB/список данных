@@ -1,0 +1,151 @@
+FrameData( 
+                 const ipc::void_allocator &shmemAlloc
+               , const std::string &name_
+               , tmk::storage::StorageType  storageType_
+               , const int  t_camera_id
+               , const bool t_condition
+               
+              );
+              
+unsigned char m_camera_id;           // number of camera
+bool          m_condition;           // (+) - (boolean[20])  - свойство удовлетворяет ли техническим требованиям (точно ли массив признаков?)
+
+
+//======================================================
+
+ FrameData_pipe(        const ipc::void_allocator &shmemAlloc
+                      , const std::string &name_
+                      , StorageType storageType_
+                      , const int   t_camera_id
+                      , const bool  t_condition
+                      , const TimeT t_detected
+                      , const int   t_detect_location
+                      , const ipc::ipc_vector_Defect_pipe& temp_vec_Defects_pipe   // const ipc::ipc_vector_Defect_pipe 
+                  );
+                  
+  TimeT m_detected;                               //  (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+  int   m_detect_location;                        //  (+) - (int) place on the pipe where was found defect. // нахождения дефекта (номер камеры, источника изображений)
+  ipc::ipc_vector_Defect_pipe m_vec_Defects_pipe; //  (+) list of found defects on the pipes                 // аналог std::vector<Defect_pipe>                
+
+//======================================================
+FrameData_mandrel(  
+                          const ipc::void_allocator &shmemAlloc
+                        , const std::string &name_
+                        , StorageType storageType_
+                        , const int   t_camera_id
+                        , const bool  t_condition
+                        , const ipc::ipc_string& t_number
+                        , const float t_diameter           
+                        , const TimeT t_last_detection
+                        , const ipc::ipc_vector_Defect_mandrel& vec_Defects_mandrel
+                      );
+                      
+                      
+    ipc::ipc_vector_Defect_mandrel    m_vec_Defects_mandrel;  // аналог std::vector<Defect_vector>    //  (+)   list of found defects on mandrel  список дефектов 
+    ipc::ipc_string  m_number;                                // аналог string    //  (+) - (std::string) -  recognized number of mandrel, номер оправки, отсканированный и распознанный в middle block  
+    float            m_diameter;                              //  (+) - (float) diameter of mandrel, диаметр оправки
+    TimeT            m_last_detection;                        //  (+) - (timestamp) - время последнего обнаружения 
+    
+//======================================================
+
+FrameData_billet(  
+                          const ipc::void_allocator& shmemAlloc
+                        , const std::string& name_
+                        , StorageType storageType_
+                        , const int   t_camera_id
+                        , const bool  t_condition
+                        , const TimeT t_detected       
+                        , const float t_diameter1      
+                        , const float t_diameter2      
+                        , const float t_diameter3      
+                        , const float t_length         
+                        , const ipc::ipc_string& t_image_url 
+                    );
+
+
+  TimeT m_detected;               //  (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+  float m_diameter1;              //  (+) - (float) diameter of billet01, диаметр гильзы 01
+  float m_diameter2;              //  (+) - (float) diameter of billet02, диаметр гильзы 02
+  float m_diameter3;              //  (+) - (float) diameter of billet03, диаметр гильзы 03
+  float m_length;                 //  (+) - (float) lenght of billet, длина гильзы
+  ipc::ipc_string m_image_url;    //  (+) - (std::string) full path to the picture of the billet, полный путь до фото гильзы
+  
+  
+  //====================================================
+  
+  
+  
+  // Дефекты
+  
+  Defect_base(
+                                         const ipc::void_allocator &shmemAlloc
+                                       , const TimeT t_detected
+                                       , const float t_length
+                                       , const float t_depth
+                                       , const float t_position
+                                       , const tmk::ipc::ipc_string t_image_url
+                                       , const tmk::ipc::ipc_string t_name
+                                       , const tmk::ipc::ipc_string t_description_url
+                                       , const int       t_defect_type
+                                       , const Dimension t_dimension
+                                       , const double    t_precision
+                                      );
+  
+  TimeT m_detected;              // timestamp  2021-08-31 08:59:54.148 (not null) time when detected 
+  float m_length;                // length of defect 
+  float m_depth;                 // depth_of defect 
+  float m_position;              // position of defect (distance from the beginning of the pipe)
+  
+  tmk::ipc::ipc_string m_image_url;       // full path to the defect image
+  tmk::ipc::ipc_string m_name;            // name of the defect
+  tmk::ipc::ipc_string m_description_url; // pointing to the defect descriptionа (by this url will contain a text description of the defect)
+
+
+  //  --- add property for test db: tmk_db ---
+  
+  // типы дефектов {scratch - риска;  groove - канавка; nick  - засечка,забоина; wear_out - изнашиваться; abrasion - истирание; reflow - оплавление; crack - трещина }
+  int       m_defect_type;                // type of defect   {none_type = 0, scratch,  groove, nick, wear_out, abrasion, reflow, crack};
+  Dimension m_dimension;                  // units of measurement: millimeters, santimeters, meters or square millimeters etc...
+  double    m_precision;                       
+  
+  
+  //================================================
+  
+  Defect_pipe(
+               const tmk::ipc::void_allocator &shmemAlloc
+             , const TimeT t_detected
+             , const float t_length
+             , const float t_depth
+             , const float t_position
+             , const tmk::ipc::ipc_string t_image_url
+             , const tmk::ipc::ipc_string t_name
+             , const tmk::ipc::ipc_string t_description_url
+             , const int       t_defect_type
+             , const Dimension t_dimension
+             , const double    t_precision
+             , const int t_detect_location
+            );
+            
+            
+            
+ int m_detect_location;    //  place of detection of the defect on the pipe 
+ 
+ //=================================================
+   Defect_mandrel(  const tmk::ipc::void_allocator &shmemAlloc
+                 , const TimeT t_detected
+                 , const float t_length
+                 , const float t_depth
+                 , const float t_position
+                 , const tmk::ipc::ipc_string t_image_url
+                 , const tmk::ipc::ipc_string t_name
+                 , const tmk::ipc::ipc_string t_description_url
+                 , const int       t_defect_type
+                 , const Dimension t_dimension
+                 , const double    t_precision
+                 , const float m_size
+                );
+                
+   float m_size;              // the size of the defect on the pipe  
+   
+   
+               

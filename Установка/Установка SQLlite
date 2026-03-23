@@ -1,0 +1,14 @@
+https://www.osradar.com/install-sqlite-ubuntu-20-04/
+
+
+Установка SQLlite
+
+sudo apt update
+sudo apt upgrade
+sudo apt-cache search sqlite
+sudo apt install sqlite3
+sudo apt install libsqlite3-dev
+sqlite3 --version
+
+
+

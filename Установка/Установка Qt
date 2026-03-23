@@ -1,0 +1,161 @@
+install part of qt for work with cmake
+
+sudo apt-get install libqt5opengl5-dev
+
+sudo apt-get install qttools5-dev
+
+
+
+// --- проблема библиотека libQt5OpenGL.so.5 не находит функций ---
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5OpenGL.so.5: undefined reference to `QBezier::fromPoints(QPointF const&, QPointF const&, QPointF const&, QPointF const&)@Qt_5_PRIVATE_API'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `operator delete(void*, unsigned long)@Qt_5'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `qt_register_signal_spy_callbacks(QSignalSpyCallbackSet const&)@Qt_5'
+[build] collect2: error: ld returned 1 exit status
+[build] gmake[2]: *** [libcapture/GenTL/microservice/CMakeFiles/tmk-gentl-capture-block-visualiser.dir/build.make:192: bin/tmk-gentl-capture-block-visualiser] Error 1
+[build] gmake[1]: *** [CMakeFiles/Makefile2:1263: libcapture/GenTL/microservice/CMakeFiles/tmk-gentl-capture-block-visualiser.dir/all] Error 2
+[build] gmake[1]: *** Waiting for unfinished jobs....
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5OpenGL.so.5: undefined reference to `QBezier::fromPoints(QPointF const&, QPointF const&, QPointF const&, QPointF const&)@Qt_5_PRIVATE_API'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `operator delete(void*, unsigned long)@Qt_5'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `qt_register_signal_spy_callbacks(QSignalSpyCallbackSet const&)@Qt_5'
+[build] collect2: error: ld returned 1 exit status
+[build] gmake[2]: *** [dclcomponents/streamoutput/CMakeFiles/streamoutput.dir/build.make:152: bin/streamoutput] Error 1
+[build] gmake[1]: *** [CMakeFiles/Makefile2:2273: dclcomponents/streamoutput/CMakeFiles/streamoutput.dir/all] Error 2
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5OpenGL.so.5: undefined reference to `QBezier::fromPoints(QPointF const&, QPointF const&, QPointF const&, QPointF const&)@Qt_5_PRIVATE_API'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `operator delete(void*, unsigned long)@Qt_5'
+[build] /usr/bin/ld: /home/vadim/Qt5.12.12/5.12.12/gcc_64/lib/libQt5Test.so.5: undefined reference to `qt_register_signal_spy_callbacks(QSignalSpyCallbackSet const&)@Qt_5'
+[build] collect2: error: ld returned 1 exit status
+[build] gmake[2]: *** [dclcomponents/streamoutput/CMakeFiles/streamoutput_test.dir/build.make:152: tests/streamoutput_test] Error 1
+[build] gmake[1]: *** [CMakeFiles/Makefile2:2314: dclcomponents/streamoutput/CMakeFiles/streamoutput_test.dir/all] Error 2
+[build] gmake: *** [Makefile:166: all] Error 2
+[build] Build finished with exit code 2
+
+
+
+export PATH="/opt/qt511/bin:$PATH"
+
+
+export PATH=$PATH:/usr/local/cuda/bin
+
+
+findQt4.cmake
+
+findQt5.cmake
+
+
+cl-opencv-apps/jammy,jammy 2.0.2-6 all
+gstreamer1.0-opencv/jammy-updates 1.20.3-0ubuntu1 amd64
+libgstreamer-opencv1.0-0/jammy-updates,now 1.20.3-0ubuntu1 amd64 [installed,automatic]
+libopencv-apps-dev/jammy 2.0.2-6 amd64
+libopencv-apps2d/jammy 2.0.2-6 amd64
+libopencv-calib3d-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-calib3d4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-contrib-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-contrib4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-core-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-core4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-dnn-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-dnn4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-features2d-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-features2d4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-flann-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-flann4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-highgui-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-highgui4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-imgcodecs-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-imgcodecs4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-imgproc-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-imgproc4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-ml-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-ml4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-objdetect-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-objdetect4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-photo-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-photo4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-shape-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-shape4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-stitching-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-stitching4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-superres-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-superres4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-video-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-video4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-videoio-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-videoio4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-videostab-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-videostab4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-viz-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv-viz4.5d/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv4.5-java/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+libopencv4.5d-jni/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+node-opencv/jammy 7.0.0+git20200310.6c13234-4 amd64
+opencv-data/jammy,jammy,now 4.5.4+dfsg-9ubuntu4 all [installed,automatic]
+opencv-doc/jammy,jammy 4.5.4+dfsg-9ubuntu4 all
+python3-opencv-apps/jammy,jammy 2.0.2-6 all
+python3-opencv/jammy 4.5.4+dfsg-9ubuntu4 amd64
+ros-opencv-apps/jammy 2.0.2-6 amd64
+
+
+
+
+
+
+libopencv-calib3d-dev/jammy,now 4.5.4+dfsg-9ubuntu4 amd64 [installed,automatic]
+
+
+sudo apt remove libopencv-calib3d-dev
+
+
+
+
+
+sudo apt remove libopencv-calib3d-dev
+sudo apt remove libopencv-calib3d4.5d
+sudo apt remove libopencv-contrib-dev
+sudo apt remove libopencv-contrib4.5d
+sudo apt remove libopencv-core-dev
+sudo apt remove libopencv-core4.5d
+sudo apt remove libopencv-dev
+sudo apt remove libopencv-dnn-dev
+sudo apt remove libopencv-dnn4.5d
+sudo apt remove libopencv-features2d-dev
+sudo apt remove libopencv-features2d4.5d
+sudo apt remove libopencv-flann-dev
+sudo apt remove libopencv-flann4.5d
+sudo apt remove libopencv-highgui-dev
+sudo apt remove libopencv-highgui4.5d
+sudo apt remove libopencv-imgcodecs-dev
+sudo apt remove libopencv-imgcodecs4.5d
+sudo apt remove libopencv-imgproc-dev
+sudo apt remove libopencv-imgproc4.5d
+sudo apt remove libopencv-ml-dev
+sudo apt remove libopencv-ml4.5d
+sudo apt remove libopencv-objdetect-dev
+sudo apt remove libopencv-objdetect4.5d
+sudo apt remove libopencv-photo-dev
+sudo apt remove libopencv-photo4.5d
+sudo apt remove libopencv-shape-dev
+sudo apt remove libopencv-shape4.5d
+sudo apt remove libopencv-stitching-dev
+sudo apt remove libopencv-stitching4.5d
+sudo apt remove libopencv-superres-dev
+sudo apt remove libopencv-superres4.5d
+sudo apt remove libopencv-video-dev
+sudo apt remove libopencv-video4.5d
+sudo apt remove libopencv-videoio-dev
+sudo apt remove libopencv-videoio4.5d
+sudo apt remove libopencv-videostab-dev
+sudo apt remove libopencv-videostab4.5d
+sudo apt remove libopencv-viz-dev
+sudo apt remove libopencv-viz4.5d
+sudo apt remove libopencv4.5-java
+sudo apt remove libopencv4.5d-jni
+sudo apt remove node-opencv
+sudo apt remove opencv-data
+sudo apt remove opencv-doc
+sudo apt remove python3-opencv
+
+
+
+
+

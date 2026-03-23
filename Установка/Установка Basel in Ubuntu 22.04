@@ -1,0 +1,121 @@
+-- работающая установка Bazel --
+
+sudo apt install apt-transport-https curl gnupg -y
+curl -fsSL https://bazel.build/bazel-release.pub.gpg | gpg --dearmor >bazel-archive-keyring.gpg
+sudo mv bazel-archive-keyring.gpg /usr/share/keyrings
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/bazel-archive-keyring.gpg] https://storage.googleapis.com/bazel-apt stable jdk1.8" | sudo tee /etc/apt/sources.list.d/bazel.list
+
+-- установит определенную версию 
+sudo apt install bazel-1.0.0
+sudo apt install bazel-5.3.0
+sudo apt install bazel-6.1.0
+
+-- установит последнюю версию
+sudo apt update && sudo apt install bazel
+sudo apt update && sudo apt full-upgrade
+
+-- удалит пакет --
+sudo apt remove bazel
+
+-- сделать ссылку на 
+sudo ln -s /usr/bin/bazel-5.3.0 /usr/bin/bazel
+
+-- посмотреть ссылку
+bazel --version  # 1.0.0
+
+-- установка Java JDK
+sudo apt install default-jdk
+
+//------------------------------------------
+-- info about install:
+-- http://basilisk.fr/src/INSTALL
+
+
+
+sudo apt install darcs flex bison make gawk
+darcs get http://basilisk.fr/basilisk
+
+cd basilisk
+darcs pull
+
+make -k clean
+make -k
+make
+
+//--------------------
+// !!! Work
+//--------------------
+// -- to build baser from src
+https://github.com/bazelbuild/bazel/blob/master/site/en/install/compile-source.md
+
+sudo apt install bazel-bootstrap
+bazel build //src:bazel-dev
+
+// -- NPM and bazel-bootstrap
+sudo apt install npm
+sudo dpkg -P bazel-bootstrap
+
+
+sudo npm install -g @bazel/bazelisk
+//--
+// --here release: 4.0.0
+
+ https://releases.bazel.build/4.0.0/release/bazel-4.0.0-dist.zip
+ 
+ //---
+
+-- download bazel-4.0.0-dist.zip
+  https://releases.bazel.build/4.0.0/release/bazel-4.0.0-dist.zip
+  
+-- unzip in folder  
+ env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
+ 
+//-- 
+java -version
+sudo update-alternatives --config java
+
+//-- 
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+
+bazel clean
+bazel build //:ProjectRunner
+
+sudo apt install  maven
+//----
+sudo npm install -g @bazel/bazelisk
+
+
+
+bazel build --config=cuda [--config=option] //tensorflow/tools/pip_package:build_pip_package
+
+bazel build --config=cuda  //tensorflow/tools/pip_package:build_pip_package
+//---
+ln -s source softlink
+
+
+ln -s python3 python
+
+
+ln source hardlink
+ln python3 python
+
+
+
+
+
+// --- how made compile Tensorflow
+
+
+./configure
+bazel build --config=cuda  //tensorflow/tools/pip_package:build_pip_package
+
+
+    // -- if error made command :
+    bazel clear
+    // -- if will error: 'python': No such file or directory
+    сделать символическую ссылку
+    sudo ln python3 python
+
+    // -- ша уккщк  TMP not exist: export TMP=/home/vadim/temp
+
+

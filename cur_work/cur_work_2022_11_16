@@ -1,0 +1,167 @@
+date : 2022 - 11 - 16
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                          (-)
+TMKDCL-854 - Избыточный лог внутри datasender                                          (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string               (+)  сделал
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (...) в процессе
+
+//-----------------------
+TMKDCL-849
+
+branch: git checkout -b v2/feature/TMKDCL-849_Bconnection_Config_change_type_value_ofport_to_int
+
+
+// ---
+удалить локальную ветку
+git branch -d mybranch
+
+git branch -d v2/feature/TMKDCL-849_DBconnection_Config_change_type_value_ofport_to_int
+
+
+
+проблема ошибка построения проекта 
+
+/home/vadim/Projects/Temp/TMK-DCL2/libcommon/tests/configuration/to_json_from_json_acceptors_tests.cpp:293:5:
+Error: conversion from ‘const nlohmann::basic_json<>’ to ‘fmt::v7::detail::value<fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char> >’ is ambiguous
+
+...
+288    nlohmann::json empty;
+...
+295    CONSOLE("%s",empty);
+...
+
+
+в файле   to_json_from_json_acceptors_tests.cpp:293:5  ошибка в строке :  CONSOLE("%s",empty);
+
+
+
+
+//----------------------
+TMKDCL-854 - Избыточный лог внутри datasender
+
+
+TMKDCL-854_delete_display_log_on_screen_in_pause_between_sending_data
+
+git checkout -b v2/feature/TMKDCL-854_delete_display_log_on_screen_in_pause_between_sending_data
+
+
+//------------------------
+TMKDCL-780  [pull request]  rename IRemoteDatasender -> IDatasender 
+
+TMKDCL-780  [pull request]  remove set_init_struct from class Writer
+TMKDCL-780  [pull request] edit info
+
+
+
+TMKDCL-780  [pull request]  rename IDatasender -> IRemoteDatasender
+
+TMKDCL-780  [pull request] format text
+
+TMKDCL-780  [pull request]  use std::optional<RetBundle> instead group of args
+
+TMKDCL-780  [pull request] use async func trying_toFindOutDBIndexes 
+
+TMKDCL-780  [pull request] intermediate result
+
+TMKDCL-780  [pull request] write Good and Error Objects in Winnum
+
+переименовал  IRemoteDatasender -> IDatasender 
+переименовал  pMiner_dataDB -> pMinner_dataDB
+переименовал  pMiner_dataDB -> pProvider_ofStartsIndexesDB
+
+TMKDCL-780  [pull request] rename pMiner_dataDB -> pProvider_ofStartsIndexesDB
+
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IRemoteDatasender.h  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IDatasender.h
+
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IRemoteDatasender.h  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IDatasender.h
+
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/src/IDatasender.cpp  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/src/IRemoteDatasender.cpp
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IDatasender.h  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IRemoteDatasender.h
+
+
+//---------------
+
+перемещаю, делаю  локальными переменные 
+std::unique_ptr<tmk::remoting::IDatasender>           pMinner_dataDB;
+std::unique_ptr<tmk::remoting::SoA>                   client_pSoa_datasender;
+
+
+
+
+
+переменовал: 
+pMiner_dataDB    ->   pProvider_ofStartsIndexesDB
+
+TMKDCL-780  [pull request]  rename pMinner_dataDB -> pProvider_ofStartsIndexesDB
+TMKDCL-780  [pull request]  remove set_init_struct from class Writer
+
+TMKDCL-780  [pull request]  move unique_ptr in func func_try_to_connect_toDB() as local vars
+TMKDCL-780  [pull request] throw exception to next handler
+TMKDCL-780  [pull request] some format text
+
+TMKDCL-780 
+work on commit:
+4a3b04c0
+
+
+git reset 
+
+git reset --hard 4a3b04c0
+git reset --hard 4a3b04c04fb3043907253715415c95283aa611a5
+
+
+git reset --hard d1b2be31eafcb947711c16266894422a88a3c3ad
+
+
+
+
+
+git revert 8ab0fe435f3ca38f2bb416a900a74f318c9b47f3
+
+git revert 6776605c3eef6b39f0d811ba37187a1c82fe3680  **
+git revert d1b2be31eafcb947711c16266894422a88a3c3ad  **
+git revert 66a329495d7aeea36bace2d4c1f7df1697c1a425  **         TMKDCL-780 [pull request] rename IDatasender -> IRemoteDatasender stage 2
+git revert d8c47273e074e7d4f72d3a2f1fade3a898f0722e  **         TMKDCL-780 [pull request] rename files IDatasender -> IRemoteDatasender
+git revert 8692058c16aecbd501d940d72052c54b37af4697  **         TMKDCL-780 [pull request] edit info
+git revert 73748f74147e3d79bc8e08ffcc71f7494e0b6f2b  **         TMKDCL-780 [pull request] remove set_init_struct from class Writer
+git revert afc699cbbba9a7c047e838262b4e0f92d681fe23           TMKDCL-780 [pull request] rename IRemoteDatasender -> IDatasender and make some local vars
+git revert 6c2ddac1f4816ddb6304a2318f1f03a497c50c78           TMKDCL-780 [pull request] rename files IRemoteDatasender -> IDatasender
+
+
+
+
+
+
+
+
+
+
+
+
+

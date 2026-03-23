@@ -1,0 +1,144 @@
+Call(factory->CreateStreamFromMemory(&stream, (unsigned char *)pbuf_JPEGXR, sizeJPEGXR));  // for debug, it's work, save in memory, in buf: pbuf_JPEGXR
+
+
+
+pFactory->CreateStreamFromMemory = CreateWS_Memory;
+
+
+
+
+CreateWS_Memory
+
+
+
+
+
+//----------------------------------------------------------------
+ERR CreateWS_Memory(struct WMPStream** ppWS, void* pv, size_t cb)
+{
+    ERR err = WMP_errSuccess;
+    struct WMPStream* pWS = NULL;
+
+    Call(WMPAlloc((void** )ppWS, sizeof(**ppWS)));
+    pWS = *ppWS;
+
+    pWS->state.buf.pbBuf = pv;
+    pWS->state.buf.cbBuf = cb;
+    pWS->state.buf.cbCur = 0;
+
+    pWS->Close = CloseWS_Memory;
+    pWS->EOS   = EOSWS_Memory;
+
+    pWS->Read = ReadWS_Memory;
+    pWS->Write = WriteWS_Memory;
+
+    pWS->SetPos = SetPosWS_Memory;
+    pWS->GetPos = GetPosWS_Memory;
+
+Cleanup:    
+    return err;
+}
+
+
+
+
+
+
+// ---  version of non existing func KCodecFactory_CreateDecoderFromMemory(),
+// made as example func: KCodecFactory_CreateDecoderFromFile()
+// Dst or Src, now  i choose Dst
+// pDst - pointer on the jpegxr image
+// Dst_size - size of jpegxr image by pSrc in bytes
+// ERR PKCodecFactory_CreateDecoderFromMemory(const unsigned char* pDst, unsigned long* Dst_size, PKImageDecode** ppDecoder)
+ERR PKCodecFactory_CreateDecoderFromMemory( unsigned char* pDst, unsigned long* Dst_size, PKImageDecode** ppDecoder)
+{
+    ERR err = WMP_errSuccess;
+
+    char *pExt = NULL;
+    const PKIID* pIID = NULL;
+
+    struct WMPStream* pStream = NULL;
+    PKImageDecode* pDecoder = NULL;
+
+    
+    // get file extension
+    //pExt = strrchr(szFilename, '.');
+
+    char ext[4] = {'.','j','x','r'};
+    // char ext[] = {".jxr"};
+    pExt = ext;
+    FailIf(NULL == pExt, WMP_errUnsupportedFormat);
+
+    // get decode PKIID
+    Call(GetImageDecodeIID(pExt, &pIID));
+
+    // create stream
+    // Call(CreateWS_File(&pStream, szFilename, "rb"));
+
+    // create stream
+     Call(CreateWS_Memory(&pStream, pDst, (*Dst_size)));
+    // Call(CreateWS_Memory(&pStream));
+
+    //EXTERN_C ERR CreateWS_File(struct WMPStream** ppWS, const char* szFilename, const char* szMode);
+    //EXTERN_C ERR CloseWS_File(struct WMPStream** ppWS);
+
+    //EXTERN_C ERR CreateWS_Memory(struct WMPStream** ppWS, void* pv, size_t cb);
+    //EXTERN_C ERR CloseWS_Memory(struct WMPStream** ppWS);
+
+
+
+
+    // Create decoder
+    Call(PKCodecFactory_CreateCodec(pIID, (void **) ppDecoder));
+    pDecoder = *ppDecoder;
+
+    // attach stream to decoder
+    Call(pDecoder->Initialize(pDecoder, pStream));
+    pDecoder->fStreamOwner = !0;
+
+Cleanup:
+    return err;
+} // end PKCodecFactory_CreateDecoderFromMemory
+
+
+
+
+
+
+ERR ReadWS_Memory(struct WMPStream* pWS, void* pv, size_t cb)
+{
+    ERR err = WMP_errSuccess;
+
+//    FailIf(pWS->state.buf.cbBuf < pWS->state.buf.cbCur, WMP_errBufferOverflow);
+    if(pWS->state.buf.cbBuf < pWS->state.buf.cbCur)
+        return err;
+
+    FailIf(pWS->state.buf.cbCur + cb < pWS->state.buf.cbCur, WMP_errBufferOverflow);
+    if (pWS->state.buf.cbBuf < pWS->state.buf.cbCur + cb)
+    {
+        cb = pWS->state.buf.cbBuf - pWS->state.buf.cbCur;
+    }
+
+    memcpy(pv, pWS->state.buf.pbBuf + pWS->state.buf.cbCur, cb);
+    pWS->state.buf.cbCur += cb;
+
+Cleanup:
+    return err;
+}
+
+ERR WriteWS_Memory(struct WMPStream* pWS, const void* pv, size_t cb)
+{
+    ERR err = WMP_errSuccess;
+
+    FailIf(pWS->state.buf.cbCur + cb < pWS->state.buf.cbCur, WMP_errBufferOverflow);
+    FailIf(pWS->state.buf.cbBuf < pWS->state.buf.cbCur + cb, WMP_errBufferOverflow);
+
+    memcpy(pWS->state.buf.pbBuf + pWS->state.buf.cbCur, pv, cb);
+    pWS->state.buf.cbCur += cb;
+
+Cleanup:
+    return err;
+}
+
+
+

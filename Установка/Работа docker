@@ -1,0 +1,117 @@
+
+// -- посмотреть версию docker
+sudo docker --version
+
+// -- скачать image  ubuntu с репозитория 
+sudo docker pull ubuntu
+
+// -- скачать image  ubuntu с репозитория  с тегом 24.04
+sudo docker pull ubuntu:24.04
+
+// -- запускаю image  ubuntu
+sudo docker run ubuntu
+
+// -- удаляю контейнер  с именем или хешем
+sudo docker rm nice_bool
+sudo docker rm ea53f56ds5
+
+// -- дать имя myUbuntu2404 новому контейнеру 
+sudo docker run --name myUbuntu2404 ubuntu
+
+
+// -- запускаю image  ubuntu c заходом внутрь image  ubuntu
+sudo docker run  -it ubuntu
+
+// -- запускаю image  busybox c заходом внутрь image  ubuntu
+// -- опция --rm - удалит контенейр после работы автоматически
+sudo docker run  -it --rm busybox 
+
+
+// -- остановить контейнер с именем  nice_bool ли хешем
+sudo docker stop ea53f56ds5
+sudo docker stop nice_bool
+
+// -- удалить все контейнеры
+sudo docker container prune
+
+// -- посмотреть все запущенные контенейры
+sudo docker ps -a
+
+// -- посмотреть все работающие контенейры
+sudo docker ps
+
+docker 
+// -- маппинг портов   
+// -- порт+на_компьютере  = port_host
+// -- порт+в_контейнере   = port_container
+// -- image_name  - имя image
+
+sudo docker run -p port_host:port_container image_name
+sudo docker run -p 8080:80 nginx  // -- пример связываю порт 8080 на компьютере с портом 80 внутри контенера, который собирается на основе image с именем nginx , -p - публикация порта
+
+// -- подключение локальной папки с контейнеру
+sudo docker run -v ${PWD}:/usr/share/nginx/html   nginx
+
+
+// -- запус контейнера как демон из image nginx
+sudo docker run -d nginx
+
+// -- подключение локальной папки с контейнеру  + mapping портов
+sudo docker run -d -v ${PWD}:/usr/share/nginx/html -p 8080:80  nginx
+
+// -- подключение к запущенному контейнеру  и запуск процесса bash
+sudo docker exec -it ea53f56ds5 bash
+
+
+// -- пример разбиения команды на строки
+sudo docker run \                       // -- запуск контейнера
+     --name my-nginx \                  // -- даю имя контейнеру my-nginx
+     -v ${PWD}:/usr/share/nginx/html \  // -- подключаю папку ${PWD} с локального комьютера в папку контейнера /usr/share/nginx/html
+     -p 8888:80 \                       // -- делаю маппинг портов с локального порта компьютера 8888 информация идет на порт контейнера 80
+     -d \                               // -- контейнер запускаю как демон
+     --rm \                             // -- после запуска контейнер будет уничтожен
+     nginx                              // -- контейнер делается и image  nginx
+     
+sudo docker run \
+     --name my-nginx \
+     -v ${PWD}:/usr/share/nginx/html \
+     -p 8888:80 \
+     -d \
+     --rm \
+     nginx
+     
+// -- посмотреть информацию о контейнере my-nginx
+sudo docker container inspect my-nginx
+
+// ---------------------------------
+// -- создание dockerfile --
+
+
+FROM python:alpine               // -- python - имя базового образа, alpine - тег базового образа
+WORKDIR /app                     // -- создание рабочей директории внутри образа, в корне рядом с папками /usr /dev /etc и тд
+COPY . .                         // -- копирует все файлы из локальной текущей папки на компьютере (первая точка ) в рабочую папку внутри образа (вторая точка)
+CMD ["python", "main.py"]        // -- выполнение команды "python main.py" в контейнере
+
+
+// -- создание нового image
+docker build .   // -- создание нового image в текущей папке, запускается в папке где уже  есть докерфайл
+docker build .  -f DockerfileOtherName // -- если докер файл называется по другому DockerfileOtherName а не dockerfile то добавив -f DockerfileOtherName мы указываем использовать dockerfile c нестандартным названием
+docker build .  -t my-calendar:4.1.5 // -- -t добавление имени my-calendar и тега 4.1.5 для образа
+
+
+
+
+
+
+
+
+     
+     
+     
+      
+
+
+
+
+
+

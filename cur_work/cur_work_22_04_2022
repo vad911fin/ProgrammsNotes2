@@ -1,0 +1,23 @@
+
+
+
+ветка: v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG
+
+
+commit:  git commit -m "TMKDCL-624 change in lib dbpg all cout, fmt::print на CONSOLE()"
+
+Замена всех cout, fmt::print на CONSOLE();
+
+
+
+//--- блок на замену ---
+
+#include <log/trace.h>                          // for show info on monitor use CONSOLE()
+
+
+
+CONSOLE("work global SetUpTestSuite() ");
+
+//--- ---
+
+

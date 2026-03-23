@@ -1,0 +1,51 @@
+--- https://www.digitalocean.com/community/tutorials/how-to-install-julia-programming-language-on-ubuntu-22-04 ---
+
+
+wget https://julialang-s3.julialang.org/bin/linux/x64/1.8/julia-1.8.1-linux-x86_64.tar.gz
+tar zxvf julia-1.8.1-linux-x86_64.tar.gz
+
+
+
+
+Step 2 — Adding Julia to your PATH
+While installation is complete, your system will need to be able to find the julia executable. This can be done by adding the full path of Julia’s bin directory to the PATH environment variable ~/.bashrc. This is one of the locations Linux allows adjustments to your PATH. Open it using nano or your preferred text editor:
+
+nano ~/.bashrc
+Add this line to the bottom of the file, using the julia directory you installed Julia to as the basis:
+
+. . .
+export PATH="$PATH:/home/sammy/julia-1.8.1/bin"
+You are required to use the absolute path to your bin folder. In this example, the home directory is used, so be sure to update the directory name accordingly if you chose a different location for your julia directory.
+
+Once you are done, save and exit by pressing CTRL+O then CTRL+X.
+
+In order for this change to go into effect, you have to source your .bashrc file:
+
+source ~/.bashrc
+Now your system can find the julia executable.
+
+Step 3 — Running the Julia REPL
+To confirm Julia is installed correctly and to start experimenting with the language itself, start an interactive REPL (read-evaluate-print-loop) session. This will allow you to get immediate feedback and use the language itself.
+
+With julia now on your PATH, you can start your session with this command:
+
+julia
+Output
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.8.1 (2022-09-06)
+ _/ |\__'_|_|_|\__'_|  |  Official https://julialang.org/ release
+|__/                   |
+
+julia>
+As an example and to verify it works, you can start with doing basic arithmetic using Julia, which is a staple for any programming language:
+
+1 + 1
+Output
+2
+Once you are done experimenting, you can hit CTRL+D to exit the session.
+
+

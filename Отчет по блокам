@@ -1,0 +1,41 @@
+
+
+Блоки работающие в Катином pipeline
+
+1. Сохранение объекта ObjectDescriptor в базу данных Postgresql
+(использует Олеговом мультиконфиг)
+TMKDCL-404_middle_block_saveToDB   все перенесено в ветку -> TMKDCL-440 Создать функции отправки данных в Winnum 
+
+2. Сохранение данных о трубах оправках итд  в базу данных Winnum
+TMKDCL-440 Создать функции отправки данных в Winnum 
+(использует Олеговом мультиконфиг)   - смотреть здесь 
+
+
+
+Блоки Microservices работающие в Олеговом ringBuffer(в shm memory)
+1. сохранение картинок в БД SQLite
+TMKDCL-469
+Middle block для сохранения raw information с камеры
+- реализована запись данных в базу данных DB SQLite в нескольких форматах: raw, lzma, png, jpegXR без потерь
+- реализована считываение данных из базы данных DB SQLite  на диск в нескольких форматах: raw, lzma, png, jpegXR без потерь, tiff, bmp
+
+- реализовал decoder в память jpegXR_image -> RAW_image
+- реализовал coder в память   RAW_image -> jpegXR_image
+- реализовал функцию создать поток в памяти из буфера
+(не использует мультиконфиг, опции задаются в командной строке)
+
+2. Server ImageCapture захватывает картинки от clienta tmk_camera и сохраняет в sgared memory(в данный момент захватывает и сохраняет на диск) 
+TMKDCL-504_create_Server_ImageCapture_captureImagesFromCamera
+(пока не использует мультиконфиг, опции задаются в командной строке)
+
+
+
+// работа с Олеговым мультиконфигом
+git checkout TMKDCL-440_middleBlock_Winnum
+
+начало в файле  middle_taskSaveToDB.cpp  
+DBWorker& dbworker = DBWorker::Init(filename);  // init connection_toDB  get a reference on this object
+
+tmk::ns_connection_toDB::Connection_toDB _connectionToDB;
+
+

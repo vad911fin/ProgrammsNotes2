@@ -1,0 +1,774 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(gdb) Attach",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "${command:cmake.launchTargetPath}",
+            "processId": "${command:pickProcess}",
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description":  "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "(gdb) Launch saver_RawDataToSQLite_multiThread",
+            "type": "cppdbg",
+            "request": "launch",
+            // "program": "${command:cmake.launchTargetPath}",
+            // "program": "enter program name, for example ${workspaceFolder}/a.out",
+            // "args": [],
+            // "args": ["--writeDB", "--use_jpegXR", "--config", "config.json"],
+            "program": "${workspaceFolder}/build/bin/saver_RawDataToSQLite_multiThread",
+            // "args": ["--writeDB", "--use_jpegXR", "--config", "config.json"],
+            "args": ["--writeDB", "--use_png", "--config", "config.json"],
+            //--writeDB --use_jpegXR --config=config.json
+            //./saver_RawDataToSQLite_multiThread  --writeDB --use_jpegXR --min_filesize=0 --type_file=RAW  filename= --config=config.json 
+
+            // "program": "${workspaceFolder}/build/bin/client_FakeCamera",
+            // ./client_FakeCamera --ip_server=127.0.0.1 --port=60000 --looping=list --path ../../../../../img_client
+            // "args": ["--ip_server","127.0.0.1", "--port", "60000", "--looping", "list",  "--path", "../../../../../img_client"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "list",  "--path", "/home/vadim/img_client"],
+            
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "readDB", "--portion", "3", "--time", "5s",   "--cameraID","7",  "--config","config.json", "--path", "/home/vadim/Project/TASK/TMK-DCL2/build/bin/data_folder/data_channelDB_off.db"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "readDB", "--portion", "3", "--time", "5s",   "--cameraID","7",  "--config","/home/vadim/Project/TASK/TMK-DCL2/build/bin/config.json", "--path", "/home/vadim/Project/TASK/TMK-DCL2/build/bin/data_folder/data_channelDB_2022-03-23_18_21:59.986774_0.db"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "readDB", "--portion", "3", "--time", "5s",   "--cameraID","7",  "--config","/home/vadim/Project/TASK/TMK-DCL2/build/bin/config.json", "--path", "/home/vadim/Project/TASK/TMK-DCL2/build/bin/data_folder/data_channelDB.db"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "object", "--portion", "3", "--time", "5s",   "--cameraID","7",  "--config","config.json", "--path", "/home/vadim/img_client"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "list",  "--cameraID","7",  "--config","config.json", "--path", "/home/vadim/img_client"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "endless",  "--cameraID","7",  "--config","config.json", "--path", "/home/vadim/img_client"],
+            // client_FakeCamera --ip_server=127.0.0.1 --port=60011 --looping=object --portion=3 --time=5s --path=/home/vadim/img_client  --config=config.json --cameraID=7 
+            // "program": "${workspaceFolder}/build/bin/server_ImageCapture",
+            // "args": ["--hdd",   "--path", "/home/vadim/img_server", "--port", "60011",  "--config", "config.json", "--configSection", "server_ImageCapure_config01"],
+
+
+            // "args": ["--ip_server=127.0.0.1", "--port=60011", "--looping=list",  "--path=../../../../../img_client"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            // "cwd": "${command:cmake.LaunchTargetDirectory}",
+            // "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                },
+                // установка для автоматической паузы на эксепшене (сигнале,событии)  (по умолчанию выключено):
+                {
+                    "description": "catch throw",
+                    "text": "catch throw",
+                    "ignoreFailures": true
+                }
+
+            ]
+        },
+          // ---  client_FakeCamera
+        {
+            "name": "(gdb) Launch - client_FakeCamera",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/client_FakeCamera",
+            //"args": ["--ip_server", "127.0.0.1", "--port", "60011", "--looping", "object", "--portion", "1", "--time", "100",  "--path=", "/home/vadim/img_client",  "--cameraID","2",  "--config","config.json"],
+            // "args": ["--ip_server=127.0.0.1", "--port=60011", "--looping=object", "--portion=1", "--time=100",  "--path=/home/vadim/img_client",  "--cameraID=2",  "--config=config.json"],
+            // "args": ["--ip_server=127.0.0.1", "--port=38743", "--looping=object", "--portion=1", "--time=500",  "--path=/home/vadim/img_client",  "--cameraID=8",  "--config=config.json"],
+            "args": ["--ip_server=127.0.0.1",  "--looping=object", "--portion=1", "--time=500",  "--path=/home/vadim/img_client",  "--cameraID=8",  "--config=config.json",  "--configSection=camera_0_settings"],
+            // "args": ["--ip_server", "127.0.0.1", "--port", "60011", "--looping", "object", "--portion", "1", "--time", "1s",   "--cameraID","2",  "--config","config.json", "--path", "/home/vadim/Project/TASK/TMK-DCL2/build/bin/data_folder/data_channelDB_jpegXR.db"],
+            // "args": ["--ip_server","127.0.0.1", "--port", "60011", "--looping", "readDB", "--portion", "3", "--time", "5s",   "--cameraID","7",  "--config","config.json", "--path", "/home/vadim/Project/TASK/TMK-DCL2/build/bin/data_folder/data_channelDB_jpegXR.db"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+
+        // --- next conf  server_ImageCapture
+        {
+            "name": "(gdb) Launch - server_ImageCapture",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/server_ImageCapture",
+            // "args": ["--hdd",   "--path", "/home/vadim/img_server", "--port", "38742",  "--config", "config.json", "--configSection", "serverImageCapture00"],
+            //  "args": ["--ringbuf",   "--path", "/home/vadim/img_server", "--port", "38742",  "--config", "config.json", "--configSection", "serverImageCapture00"],
+            // --ringbuf --port=34880 --config=config.json --path=/home/vadim/img_server --rb=ringBuffer_camera0 --shm=segment_camera_0 --max_size=5300000 --num_obj=150 --maxReaders=10 --configSection=serverImageCapture00 --work_mode=Infrastructure
+            // "args": ["--ringbuf",   "--path", "/home/vadim/img_server", "--port", "34880",  "--config", "config.json", "--rb", "ringBuffer_camera0", "--shm", "segment_camera_0", "--max_size", "5300000", "--num_obj", "150", "--maxReaders", "10", "--work_mode",  "Standalone" ],
+            // "args": ["--ringbuf",   "--path", "/home/vadim/img_server", "--port", "34881",  "--config", "config.json", "--rb", "ringBuffer_camera0", "--shm", "segment_camera_0", "--max_size", "5300000", "--num_obj", "150", "--maxReaders", "10", "--work_mode",  "Infrastructure" ],
+            // "args": ["--ringbuf",   "--path", "/home/vadim/img_server", "--port", "34881",  "--config", "config.json", "--rb", "ringBuffer_camera0", "--max_size", "5300000", "--num_obj", "150", "--maxReaders", "10", "--work_mode",  "Infrastructure" ],
+            // "args": ["--hdd",   "--path", "/home/vadim/img_server", "--port", "34895",  "--config", "config.json", "--rb", "ringBuffer_camera1", "--max_size", "5300000", "--num_obj", "150", "--maxReaders", "10", "--work_mode",  "Infrastructure" ],
+            "args": ["--ringbuf",  "--config", "config.json",  "--configSection", "serverImageCapture00",  "--work_mode",  "Standalone" ],
+            // "args": ["--ringbuf",   "--path", "/home/vadim/img_server", "--port", "34881",  "--config", "config.json", "--rb", "ringBuffer_camera0", "--max_size", "5300000", "--num_obj", "150", "--maxReaders", "10", "--work_mode",  "Infrastructure" ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        // --- test_dataloader_FakeCamera ---
+        {
+            "name": "(gdb) Launch - test_dataloader_FakeCamera",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_dataloader_FakeCamera",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        // --- test_decompressor_FakeCamera ---
+        {
+            "name": "(gdb) Launch - test_decompressor_FakeCamera",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_decompressor_FakeCamera",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        // --- test_classPersist_compress ---
+        {
+            "name": "(gdb) Launch - test_classPersist_compress",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_classPersist_compress",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        // --- test SQLiteDB   test_SQLite_Writer
+        {
+            "name": "(gdb) Launch - test_SQLite_Writer",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_SQLite_Writer",
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        //--- next section here ...
+
+        
+        // --- test SQLiteDB   storage_client_saveRAWData
+        {
+            "name": "(gdb) Launch - storage_client_saveRAWData",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_client_saveRAWData",
+            //./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1 --rec_to=10
+             "args": ["--load_onHDD", "--path_load=/home/vadim/pic",  "--type_file=png",   "--cameraID=1", "--rec_from=1", "--config", "config.json" ],
+            // "args": ["--load_onHDD", "--path_load", "/home/vadim/pic",  "--type_file", "png",   "--cameraID","7", "--rec_from","1", "--rec_to","10" ],
+            //  "args": ["--writeDB", "--use_png" ],
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        //--- next section here ...
+
+        // --- test SQLiteDB   storage_server_create
+        {
+            "name": "(gdb) Launch - storage_server_create",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_server_create",
+            "args": [ ],
+            
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        //--- next section here ...
+
+
+        // --- test SQLiteDB   storage_client_add
+        {
+            "name": "(gdb) Launch - storage_client_add",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_client_add",
+            "args": [ ],
+            
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+
+        //--- next section here ...
+
+        // --- test   old name storage_client_saveToDB 
+        // --- datasender_to_Winnum_Postgresql
+        {
+            "name": "(gdb) Launch - datasender_to_Winnum_Postgresql ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/datasender_to_Winnum_Postgresql",
+            // "args": ["--modeDB" ],
+            // "args": ["--modeWinnum" ],
+            // "args": ["--help" ],
+            // ./datasender_to_Winnum_Postgresql --DB --nameRB=ringbuffer_result  --nameSegment=segment_result --config=config.json
+            // "args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            
+            // "args": ["--Winnum", "--nameRB=RBName", "--nameSegment=segment_0", "--config=config.json", "--work_mode=Standalone" ],
+             "args": ["--DB", "--nameRB=RBName", "--nameSegment=segment_0", "--config=config.json", "--work_mode=Standalone" ],
+            // "args": ["--modeDB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            //"args": ["--modeWinnum", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            //"args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            // samples of commands
+            // ./datasender_to_Winnum_Postgresql --DB --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+            // ./datasender_to_Winnum_Postgresql --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+         //--- next section here ...
+       
+         // --- test   ./storage_createStructResult 
+        {
+            "name": "(gdb) Launch - ./storage_createStructResult ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_createStructResult",
+            // "args": ["--modeDB" ],
+            // "args": ["--modeWinnum" ],
+            // "args": ["--help" ],
+            // ./storage_client_saveToDB --DB --nameRB=ringbuffer_result  --nameSegment=segment_result --config=config.json
+            "args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            //"args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+        //--- next section here ...
+        //  storage_readerStructResult
+        {
+            "name": "(gdb) Launch - ./ storage_readerStructResult ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_readerStructResult",
+           
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        //--- next section here ...
+        //  test_classPersist_mode
+        {
+            "name": "(gdb) Launch - ./test_classPersist_mode ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_classPersist_mode",
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+        //--- next section here ...
+        //  ./test_classPersist_compress
+        {
+            "name": "(gdb) Launch - ./test_classPersist_compress ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_classPersist_compress",
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+        //--- next section here ...
+
+        //  ./test_jpegXR_only
+        {
+            "name": "(gdb) Launch - ./test_jpegXR_only ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/test_jpegXR_only",
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+        //--- next section here ...
+        // Decompressor jpegXR test of work
+        // ./JxrDecApp -i input.jxr -o output.bmp -c 0
+        //  
+        {
+           "name": "(gdb) Launch - Decompressor jpegXR: JxrDecApp ",
+           "type": "cppdbg",
+           "request": "launch",
+           "program": "${workspaceFolder}/build/bin/JxrDecApp",
+           "args": ["-i", "compressed_jpegxr_8.jxr", "-o", "compressed_jpegxr_8.bmp", "-c", "0"],
+           "stopAtEntry": false,
+           "cwd": "${workspaceFolder}/build/bin",
+           //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+           "environment": [],
+           "externalConsole": false,
+           "MIMode": "gdb",
+           "setupCommands":
+           [
+                   {
+                       "description": "Enable pretty-printing for gdb",
+                       "text": "-enable-pretty-printing",
+                       "ignoreFailures": true
+                   },
+                   {
+                       "description": "Set Disassembly Flavor to Intel",
+                       "text": "-gdb-set disassembly-flavor intel",
+                       "ignoreFailures": true
+                   }
+           ]
+        },
+
+
+        //---JxrEncApp
+
+        //--- next section here ...
+        // Decompressor jpegXR test of work
+        //./JxrEncApp -i input.bmp -o output.jxr -q 0.9
+        //  
+        {
+            "name": "(gdb) Launch - Compressor jpegXR: JxrEncApp ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/JxrEncApp",
+            "args": ["-i", "compressed_jpegxr_8.png", "-o", "compressed_jpegxr_8.jxr", "-q", "1"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+         },
+
+        //--- next section here ...
+        //--- next section here ...
+        //./JxrEncApp -i input.bmp -o output.jxr -q 0.9
+        //  
+        {
+            "name": "(gdb) Launch - single Saver: saver_RawDataToSQLite ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/saver_RawDataToSQLite",
+            // ./saver_RawDataToSQLite --load_onHDD  --path_load=/home/vadim/pic  --type_file=png   --cameraID=1 --rec_from=1 --rec_to=10 --config=config.json
+            "args": ["--load_onHDD", "--path_load=/home/vadim/pic", "--type_file=png", "--cameraID=1",  "--rec_from=1", "--rec_to=10",  "--config=config.json"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+         },
+
+        //--- next section here ...
+
+
+
+        //--- next section here ...
+        //  exporter_SQLite
+        //  
+        {
+            "name": "(gdb) Launch : exporter_SQLite ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/exporter_SQLite",
+            // ./saver_RawDataToSQLite --load_onHDD  --path_load=/home/vadim/pic  --type_file=png   --cameraID=1 --rec_from=1 --rec_to=10 --config=config.json
+            
+            // ./exporter_SQLite --save_to_folder=/home/vadim/pic   --file_extension=png --path_toDB="/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"
+            // "args": ["--save_to_folder=/home/vadim/pic", "--file_extension=png", "--path_toDB=/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"],
+            "args": ["--save_to_folder=/home/vadim/pic", "--file_extension=png", "--cameraID=5", "--same_settings", "--path_toDB=/home/vadim/Projects/TMK-DCL2/build/bin/data_folder/billets_2022-09-14_14_47_4.359581_.*.db"],
+            
+
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+         },
+
+        //--- next section here ...
+
+        //--- next section here ...
+
+        // --- test   old name storage_client_saveToDB 
+        // --- storage_client_saveToDB
+        {
+            "name": "(gdb) Launch - storage_client_saveToDB ",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/storage_client_saveToDB",
+            // "args": ["--modeDB" ],
+            // "args": ["--modeWinnum" ],
+            // "args": ["--help" ],
+            // ./datasender_to_Winnum_Postgresql --DB --nameRB=ringbuffer_result  --nameSegment=segment_result --config=config.json
+            // "args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            // "args": ["--Winnum", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=/home/vadim/config.json" ],
+            // "args": ["--modeDB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            //"args": ["--modeWinnum", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=config.json" ],
+            "args": ["--DB", "--nameRB=ringbuffer_result", "--nameSegment=segment_result", "--config=/home/vadim/config.json" ],
+            // samples of commands
+            // ./datasender_to_Winnum_Postgresql --DB --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+            // ./datasender_to_Winnum_Postgresql --Winnum   --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+        //--- next section here ...
+
+        
+        // ---    creatorResult3Types  --- create struct Result of 3 types
+        {
+            "name": "(gdb) Launch - creatorResult3Types",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/creatorResult3Types",
+            "args": ["--object=pipe",       "--rb=RBName", "--shm=segment_0", "--max_size=10000", "--num_obj=1000", "--maxReaders=10"],
+            // "args": ["--object=mandrel", "--rb=RBName", "--shm=segment_0", "--max_size=10000", "--num_obj=1000", "--maxReaders=10"],
+            // "args": ["--object=pipe",    "--rb=RBName", "--shm=segment_0", "--max_size=10000", "--num_obj=1000", "--maxReaders=10"],
+            //  "args": ["--help" ],
+            
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/bin",
+            //"environment": [{"name":"SAL_USE_VCLPLUGIN","value":"gen"}],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands":
+            [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    },
+                    {
+                        "description": "Set Disassembly Flavor to Intel",
+                        "text": "-gdb-set disassembly-flavor intel",
+                        "ignoreFailures": true
+                    }
+            ]
+        },
+
+
+    ]
+
+}

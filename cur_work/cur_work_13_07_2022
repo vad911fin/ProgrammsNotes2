@@ -1,0 +1,87 @@
+
+
+
+// --- делаю задачи ---
+722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+743 - Рефакторинг SQLiteExporter'a
+
+
+//--------------------------------
+
+
+743 - Рефакторинг SQLiteExporter'a
+
+
+изменяю
+
+git mv middle_save_rawDataToSQLite.h     exporter_fromSQLite.h
+git mv middle_save_rawDataToSQLite.cpp   exporter_fromSQLite.cpp
+
+options 
+git mv middle_save_rawDataToSQLite_options.h     exporter_options.h
+git mv middle_save_rawDataToSQLite_options.cpp   exporter_options.cpp
+
+
+git mv middle_save_rawDataToSQLite_load.h     exporter_load.h
+git mv middle_save_rawDataToSQLite_load.cpp   exporter_load.cpp
+
+
+git mv middle_save_rawDataToSQLite_classRawWorker.h exporter_worker.h
+git mv middle_save_rawDataToSQLite_classRawWorker.cpp exporter_worker.cpp
+
+
+
+
+
+APP_SAVE_RAWDATA -> APP_EXPORTER
+
+
+namespace tmk::exporter_options
+
+
+
+// convert data about pixel format from string view to enum view,  std::string& t_type_data -> tmk::types::PixelFormat& pixelFormat
+void convertPixelFormat_string_to_enum(std::string& t_type_data, tmk::types::PixelFormat& pixelFormat);
+
+
+convertPixelFormat_string_to_enum  -> 
+
+
+
+static std::string PixelFormat2String(PixelFormat type);
+static PixelFormat String2PixelFormat(const std::string& str);
+
+
+
+#include <libcommon/image_types.h>
+tmk::types::ImageInfo::String2PixelFormat
+
+
+//---- delete modes ---
+load_onHDD   -  "this is mode,  middle block load data from DB to HDD, default load all records from DB"
+load_NN_wodec - "this is mode, middle block load data from one NN record from DB to HDD without lzma decoding"
+load_NN_wdec  - "this is mode, middle block load data from one NN record from DB to HDD with lzma decoding"
+
+
+we have only one mode del MODE_MIDDLE_SAVERAWDATA
+enum class MODE_MIDDLE_SAVERAWDATA  { 
+                                            NO_MODE,
+                                            MODE_LOAD_RAWDATA_ONHDD,                        // - save all files on HDD from DB
+                                            MODE_LOADNNRECORD_ONHDD_WODECOMPRESS,           // - save file on HDD from NN record DB without decompress
+                                            MODE_LOADNNRECORD_ONHDD_WITHDECOMPRESS          // - save file on HDD from NN record DB with decompress
+                                        };
+                                        
+std::string& path_toDB, std::string& nameDBfile
+                                        
+tmk::exporter_options::MODE_EXPORTER 
+
+
+std::filesystem::path path(path_toDB);
+path.append(nameDBfile);
+RawWorker rawworker(object_mutex, path, record_From, record_To, cameraID, path_load );
+
+
+
+
+
+

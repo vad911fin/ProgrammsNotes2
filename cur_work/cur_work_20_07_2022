@@ -1,0 +1,138 @@
+// по своей карте не смог попасть в офис, дверь открыл ЮРА, взял мой пропуск и начал тестировать дверь, потом подошел ко мне спросил помню ли номер своей карты, я сказал что нет, дал мне отдну из двух, так что какая карта у меня на руках я не знаю
+
+
+// --- делаю задачи ---
+722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+743 - Рефакторинг SQLiteExporter'a
+685 - 
+- 749 - Server_imageCapture
+
+//---посмотреть ветку приложение client_FakeCamera как сделал Олег ---
+- 738 - подтягивание rpc для управления инициализацией-деинициализацией ринг буферов.
+- 749 - Server_imageCapture
+
+//----- делать ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture
+- 685 
+посмотреть как в 738
+в 749 олег сделал для serverImageCapture
+//----------------------------------------------------------------------------------------
+
+//--- версия 1 ---
+SELECT tab.*, tab_raw.*
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+
+//--- версия 2 ---
+SELECT tab_raw.*, tab.* 
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+
+//---версия 3 с camera_id
+SELECT tab_raw.*, tab.* 
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id AND tab_raw.camera_id=1;
+
+
+//---версия 4  с camera_id
+SELECT tab_raw.*, tab.* 
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id 
+WHERE tab_raw.camera_id=1 AND data_id >= 0 AND data_id <= 7;
+
+
+//---версия 5  с camera_id
+SELECT tab_raw.*, tab.* 
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id 
+WHERE tab_raw.camera_id=1 AND data_id >= 0 AND data_id <= 7;
+
+
+
+//----------------------------------------------------------------------------------------
+std::string sql = "SELECT tab_raw.*, tab.*                        \
+                       FROM   table_data as tab                       \
+                       INNER JOIN table_raw_frame_index as tab_raw    \
+                       ON tab.id = tab_raw.data_id                    \
+                       WHERE tab_raw.camera_id="+ cameraID_str + "AND tab_raw.frame_id >= " + min_id + " AND tab_raw.frame_id <= " + max_id + ";";
+
+
+SELECT tab_raw.*, tab.*                        
+FROM   table_data as tab                       
+INNER JOIN table_raw_frame_index as tab_raw    
+ON tab.id = tab_raw.data_id                    
+WHERE tab_raw.camera_id="+ cameraID_str + "AND tab_raw.frame_id >= " + min_id + " AND tab_raw.frame_id <= " + max_id + ";";
+
+
+SELECT tab_raw.*, tab.*                        
+FROM   table_data as tab                       
+INNER JOIN table_raw_frame_index as tab_raw    
+ON tab.id = tab_raw.data_id                    
+WHERE tab_raw.camera_id=1 AND tab_raw.frame_id >=1 AND tab_raw.frame_id <= 10;
+
+
+SELECT tab_raw.*, tab.*                        
+FROM   table_data as tab                       
+INNER JOIN table_raw_frame_index as tab_raw    
+ON tab.id = tab_raw.data_id                    
+WHERE tab_raw.camera_id=1 AND tab_raw.frame_id >=2955 AND tab_raw.frame_id <= 2955;
+
+
+
+//----------------------------------------------------------------------------------------
+std::string sql =  "SELECT tab_raw.*, tab.*                        \
+                        FROM table_data as tab                         \
+                        INNER JOIN table_raw_frame_index as tab_raw    \
+                        ON tab.id = tab_raw.data_id                    \
+                        WHERE tab_raw.data_id >= " + min_id + ";";
+                        
+SELECT tab_raw.*, tab.*                       
+FROM table_data as tab                     
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.data_id >= 1;                        
+
+
+//----------------------------------------------------------------------------------------
+"SELECT tab_raw.*, tab.*                        \
+                       FROM   table_data as tab                       \
+                       INNER JOIN table_raw_frame_index as tab_raw    \
+                       ON tab.id = tab_raw.data_id                    \
+                       WHERE tab_raw.camera_id="+ cameraID_str + "AND tab_raw.frame_id >= " + min_id + " AND tab_raw.frame_id <= " + max_id + ";";
+
+
+SELECT tab_raw.*, tab.*
+FROM   table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id="+ cameraID_str + "AND tab_raw.frame_id >= " + min_id + " AND tab_raw.frame_id <= " + max_id + ";";
+
+
+SELECT tab_raw.*, tab.*
+FROM   table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id=1 AND tab_raw.frame_id >= 1 AND tab_raw.frame_id <= 2960;
+//----------------------------------------------------------------------------------------
+
+std::string sql = "SELECT tab_raw.*, tab.*                        \
+                       FROM table_data as tab                         \
+                       INNER JOIN table_raw_frame_index as tab_raw    \
+                       ON tab.id = tab_raw.data_id                    \
+                       WHERE tab_raw.camera_id="+ cameraID_str + ";";
+
+SELECT tab_raw.*, tab.*
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id=1;
+
+
+

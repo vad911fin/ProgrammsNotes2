@@ -1,0 +1,111 @@
+
+//--------------------- UUID -------------------------------
+
+UUID для ваших систем на сервере СТЗ:
+ • CVS - DefInd1 - 7E129ADE-1EA5-475C-A9CD-17765F555016      - Оправки  - Mandrel
+ • CVS - DefInd2 - 8D9E64BE-3E00-470C-BA38-A05CFD421B85      - Гильзы   - Billets
+ • CVS - DefInd3 - 10F4FBB6-E615-432D-8D9E-6033B3848AD5      - Трубы    - Pipes
+ • CVS - IndAR   - 29370F63-BC27-4E8A-8794-492B10C2AB1A
+ 
+ • DEMO - F93ED274-BF15-4BFC-B8E6-1B906DF98FE3               - Demo UUID
+ 
+//--------------------- UUID -------------------------------
+
+
+работа с Winnum
+зайти на сайт Winnum: http://online.winnum.io:81/WinnumCloud/views/query/list.jsp
+
+//--- view ки ---
+  http://online.winnum.io/Winnum/views/pages/app/dynamic/dgw.jsp?puuid=BDADBE90-E2E6-43AA-BA48-261470A7B31C&appid=winnum.org.app.WNApplicationInstance:57&mode=yes
+
+login:       skz
+password":   ghytdsh-!y
+
+
+--- набор для BILLET ---
+CVS.D2, CVS.D2.1, CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR, CVS.D2.5.1, CVS.D2.5.2, CVS.D2.5.3, CVS.D2.5.4, CVS.D2.5.5, CVS.D2.5.99, CVS.D2.5.100, CVS.D2.5.101, CVS.D2.5.102 
+
+--- набор для PIPE ---
+CVS.D3, CVS.D3.1, CVS.D3.2, CVS.D3.6, CVS.D3.3, CVS.D3.4, CVS.D3.4.1, CVS.D3.4.3, CVS.D3.4.4, CVS.D3.5.5, CVS.D3.5.6, CVS.D3.5.7, CVS.D3.5.8, CVS.D3.5.9, CVS.D3.5.10, CVS.D3.5.11, CVS.D3.CR, CVS.D3.ERR
+
+
+
+--- набор для MANDREL ---
+//--- new pack ---
+CVS.D1, CVS.D1.1, CVS.D1.2, CVS.D1.3, CVS.D1.4, CVS.D1.5, CVS.D1.5.1, CVS.D1.5.2, CVS.D1.5.3, CVS.D1.5.4, CVS.D1.5.5, CVS.D1.5.6, CVS.D1.5.7, CVS.D1.5.8, CVS.D1.5.9, CVS.D1.5.10, CVS.D1.5.11, CVS.D1.CR, CVS.D1.ERR
+
+
+
+
+
+в поле вставить значение 
+ - Product ID (UUID):   F93ED274-BF15-4BFC-B8E6-1B906DF98FE3
+ - ASCI ID of one of several signals with comma as separator   CVS.D2.2,CVS.D2.2.1,CVS.D2.2.2,CVS.D2.2.3,CVS.D2.2.4,CVS.D2.3,CVS.D2.ERR
+ - AGGREGATION
+ - DESC
+ 
+ - отметить чекбокс show hash Values
+
+
+
+//------------------------  сигнал  A1956 СЧЁТЧИКПРОКАТАННЫХЗАГОТОВОК(смена)) ----
+смотрю здесь:
+Запрос  в http://online.winnum.io:81/WinnumCloud/views/query/list.jsp по 3й системе
+CVS.A1956    -- не работает
+CVS.D3.A1956 -- не работает
+CVS.D3.1956  -- не работает  
+
+
+дополнительные сигналы можно посмотреть через приложения  http://online.winnum.io/Winnum/views/pages/app/analysis/productAnalysis.jsp?appid=winnum.org.app.WNApplicationInstance:45&mode=yes
+приложение :  [СТЗ тележка]
+   0. LD61_HDL Зона 61 Механизация                                        номера сигналов
+   устройство LD61_HDL Перекладыватель А01     А586, А591, А589, А587, А590, А588, А592 
+   устройство LD61_HDL Перекладыватель А20     А612, А610, А611, А613
+   устройство LD61_HDL Перекладыватель А07     А597, А593, А595, А594, А596, А598
+   устройство LD61_HDL Перекладыватель А17     А609, А605, А607, А606, А608
+   устройство LD61_HDL Цепной холодильник      А599, А600, А601, А602
+   устройство LD61_HDL Подожение плети         А603, А604
+   
+  23. CAR, 2.LD41A Передаточная тележка 
+   2.LD41A Натяжитель                          A875, A876
+   2.LD41A Авария                              А877
+   2.LD41A Гильза                              А894
+   2.LD41A Верхняя цепь                        А914, А915, А911, А913, А912
+   23. CAR Привод М1 тележки                   А883, А880 , А881, А885, А884, А878, А879, А882
+   23. CAR Привод М2 тележки                   А891, А888, А889, А893, А892, А886, А887, А890
+   23. CAR Привод М3 тележки                   А900, А897, А898, А902, А901, А895, А896, А899
+   23. CAR Привод М4 тележки                   А908, А905, А906, А910, А909, А903, А904, А907
+   
+   
+   запрос
+     online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D2.3&type=0&value=1&event=2023-01-09%2013:17:01
+     online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D2.3&type=0&value=1&event=2023-01-09%2013:17:01
+     
+     online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D2.3&type=0&value=1&event=2023-01-09%2013:17:01
+     
+     
+     online.winnum.io:81/WinnumCloud/rest/unauth/info/                  -- получить все команды
+     rest/unauth/get/{uuid}   -- получить сигнал
+     online.winnum.io:81/WinnumCloud/rest/unauth/get/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D3.A1956  {"message":"An error occured","status":"error"}
+     online.winnum.io:81/WinnumCloud/rest/unauth/get/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=A1956  {"message":"An error occured","status":"error"}
+   
+   
+   
+   amoskovchenko@winnum.ru  
+   
+          Здравствуйте, Александр!
+          
+              Существует сигнал A1956 - СЧЁТЧИКПРОКАТАННЫХЗАГОТОВОК(смена). Подскажите пожалуйста  значение термина 'смена' для этого сигнала. 
+          начало - конец этого временного промежутка (08:00:00 - 16:00:00 или 00:00:00 до 23:59:00 ). 
+          Какое значение будет хранить этот сигнал: количество прокатанных заготовок за предущую смену, т.е в течение смены там будет какое то постоянное число
+          или постоянно динамически увеличивающийся счетчик заготовок, т.е каждые пять минут там будет новое значение
+              
+              и как можно будет прочитать значение этого сигнала, сейчас при выполнении запросов (для чтения сигнала A1956):
+          online.winnum.io:81/WinnumCloud/rest/unauth/get/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D3.A1956
+          online.winnum.io:81/WinnumCloud/rest/unauth/get/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=A1956  
+          выдается сообщение:  {"message":"An error occured","status":"error"}
+          
+          С уважением, Вадим.
+   
+   
+   

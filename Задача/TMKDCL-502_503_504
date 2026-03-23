@@ -1,0 +1,31 @@
+ветки теперь называть:
+v2/feature/TMKDCL-502_makeInfrastructure_likeKatePipeline                    // для задачи 502
+
+v2/feature/TMKDCL-503_create_nanoServer_starterAllprocess                    // для задачи 503
+
+v2/feature/TMKDCL-504_create_Server_ImageCapture_captureImagesFromCamera     // для задачи 504
+
+TMKDCL-502
+Создание инфраструктуры запуска фабрики обработки изображений
+
+TMKDCL-503
+Создать приложение nano_server
+которое
+1) загружает данные с общего config.json
+2) создает SharedSegment c именем name_segment и размером size_segment
+3) создает RingBuffer ringbuffer в shared memory
+4) запускает приложения из tracker_process (конкретное запускает tmk_server и  Server_ImageCapture)
+
+
+TMKDCL-504
+Создать приложение Server_ImageCapture
+которое:
+1) загружает данные с общего config.json
+2) получает картинки raw с приложения tmk_camera
+3) отправляет картинки в raw ringbuffer
+
+отпочковываться от ветки   v2/demo в репозитории: TMK-DCL2
+
+//---------------- Пишем комиты ---------------
+
+microservices: NEW - init commit, add new Infrastructure with services TMKDCL-502

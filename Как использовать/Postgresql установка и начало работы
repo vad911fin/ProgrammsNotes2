@@ -1,0 +1,28 @@
+
+#лучшая ссылка
+https://www.8host.com/blog/ustanovka-steka-lamp-v-ubuntu-20-04/  // установка LAMP
+
+https://www.8host.com/blog/ustanovka-steka-lamp-v-ubuntu-20-04/
+
+
+https://www.rosehosting.com/blog/how-to-install-phppgadmin-on-ubuntu-18-04/
+
+https://www.howtoforge.com/tutorial/ubuntu-postgresql-installation/?__cf_chl_captcha_tk__=fa2517d9ca7bf46353ab48754e9f14a6ad4115ae-1619777288-0-AeuzU8ADvMAXCXB_i1_MZL-dhrKwt7cF30bWBIHE60BTqRV5vg_N1RW71Ea9icUTOD58YPkDfg34AKKB4Ift0KJYeQaKHLY9mZqx4nPMEZ-W8Nas9wOJf7bpeDIcrcI3oN6Z5qSXLKSN6s7in6_5etBOGA0NsfhHr7IKjSkYvi_y-ffRxNZt2rL7zKpJoiJAdVnJ7dl13NZEtrz6jUvoWq2RResvvVGNph1D1W7SgAIOLAoK2ZDyOGiHk9bofRiOQvTUseQk3QOmYpHdUeIT7CyUSx2erc-OTC9R3fqUtl1WxMirmfcL5lw56LEGyvuRShV8kM7D8vIZEgoFP7P9rzdv5xv_Ku06_bGfB6aTS3TnLPJKlslQg11yeXAZICp-LQ8EQydW3M1Kl4G6PH61r_i9oTcchExjiJYYJP5WwMMmF39xtbYJ_MJJ814dOj3ln8-dXikXmwTIaWRRSY0lEbkY4CL5rLfKIzH-BudRNOOlAK_v_GMhFQbMc6MoVg6WjYa5jUdrIBgBTr9rUGhr7wq_xugCyM-lHKVCLpEBbC7bC4hzSO_VCrda1uzxs9edx9PdB0BmLzUQEVcNe0s7TOwvN7V44e-bioWTCTBK7GpmWFmwapeyWLeXnZRxvIF00TS2P6j7KErpRaNUgpuHDfil_i48KXKLye5qDlMj2AFX
+
+
+
+https://losst.ru/ustanovka-postgresql-ubuntu-16-04
+
+//=============================================================================
+работа с Postgresql
+создание пользователя с паролем
+
+зайти в бд 
+psql
+
+создать пользователя  с паролем
+CREATE USER vadimdb with PASSWORD 'click21'
+
+
+выйти из бд
+\q

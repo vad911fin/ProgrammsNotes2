@@ -1,0 +1,15 @@
+
+
+скопировал класс netServer_RingBuffer.h в библиотеку libstorage под именем holderRB  // после использования проверки тестирования функции возможно удалить его
+
+
+
+
+
+
+  tnet::KeeperRingBuffer keeper(  settings.ringbuffer_name,
+                                    settings.segment_name,
+                                    settings.maxFrameSize,
+                                    settings.pool_size,
+                                    1
+                                 );

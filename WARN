@@ -1,0 +1,110 @@
+/home/vadim/Project/Temp/SQLiteDB_sample/build/temp_911.db
+
+
+
+ MODE_LOAD_RAWDATA_ONHDD                  // - save all files on HDD from DB
+ 
+ 
+ 
+ 
+ ./storage_client_saveRAWData  --load_NN_wodec=1
+ 
+ 
+ //-----------------------
+ table name:  table_data
+
+ id          INTEGER
+ timestamp   INTEGER
+ time_text   TEXT
+ sync_info   INTEGER
+ size        INTEGER
+ data        BLOB
+ //-----------------------
+ 
+ 
+ 
+ //-----------------------
+ table name: table_raw_frame_index
+ 
+ id              INTEGER
+ data_id         INTEGER
+ frame_id        INTEGER
+ camera_id       INTEGER 
+ compressed_type INTEGER
+ timestamp       INTEGER
+ time_ms         INTEGER
+ time_nanosec    INTEGER
+ time_text       TEXT
+ sync_info       INTEGER
+ reserved        INTEGER
+ 
+ //-----------------------
+ 
+ 
+SELECT id, timestamp, time_text, sync_info, size, data FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = ?  );
+
+SELECT id, timestamp, time_text, sync_info, size, data FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = 0 );
+
+1. SELECT id FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = 0  AND data_id == min_id );
+2. SELECT id FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = 0  AND data_id == min_id );
+
+2. sql = "SELECT id FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = "+ cameraID_str + " AND data_id == " + min_id + " );";
+
+
+
+ ./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=0 --rec_from=1 --rec_to=10
+ 
+ 
+  ./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1 --rec_to=10
+  
+  // --- сохранить по адресу /home/vadim/pic все картинки начиная с 1 для камеры 2
+  ./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1
+  
+  
+ 
+ git checkout -b v2/feature/TMKDCL-648_export_from_SQLiteDB _by_camera_id
+ 
+ 
+ SELECT data_id from table_raw_frame_index WHERE --camera_id ==2 AND data_id == 1;
+ 
+ 
+ 
+ SELECT data_id from table_raw_frame_index WHERE --camera_id ==2  AND data_id >=1  AND data_id <=10;
+ 
+ 
+ 
+ 
+ 
+ SELECT data_id from table_raw_frame_index WHERE camera_id = 2 AND data_id == 374
+ 
+ SELECT id FROM table_data WHERE ( SELECT data_id from table_raw_frame_index WHERE camera_id = 0 AND data_id == 374 );
+ 
+ 
+ 
+ задачу TMKDCL-648 выбор и сохранение по типу камер cameraID сделал, работает, ветка v2/feature/TMKDCL-648_export_from_SQLiteDB_by_camera_id
+
+
+
+// --- сохранить по адресу /home/vadim/pic все картинки начиная с 1 по 10 запись для камеры 2
+  ./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1 --rec_to=10
+  
+  // --- сохранить по адресу /home/vadim/pic все картинки начиная с 1 для камеры 2
+  ./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=2 --rec_from=1
+  
+  
+  
+  база данных с картинками находится в каталоге проекта build/bin   с именем data_channelDB.db
+  
+  
+  либо надо поменять в config.json местонахождение базы данных с картинками  поле "name_DBSQLite"   на "/home/vadim/pic/data_channelDB.db", теперь программа будет искать базу в папке /home/vadim/pic под именем data_channelDB.db
+  
+  "SQLiteConnection_Config": {
+        "data_folder": "data_folder",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "/home/vadim/pic/data_channelDB.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+ 

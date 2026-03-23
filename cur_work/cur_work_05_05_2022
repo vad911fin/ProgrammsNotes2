@@ -1,0 +1,85 @@
+rm -rf folderName
+
+
+rm -rf external_libs
+
+// -----------------------------------------------------------
+
+
+namespace tmk::dbpg
+{
+
+
+
+} // end namespace tmk::dbpg
+
+// -----------------------------------------------------------
+
+namespace tmk::ns_connection_toDB
+{
+
+
+} // end namespace tmk::ns_connection_toDB 
+
+// -----------------------------------------------------------
+
+namespace tmk::customcompression
+{
+
+} // end namespace tmk::customcompression
+
+
+lexical_cast
+
+#include <boost/numeric/conversion/cast.hpp> // for numeric_cast
+numeric_cast
+
+//----------------------------------
+
+git mv
+
+git mv           tests/examples/middle_save_rawDataToSQLite.h
+                 tests/examples/middle_save_rawDataToSQLite.cpp 
+                 tests/examples/middle_save_rawDataToSQLite_options.h
+                 tests/examples/middle_save_rawDataToSQLite_options.cpp
+
+                 tests/examples/middle_save_rawDataToSQLite_write.h
+                 tests/examples/middle_save_rawDataToSQLite_write.cpp
+                 tests/examples/middle_save_rawDataToSQLite_load.h
+                 tests/examples/middle_save_rawDataToSQLite_load.cpp
+                 tests/examples/middle_save_rawDataToSQLite_classRawWorker.h
+                 tests/examples/middle_save_rawDataToSQLite_classRawWorker.cpp
+//---------------------------------
+
+
+удаление папки cmake в библиотеке dbpg
+
+git rm -rf cmake
+//--- 
+переименование папки middleBlocks
+
+git mv middleBlocks dataprocessing
+
+
+
+//----------------------------
+
+git mv  Saver_RawDataToSQLiteDB  dataprocessing_blocks/Saver_RawDataToSQLiteDB
+git mv  Server_ImageCapture      dataprocessing_blocks/Server_ImageCapture
+
+git mv  ReaderConfig  libdatasources/ReaderConfig
+
+
+
+git mv internalTrace.h   ReaderConfig/internalTrace.h
+
+
+
+
+ReaderConfig
+
+//-------------------
+
+git rm -rf middleBlocks
+
+

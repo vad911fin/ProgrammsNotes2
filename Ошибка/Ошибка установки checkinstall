@@ -1,0 +1,12 @@
+vadim@luckyserver:/media/vadim/sys/3rdparty/install/OpenCV_4.6.0/OpenCV_build_withCUDA$ sudo dpkg -i opencv-build-withcuda_4.6.0-1_amd64.deb 
+[sudo] password for vadim: 
+(Reading database ... 278818 files and directories currently installed.)
+Preparing to unpack opencv-build-withcuda_4.6.0-1_amd64.deb ...
+Unpacking opencv-build-withcuda (4.6.0-1) ...
+dpkg: error processing archive opencv-build-withcuda_4.6.0-1_amd64.deb (--install):
+ unable to create '/proc/self/coredump_filter.dpkg-new' (while processing './proc/self/coredump_filter'): No such file or directory
+dpkg-deb: error: paste subprocess was killed by signal (Broken pipe)
+Errors were encountered while processing:
+ opencv-build-withcuda_4.6.0-1_amd64.deb
+vadim@luckyserver:/media/vadim/sys/3rdparty/install/OpenCV_4.6.0/OpenCV_build_withCUDA$ 
+

@@ -1,0 +1,23 @@
+Установка Linux headers
+
+
+// установить только headers в Ubuntu:
+$ sudo apt-get install linux-headers-$(uname -r)
+
+// установить исходники ядра Linux в Ubuntu
+$ sudo apt-get install linux-source
+
+
+---- подключить в makefile: ---------
+obj-m +=basic.o
+KDIR =//usr/src/linux-headers-3.13.0-44-generic
+all:
+ $(MAKE) -C $(KDIR) SUBDIRS=$(PWD) modules
+clean:
+ rm -rf *.o *.ko *.mod.* *.symvers *.order
+
+
+---- подключить в Cmakelists.txt ------
+
+directory:
+//usr/src/linux-headers-5.11.0-37-generic

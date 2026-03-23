@@ -1,0 +1,27 @@
+Установка Atlas
+
+//---------------------------------------------------------------
+
+установка с репозитория
+
+sudo apt-get install libatlas-base-dev
+
+//---------------------------------------------------------------
+
+лучше собрать вручную и сделать библиотеку динамической а не статической как по умолчанию
+
+http://math-atlas.sourceforge.net/
+
+
+download https://sourceforge.net/projects/math-atlas/files/latest/download
+
+
+https://github.com/rcwhaley/math-atlas
+
+
+создать папку build в директории atlas
+
+../configure --shared
+//-----------------------------------------------------------------
+
+

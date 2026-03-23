@@ -1,0 +1,41 @@
+Удаление Boost 1.77 если он установлен в директорию /usr/local/ 
+
+//--- Удаление ---
+sudo rm -f /usr/local/lib/libboost*
+sudo rm -rf /usr/local/include/boost
+sudo rm -rf /usr/local/lib/cmake/boost*
+sudo rm -rf /usr/local/lib/cmake/Boost*
+
+
+
+
+//--- Установка по умолчению ---
+
+sudo ./bootstrap.sh
+sudo ./b2 --complite --versioned     //versioned - for windows  but use versions, system - for unix 
+sudo ./b2 install
+
+//--- Установка по умолчению ---
+
+
+
+//sudo ./b2 --build-type='complite' --layout='versioned'     //versioned - for windows  but use versions, system - for unix 
+//--- Помощь --- 
+./b2 --help 
+
+
+The Boost C++ Libraries were successfully built!
+
+The following directory should be added to compiler include paths:
+
+    /home/vadim/3rdParty/boost_1_78_fromGit/boost
+
+The following directory should be added to linker library paths:
+
+    /home/vadim/3rdParty/boost_1_78_fromGit/boost/stage/lib
+
+
+
+//--- посмотреть версию Boost ---
+
+cat /usr/local/include/boost/version.hpp | grep "BOOST_LIB_VERSION"

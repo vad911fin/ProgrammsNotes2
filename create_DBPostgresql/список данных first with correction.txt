@@ -1,0 +1,164 @@
+Наверное надо в первую очередь надо три таблицы 
+для FrameData_mandrel, FrameData_pipe, FrameData_billet
+
+Объекты бывают трёх типов: mandrel(заготовка, гильза), billet(оправка), pipe(труба)
+
+test_db=> select * from object_types;
+ id |  name   
+----+---------
+  1 | mandrel
+  2 | billet
+  3 | pipe
+(3 rows)
+
+Для каждой из подсистем в БД в таблице объектов будет ровно один тип объектов (требование заказчика = условие гранта)
+С точки зрения нашей системы это означает, что отлаживаем мы все три подсистемы на одной базе, но в реальных условиях таблицы других подсистем будут просто не заполнены (пустые). Таблица создается единождый и записи в неё не добавляются.
+
+Общая таблица обработанных системой дефектоскопии объектов, предполагается, что независимо от типов выглядит так
+
+test_db=> select * from objects;
+ id | obj_type | obj_number |         obj_generated_id          
+----+----------+------------+-----------------------------------
+  3 |        1 | 0000       | object_2021-06-04_00-17-04.702010
+  4 |        1 | 0000       | object_2021-06-04_00-17-43.633966
+  5 |        1 | ----       | object_2021-06-04_00-18-42.723380
+  6 |        1 | 1093       | object_2021-06-04_00-19-41.652473
+  7 |        1 | ----       | object_2021-06-04_00-20-40.948631
+
+Объекты вынесены в отдельную таблицу, т.к. идентификация объектов может проводиться независимо от работоспособности остальных модулей. Первая содержательная информация об объекте - идентификатор (objects.obj_number == mandrels.number), обнаруженный нейросетью. Допустимо, что номер не распознался. Не является основанием для поломки системы или выкидывания объекта. Перенесён в общую таблицу для скрытой поддержки связи между mandrel-billet-pipe.
+Заполняется по факту формирования множества кадров, передаваемого на вход алгоритмам распознавания. Метка времени содержится в имени объекта и соответсвует моменту, когда на кадре уже нет предыдущего объекта, но есть данный.
+
+Запрос добавления объекта определяется типом подсистемы, которая определена заранее (конфигурация, ключевые слова 'pipe', 'billet', 'mandrel' определяются типом подсистемы = параметр конструктора ObjectDescriptor(const std::string &name_, ObservableType type_, ...): name_ == objects.obj_generated_id; type_ == get_enum_value(object_types.name)
+
+INSERT INTO objects VALUES (DEFAULT, (SELECT object_types.id FROM object_types WHERE object_types.name = 'pipe'), '----', 'object_2021-08-03_18-21-01.435473');
+
+Возможны два варианта поведения: 1) объект добавляется в БД всегда, сначала с неопределенным идентификатором на изделии; затем update + timestamp момента распознавания номера как trigger на update
+2) объект добавляется по БД только по факту распознавания/не распознавания идентификатора на нём. В случае нераспознавания можно считать, что это не критичная ошибка (изменять или не изменять condition)
+
+ИМХО: С точки зрения конечного пользователя (пользователя приложения winnum), он в этот момент должен увидеть примерно следующее: 
+1) UUID='Soft': A1='object_2021-08-03_18-21-01.435473' - принят объект A1.1=0 - пока не распознан A1.2=0 - в обработке
+2) UUID='DefInd1/2/3': B1='8325' --- распознан, B1='----' --- не распознан (при желании: количество попыток, время окончания распознавания), В1.1='object_2021-08-03_18-21-01.435473' (дополнительно, для контроля, о каком идёт речь с меткой времени), B1.2=1/-1 (распознан, не распознан)
+Или B1=0 B1.1='8325' / B1=-1 B1.1='----' (мне кажется, что первый вариант информативнее, т.к. по умолчанию виден только верхний уровень)
+3) UUID='Soft': A1='object_2021-08-03_18-21-01.435473', A1.1=1 - успех, распознан или A1.1=-1 не распознан 
+//с этого момента сигналы только от DefInd, т.к. оператор теперь может соотнести изделие с тем, что про него пишут (до этого только сигналим, что наш софт заметил объект под камерами) A1.2=0 - определяем параметры (диаметр, длина...)
+
+Сигналы для winnum повесить на триггер new_obj/update_obj => NOTIFY в new_obj_event
+
+
+/* формат создание таблицы для Postgresql */
+CREATE TABLE mandrel_defect 
+( 
+(+) id                   SERIAL PRIMARY KEY,  //unique defect id in the database
+(+) mandrel_id           INTEGER NOT NULL,    //key (mandrels.id) from table 'mandrels'
+(+) defect_id            INTEGER NOT NULL,    //key (defects_dictionary.id) from table 'defects_dictionary' (predefined by classifator)
+(-) detected_timestamp   TIMESTAMP NOT NULL,  //not interesting, because we have position but timing from different time-sources may be not sync
+(+) length               DOUBLE PRECISION NOT NULL,
+(+) depth                DOUBLE PRECISION NOT NULL,
+(+) position             DOUBLE PRECISION NOT NULL, 
+ image_url            TEXT NOT NULL,
+//data fields below are from the table 'defects_dictionary', we can take it as .json from the fsdb and put as text (or as json)
+(+-) name                 TEXT NOT NULL,   
+(-) description_url TEXT NOT NULL,
+(+-) defect_type          INTEGER NOT NULL,  // can be string:    TEXT NOT NULL,
+(+-?) dimention          TEXT NOT NULL,   --- always mm (@Elena) => I think the place of it in the dictionary
+//think about 
+(+?) precision            DOUBLE PRECISION NOT NULL, //precision of finded defect and precision for this type of defects in dictionary
+(-?) size                 DOUBLE PRECISION NOT NULL, //think about size for dictionary as (size+-precision), we need to  use other words  for this aims
+ ); 
+ 
+//*** check
+CREATE TABLE mandrels 
+( 
+ //уникальный идентификатор объекта в БД
+ (+) id             SERIAL PRIMARY KEY,
+ //имелся ввиду идентификатор объекта в программной системе, в нашем случае это object_xxxx-xx-xx.xxxxxx
+ (+) tech_id        INTEGER NOT NULL,    ---> выделены в таблицу objects, т.к. эта информация есть независимо от типа объекта и корректности работы системы дефектоскопии, == objects.generated_id
+ //это идентификатор источника, для работы с объектом источников много и непонятно зачем он здесь нужен, выкидываем
+ (-) camera_id      INTEGER NOT NULL,   ---> НЕ НУЖНО
+ //когда рассматривался массив в качестве condition, то имелась ввиду степень критичности (критерии пока неизвестны)
+ (+) condition      BOOLEAN NOT NULL,       true (no defects) or false (at least one defect)
+ //распознанный алгоритмом номер на трубе, текст, а не число для универсальности (теоретически идентификатор изделия может содержать символы, но в нашем случае это номера)
+ (+) number         TEXT NOT NULL,   ---> это поле вынесено в таблицу objects вместе с tech_id, возможно, его можно и не в таблице объектов хранить, а уже по типам, обсуждаемо (в объектах, т.к. мне показалось так удобнее --- объект можно записать в БД независимо от того, определелили диаметры/дефекты или нет, на condition это значение не влияет)
+ //диаметр объекта, действительно характеристика, интересующая оператора
+ (+) diameter       DOUBLE PRECISION NOT NULL,  ок
+ //наверное, это время последнего обновления condition; если дефектов несколько, кажется, это поле предполагается обновлять каждый раз по триггеру новым временем, когда происходит запись в таблицу дефектов
+ (+) last_detection TIMESTAMP NOT NULL
+);
+
+test_db=> select * from mandrels;
+
+
+ in_timestamp == last_detection //надо не забыть обновить название поля
+
+ Запрос добавления в таблицу объектов (тип объекта знаем, надо просто получить его идентификатор):
+ 
+
+ Запрос добавления информации об объекте заданного типа (mandrels):
+
+CREATE TABLE 'mandrels_defects_dictionary' (по классификатору), вынесено описание, можно зачитывать в поле прямо json as text и возвращать его же. Файлы json с описаниями дефектов хранятся на диске, выгружаются пользователю winnum по ссылке (как и картинка, пока не реализовано). Эти файлы надо создать единожды и положить на диск. Таблица - справочник, не изменяется в процессе работы.
+К классификатору надо будет потом добавить поля - идентификатор и название документа (как он там идентифицируется на заводе).
+
+
+/*=================== pipe (труба)=================*/
+Полный дубль 'mandrels'/'mandrels_defects'/'mandrels_defects_dictionary' с другим названием, соответствующим набором ключей и view. Классификатор для труб отдельный от оправок. 
+
+//*** check
+CREATE TABLE pipes
+( 
+ id              SERIAL PRIMARY KEY,
+ id_num_in_day   INTEGER NOT NULL,
+ billet_id       INTEGER NOT NULL,
+ mandrel_id      INTEGER NOT NULL,
+ tech_id         INTEGER NOT NULL,
+ camera_id       INTEGER NOT NULL,
+ condition       BOOLEAN NOT NULL,
+ detected        TIMESTAMP NOT NULL,
+ detect_location INTEGER NOT NULL,
+);
+
+CREATE TABLE pipe_defects
+( 
+ id              SERIAL PRIMARY KEY,
+ pipe_id         INTEGER NOT NULL,
+ detected        TIMESTAMP NOT NULL,
+ length          DOUBLE PRECISION NOT NULL,
+ depth           DOUBLE PRECISION NOT NULL,
+ position        DOUBLE PRECISION NOT NULL,
+ image_url       TEXT NOT NULL,
+ name            TEXT NOT NULL,
+ description_url TEXT NOT NULL,
+ defect_type     INTEGER NOT NULL,  // can be string:    TEXT NOT NULL,
+ dimension       INTEGER NOT NULL,
+ precision       DOUBLE PRECISION NOT NULL,
+ description_id  INTEGER NOT NULL,
+ detect_location INTEGER NOT NULL,
+ );
+
+/*===================billets (гильзы, заготовки) =================*/
+Определяем только длину и диаметры. Дефекты определять не предполагается(?уточнить в документации на confluence).
+
+CREATE TABLE billets
+( 
+ (+)id              SERIAL PRIMARY KEY,
+ (?)description_id  INTEGER NOT NULL,  -- непонятно, что это такое
+//----------------------------------------------------
+//Заменяем на связку с объектом, у объекта считаем, что номер определился
+//Надо внимательнее почитать документацию и ответить на вопрос: как ОПЕРАТОР отличает одну гильзу от другой (детектим номер или нет)
+ bar_id          INTEGER NOT NULL, 
+ tech_id         INTEGER NOT NULL, 
+ camera_id       INTEGER NOT NULL,
+//-------------------
+(?) object_id    INTEGER (FOREIGN KEY TO objects)
+//----------------------------------------------------
+(+) condition       BOOLEAN NOT NULL,
+(+) detected        TIMESTAMP NOT NULL,   //last_detected для единнообразия, чтобы не путаться в названиях полей при запросах
+//может быть стоит подумать о том, чтобы диаметры назывались по-человечески какой есть какой, вопрос к Жене Викулову
+(+) diameter1       DOUBLE PRECISION NOT NULL,
+(+) diameter2       DOUBLE PRECISION NOT NULL,
+(+) diameter3       DOUBLE PRECISION NOT NULL,
+(+) length          DOUBLE PRECISION NOT NULL,
+(+) image_url       TEXT NOT NULL
+);
+
+На все таблицы сделаны view в пространстве io, доступном внешним сервисам. Их можно посмотреть через браузер (например, так http://79.173.96.138:5030/mandrels_with_defects). Хранимка с триггером пока только одна в служебных целях (на добавление объекта в БД автоматически следующим модулем после захвата). 
+

@@ -1,0 +1,162 @@
+{
+    "config_default": {
+        "node_0": {
+            "id": 0,
+            "name": "bin//block_1",
+            "next_id": 1,
+            "parameters": [
+                "par_0"
+            ],
+            "type": "FIRST"
+        },
+        "node_1": {
+            "id": 1,
+            "name": "bin//block_2",
+            "next_id": 2,
+            "parameters": [
+                "par_0",
+                "par_1"
+            ],
+            "type": "MIDDLE"
+        },
+        "node_2": {
+            "id": 2,
+            "name": "bin//block_3",
+            "next_id": 3,
+            "parameters": [
+                "par_0",
+                "par_1",
+                "par_2"
+            ],
+            "type": "MIDDLE"
+        },
+        "node_3": {
+            "id": 3,
+            "name": "bin//block_4",
+            "next_id": 4,
+            "parameters": [
+                "par_0",
+                "par_1",
+                "par_2",
+                "par_3"
+            ],
+            "type": "MIDDLE"
+        },
+        "node_4": {
+            "id": 4,
+            "name": "bin//block_5",
+            "next_id": -1,
+            "parameters": [
+                "par_0",
+                "par_1",
+                "par_2",
+                "par_3",
+                "par_4"
+            ],
+            "type": "LAST"
+        },
+        "object_name": "config_default",
+        "serialized_as": "pipeline_settings"
+    },
+    "config_demo": {
+        "node_0": {
+            "id": 0,
+            "name": "bin//block_1",
+            "next_id": 1,
+            "parameters": [
+                "par_0"
+            ],
+            "type": "FIRST"
+        },
+        "node_1": {
+            "id": 1,
+            "name": "bin//block_2",
+            "next_id": -1,
+            "parameters": [
+                "par_0",
+                "par_1"
+            ],
+            "type": "LAST"
+        },
+        "object_name": "config_demo",
+        "serialized_as": "pipeline_settings"
+    },
+    "fake_camera_settings": {
+        "address": "127.0.0.1",
+        "images_path": "../test/Data",
+        "object_name": "default",
+        "port": 4444,
+        "serialized_as": "fake_camera_settings"
+    },
+    "infos_0": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 87731519,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "lastModificationTime": {
+            "nsec": 87731519,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "object_name": "infos_0",
+        "serialized_as": "meta_info"
+    },
+    "infos_1": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 87746197,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "lastModificationTime": {
+            "nsec": 87746197,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "object_name": "infos_1",
+        "serialized_as": "meta_info"
+    },
+    "infos_2": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 87754216,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "lastModificationTime": {
+            "nsec": 87754216,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "object_name": "infos_2",
+        "serialized_as": "meta_info"
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 87754216,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "lastModificationTime": {
+            "nsec": 87754216,
+            "readable": "09/09/21 13:16:37.87",
+            "sec": 1631193397
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "BOOST_SEGMENT_NAME",
+        "command_queue_size": 20,
+        "minimal_boost_size": 2000000000,
+        "object_name": "default",
+        "port": 4444,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "SHMEM_DATA_NAME",
+        "shmem_data_size": 2000000000
+    }
+}

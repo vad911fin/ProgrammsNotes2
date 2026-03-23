@@ -1,0 +1,54 @@
+https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/108494870/O+WINNUM+c#%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%82--%D0%92%D0%B8%D0%BD%D0%BD%D1%83%D0%BC-:
+
+Мои вопросы:
+1. параметры подключения к Winnum, url, ip,  port, login, password.
+
+  "str_load" : {
+    "id": "F51",
+    "type": 9,
+    "value": "for_F51_4" } ,
+  "LOGIN":"skz",
+  "PASSWORD": "ghytdsh-!y",
+  "DEVICE": "online.winnum.io:",
+  "PORT": "81",
+  "Path": "/WinnumCloud/rest/auth/put/url/",
+  "login_url": "http://online.winnum.io:81/WinnumCloud/rest/auth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3",
+  "log_path": "./.log"}
+  
+
+2. Мы должны сначала прочитать данные с бд  
+   - номер записи в БД 
+   - номер записи с начала дня (каждый день стартует с 0) - надо рассчитать и хранить (static unsigned short - uint16_t) в своей памяти
+   
+   
+
+
+
+
+Слава Середкин
+- TMKDCL-295  Конвертер данных БД - Winnum   (есть пример, настройки брать с config.json  https://github.com/tmk-org/DCL_winnum_interface )
+
+- TMKDCL-314  Взаимодействие с Winnum
+
+
+- TMKDCL-296  Конвертер для системы "CVS - DefInd1"
+- TMKDCL-297  Конвертер для "CVS - DefInd2"
+- TMKDCL-298  конвертер для "CVS - DefInd3"
+- TMKDCL-319  Тесты конвертера данных БД - Winnum
+
+- TMKDCL-320  Тесты для системы "CVS - DefInd1"
+- TMKDCL-321  Тесты для конвертера данных для системы "CVS - DefInd2"
+- TMKDCL-322  тесты конвертера для системы "CVS - DefInd3"
+- TMKDCL-324  Отладка доступа к предоставленным web-страничкам
+
+
+
+// ----------------------------
+  http://online.winnum.io:
+  LOGIN:    skz
+  PASSWORD: ghytdsh-!y
+
+
+
+//  Проверка результата записи в Winnum
+http://online.winnum.io:81/WinnumCloud/views/query/list.jsp

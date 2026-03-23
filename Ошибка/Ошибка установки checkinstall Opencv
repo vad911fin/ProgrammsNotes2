@@ -1,0 +1,49 @@
+Some of the files created by the installation are inside the home directory: /home
+
+You probably don't want them to be included in the package.
+Do you want me to list them?  [n]: n
+Should I exclude them from the package? (Saying yes is a good idea)  [n]: y
+
+Copying files to the temporary directory...tar: .0: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+
+
+Selecting previously unselected package opencv-vad.
+(Reading database ... 262054 files and directories currently installed.)
+Preparing to unpack .../opencv-vad_4.7.0-1_amd64.deb ...
+Unpacking opencv-vad (4.7.0-1) ...
+dpkg: error processing archive /home/vadim/Archive/OpenCV/build_withCUDA_CUDNN_tesseract/opencv-vad_4.7.0-1_amd64.deb (--install):
+ unable to create '/proc/self/coredump_filter.dpkg-new' (while processing './proc/self/coredump_filter'): No such file or directory
+dpkg-deb: error: paste subprocess was killed by signal (Broken pipe)
+Errors were encountered while processing:
+ /home/vadim/Archive/OpenCV/build_withCUDA_CUDNN_tesseract/opencv-vad_4.7.0-1_amd64.deb
+/var/tmp/tmp.BqaHmAD2MC/dpkgi
+
+
+-- Problem:
+dpkg: error processing archive:
+ unable to create '/proc/self/coredump_filter.dpkg-new' (while processing './proc/self/coredump_filter'): No such file or directory
+
+
+ // -- Solve  - not work!!!
+ $ sudo apt clean
+ $ sudo apt update
+ $ sudo apt install --reinstall python-minimal python-lockfile
+ $ sudo apt -f install
+ 
+ // Solve2 :
+  sudo dpkg -P <program>
+  sudo dpkg -P opencv_4.7.0-1_amd64.deb
+  
+ // Solve3
+ mkdir /tmp
+ chmod 1777 /tmp
+ 
+ // --
+ reboot
+ 
+ dpkg unable to create '/proc/self/coredump_filter.dpkg-new' No such file or directory
+
+ 
+ 
+ 

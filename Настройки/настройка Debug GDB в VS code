@@ -1,0 +1,98 @@
+// настройка Debug GDB в VS code 
+
+содержание launch.json::
+
+
+// Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+
+            "name": "(gdb) Launch storage_server_create",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            //"program": "${workspaceFolder}/build/bin/storage_server_create",
+            "args": [],
+            "stopAtEntry": false,
+            //"cwd": "${fileDirname}",
+            "cwd": "${command:cmake.LaunchTargetDirectory}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+       
+    ]
+}
+
+
+
+// ввести в командную строку команду 
+--exec catch throw
+
+
+
+// второй вариант :
+
+{
+            "name": "(gdb) Запустить",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/dclcomponents/bin/tmk-server",
+            "args": ["4444"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build/dclcomponents/bin/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "additionalSOLibSearchPath": "${workspaceFolder}/libstorage/src;${workspaceFolder}/libdclalgo/src;${workspaceFolder}/libсapture/Lucid/src; ${workspaceFolder}/dclprocessor/src",
+            "symbolLoadInfo": {
+                "loadAll": true,
+                "exceptionList": ""
+            },
+            
+            "setupCommands": [
+                {
+                    "description": "Включить автоматическое форматирование для gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "set follow-fork-mode mode",
+                    "text": "set follow-fork-mode child",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "set detach-on-fork mode off",
+                    "text": "set detach-on-fork off",
+                    "ignoreFailures": true
+                }
+                
+                
+            ]
+        }
+        
+        
+"program": "${workspaceFolder}/build/dclcomponents/bin/tmk-server" - путь к исполняемому файлу,который будет запущен.
+
+“args“ -необходимые аргументы командной строки.
+
+“cwd“ -явное указание текущей директории. Полезно если у нас много shared library' ей.
+
+"environment" - тут перечисляем через запятую нужные нам переменные среды
+
+"additionalSOLibSearchPath"- очень полезная опция,которая позволяет явно прописать, откуда брать symbols. В случае когда у нас используется много библиотек,может быть ситуация,когда отладочные символы лежать в неизвестном месте. Эта опция позволяет явно указать место и соответсвенно решить подобного рода проблемы.
+
+“setupCommands” -так как отладка идет на самом деле через gdb ,то его тоже можно конфигурировать через команды ,явно перечисленные в “setupCommands”.
+
+Тут перечислены команды которые посзволюь отлаживать дочерние процессы так же как и родительские ,в одной отладочной сессии :
+        

@@ -1,0 +1,42 @@
+https://github.com/uclouvain/openjpeg
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/openjpeg/openjpeg/build/libopenjpeg-byvadim-v2-4-0_2.4.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libopenjpeg-byvadim-v2-4-0
+
+**********************************************************************
+
+
+
+//----------------------------------------------------------
+#или из пакета development files for OpenJPEG, a JPEG 2000 image library
+
+sudo apt install libopenjp2-7-dev
+
+
+
+//--- установить эти библиотеки в Ubuntu 22.04 ---
+sudo apt install libopenjp2-7
+JPEG 2000 image compression/decompression library
+sudo apt install libopenjp2-7-dev
+development files for OpenJPEG, a JPEG 2000 image library
+sudo apt install libopenjp2-tools
+command-line tools using the JPEG 2000 library
+sudo apt install libopenjp3d-tools
+command-line tools using the JPEG 2000 - 3D library
+sudo apt install libopenjp3d7
+JP3D (JPEG 2000 / Part 10) image compression/decompression library
+sudo apt install libopenjpip-dec-server
+tool to allow caching of JPEG 2000 files using JPIP protocol
+sudo apt install libopenjpip-server
+JPIP server for JPEG 2000 files
+sudo apt install libopenjpip-viewer
+JPEG 2000 java based viewer for advanced remote JPIP access
+sudo apt install libopenjpip7
+JPEG 2000 Interactive Protocol

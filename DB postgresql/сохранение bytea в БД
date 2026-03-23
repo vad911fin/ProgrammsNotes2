@@ -1,0 +1,34 @@
+Я придумал гибкое решение, использующее двоичные данные внутри std::string,
+
+Я предлагаю это новое решение, потому что текущие ответы устарели (2013), и я искал многостраничный запрос с использованием pqxx 5.0.1.
+
+С приведенным ниже решением у вас есть возможность использовать for loop добавить несколько двоичных данных в одном запросе вставки.
+
+CustomStruct data = .... ; // have some binary data
+
+// initialise connection and declare worker
+pqxx::connection conn = new pqxx::connection(...);
+pqxx::work w(conn);
+
+// prepare query
+string query += "INSERT INTO table (bytea_field) VALUES ("// convert your data in a binary string.
+pqxx::binarystring blob((void *)&(data), data.size());
+// avoid null character to bug your query string.
+query += "'"+w.esc_raw(blob.str())+"');";
+
+//execute query
+pqxx::result rows = w.exec(query);
+
+Когда мы хотим получить данные из базы данных, вы должны иметь область действия своего типа данных (CustomStruct например), и вы сможете преобразовать его обратно в двоичный формат по вашему выбору.
+
+// assuming worker and connection are declared and initialized.
+string query = "SELECT bytea_field FROM table;";
+pqxx::result rows = w.exec(query);
+for(pqxx::result::iterator col = rows.begin(); col != rows.end(); ++col)
+{
+pqxx::binarystring blob(col[0]);
+CustomStruct *data = (CustomStruct*) blob.data();
+...
+}
+
+Это было проверено с pqxx 5.0.1, c++11 а также postgresSQL 9.5.8

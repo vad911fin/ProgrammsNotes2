@@ -1,0 +1,12 @@
+Clang 14.0.0              C=/bin/clang-14  CXX=/bin/clang++-14
+Clang 15.0.7              C=/bin/clang-15  CXX=/bin/clang++-15
+Clang 16.0.6              C=/bin/clang-16  CXX=/bin/clang++-16
+Clang 17.0.2              C=/bin/clang     CXX=/bin/clang++
+Clang-cl 14.0.0           C=/bin/clang-cl-14  CXX=/bin/clang-cl-14
+Clang-cl 17.0.2           C=/bin/clang-cl     CXX=/bin/clang-cl
+
+
+GCC 10.5.0                C=/bin/gcc-10     CXX=/bin/g++-10
+GCC 11.4.0                C=/bin/gcc        CXX=/bin/g++
+GCC 12.3.0                C=/bin/gcc-12     CXX=/bin/g++-12
+GCC 9.5.0                 C=/bin/gcc-9      CXX=/bin/g++-9

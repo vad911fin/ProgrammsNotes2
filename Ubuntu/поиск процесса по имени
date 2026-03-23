@@ -1,0 +1,18 @@
+
+// --- поиск процесса по имени ---
+ps aux | grep -i datasender_to_Winnum_Postgresql
+
+ps aux | grep -i head-server
+
+
+ps aux | grep -i creatorResult3Types
+
+
+vadim      15441  0.0  0.1 1507960 62528 ?       Sl   08:44   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+vadim      17901  0.0  0.1 1507960 62128 ?       Sl   09:05   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+vadim      19655  0.0  0.1 1507960 62208 ?       Sl   09:15   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+
+
+// --- убить процесс по имени ---
+
+kill -9  15441

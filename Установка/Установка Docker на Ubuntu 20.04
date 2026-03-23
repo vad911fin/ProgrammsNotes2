@@ -1,0 +1,106 @@
+Установка Docker на Ubuntu 20.04 
+
+
+// 1. сначала удалим старые версии Docker
+sudo apt-get remove docker docker-engine docker.io containerd runc
+
+// 2. Установку произвожу с помощью скрипта
+ curl -fsSL https://get.docker.com -o get-docker.sh
+ sudo sh get-docker.sh
+ 
+ 
+// добавим моего пользоваеля в группу docker
+sudo usermod  -aG docker $USER
+
+// давай что нибудь запустим, перейдем поссылке
+
+https://hub.docker.com/r/docker/whalesay
+
+// копирую ссылку на запуск 
+docker run docker/whalesay cowsay boo
+
+// ===========  команды Docker ======================
+
+
+иногда перед командами надо вставить sudo
+
+// запуск образа с приложением и зависимостями
+docker run
+
+// команда запустит nginx из образа
+docker run nginx
+
+// список запущенных контейнеров
+docker ps
+
+
+// список всех запущенных контейнеров
+docker ps -a
+
+
+// остановить контейнер по имени или по containerID
+docker stop containerID
+
+docker stop name
+
+docker stop nginx
+
+
+// удалить контейнер nginx с диска 
+docker rm nginx
+
+// список образов
+docker images
+
+// удалить образ
+docker rmi
+
+// gпросто скачать образ и сохранить, не запуская образ
+docker pull
+
+// подключение к контейнеру alpine и запуск оболочки bash
+sudo docker run -it alpine  sh
+
+
+//запуск контейнера alpine  на 1000 секунд
+sudo docker run -d alpine sleep 1000
+
+// удалить все контейнеры 
+sudo docker rm $(docker ps -aq)
+
+
+// запустить контейнер в фоне
+sudo docker run -d nginx
+
+// посмотреть версию docker 
+
+sudo docker version
+
+// задаем имя контейнеру 
+docker run --name=нормальное_имя 
+docker run --name nginx -d nginx
+
+// параметры запуска docker run после символа : идет TAG версии здесь TAG = 5.0
+docker run redis:5.0  
+
+
+// маппинг внешней директории /opt/datadir/ с директорией /var/lib/mysql в контейнере  mysql , нужен параметр -v
+docker run -v /opt/datadir/:/var/lib/mysql mysql
+
+// посмотреть логи в контейнере
+docker logs 9446543345asdfser
+
+
+// запустить контейнер rotorocloud/simple-webapp-rockets с TAG v2
+// порт docker hosta 38123
+// порт контейнера 8080
+docker run -p 38123:8080 rotorocloud/simple-webapp-rockets:v2 
+
+
+
+
+
+
+
+
+

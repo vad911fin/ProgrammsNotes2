@@ -1,0 +1,15 @@
+// установка 
+sudo apt-get install libomp-dev
+
+//-------------------------------------------------------
+
+Setting up OpenMP on Ubuntu / Linux
+I am not entirely sure how this works on other platforms. It is near-impossible on Mac, there are some weird setup instructions for Windows, but on Linux and Ubuntu it is really easy.
+Run sudo apt-get install libomp-dev in your Terminal.
+Create a C++ Project , and title it HelloOpenMP .
+Select your project, and go to the Properties dialog.
+Go to C/C++ Build -> Settings .
+Select GCC C++ Compiler / Miscellaneous .
+In the Other flags input, add on -fopenmp .
+Select GCC C++ Linker / Libraries .
+In the Libraries (-l) field, click the add button and type in gomp.

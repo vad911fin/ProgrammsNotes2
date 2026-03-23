@@ -1,0 +1,473 @@
+// WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager.
+// It is recommended to use a virtual  
+// environment instead: https://pip.pypa.io/warnings/venv
+
+
+Getting started with TorchEdit on GitHub
+Installing Torch
+
+https://pytorch.org/get-started/locally/       // --- for C++
+https://pytorch.org/cppdocs/installing.html
+http://torch.ch/docs/getting-started.html
+https://dev.to/evanilukhin/guide-to-install-pytorch-with-cuda-on-ubuntu-18-04-5217
+https://giters.com/pytorch/pytorch/issues/71360  !!! <- possible silution
+// -- возможно поможет :  https://kezunlin.me/post/54e7a3d8/
+
+
+// --------------------------------------------------------------------
+// --- Короткая актуальная инструкция установки Torch  из исходников --
+// --------------------------------------------------------------------
+
+будем компилировать ветку библиотеки torch:      ver 1.13.1  (версию возьмем последнюю из git tag)
+
+Исходные данные системы:
+ОС        : Ubuntu 22.04
+Компилятор: gcc 11.3.0
+cuda :      cuda_11.7
+cuDNN:      cuDNN_8.77
+
+
+git clone https://github.com/pytorch/pytorch
+cd pytorch
+
+git checkout v1.13.1  # -- перейдем на готовую версию
+
+# if you are updating an existing checkout
+git submodule sync
+git submodule update --init --recursive
+
+mkdir build
+cd build
+cmake-gui ..
+
+
+// --  Не потребовалось вводить !!--
+// --  не установил в CMake-GUI:
+// --  CMAKE_CUDA_ARCHITECTURES              61 70 75 80 86
+
+/usr/lib/x86_64-linux-gnu/mpich/include
+/usr/lib/x86_64-linux-gnu/openmpi/include;/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi;
+
+
+// -- У меня Cmake не находил include от MKL, пришлось указать 
+// -- CMake Warning at cmake/Modules/FindMKL.cmake:411 (MESSAGE):
+// -- Error   MKL libraries files are found, but MKL header files are not
+   
+   установил в CMake-GUI  свойство MKL_INCLUDE_DIR со значением:    /usr/include/mkl
+   
+   
+   
+// --  BUILD_PYTHON OFF       -- не устанавливал
+// --  установил в CMake-GUI  свойство BUILD_PYTHON OFF 
+   
+// -- если не находит библиотеки Python, то надо задать путь до этих библиотек (модулей)   
+для того чтобы посмотреть путь до библиотек запускаем python
+>> import sys
+>> sys.path
+['', '/usr/lib/python310.zip', '/usr/lib/python3.10', '/usr/lib/python3.10/lib-dynload', '/home/vadim/.local/lib/python3.10/site-packages', '/usr/local/lib/python3.10/dist-packages', '/usr/lib/python3/dist-packages']
+
+PYTHON_LIBRARY   установил путь к библиотекам :     /lib/python3/dist-packages
+                     может нужно было установить    /home/vadim/.local/lib/python3.10/site-packages
+  
+// -- в CMake-GUI
+нажал         Configure
+затем нажал   Generate
+
+// в папке build набрал команду: 
+ make -j7
+ sudo checkinstall  # <- сделал и установил библиотеку
+ 
+
+
+
+
+// --- не нашел headers для библиотеки MKL,  fatal error: mkl_blas.h: No such file or directory  #include <mkl_blas.h>
+export PATH=$PATH:/usr/include/mkl
+
+// закрепим путь к headerам: 
+// откроем файл bashrc   
+  sudo gedit ~/.bashrc   
+// внесем в него строчки:
+export PATH=$PATH:/usr/include/mkl
+export MKL_INCLUDE_DIRS=/usr/include/mkl  
+export MKLROOT=/usr/include/mkl
+
+# -- если не может найти [build] sh: 1: cicc: not found
+export PATH=$PATH:/usr/local/cuda-11/nvvm
+export PATH=$PATH:/usr/local/cuda-11/nvvm/bin
+# -- ptxas: not found
+export PATH=$PATH:/usr/local/cuda-11.7/bin
+export PATH=$PATH:/usr/local/cuda-11.7
+# fatal error: crt/host_runtime.h: No such file or directory
+# export PATH=$PATH:/usr/local/cuda-11.7/targets/x86_64-linux/include/    # не помогает вместо этого лучше определить CPLUS_INCLUDE_PATH
+export  CPLUS_INCLUDE_PATH=/usr/local/cuda-11.7/targets/x86_64-linux/include/
+
+
+
+ -- Ошибка --
+ Installing with make install...
+
+========================= Installation results ===========================
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/CMakeDependentOption.cmake:84 (message):
+  Policy CMP0127 is not set: cmake_dependent_option() supports full Condition
+  Syntax.  Run "cmake --help-policy CMP0127" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:256 (cmake_dependent_option)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/CMakeDependentOption.cmake:84 (message):
+  Policy CMP0127 is not set: cmake_dependent_option() supports full Condition
+  Syntax.  Run "cmake --help-policy CMP0127" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:287 (cmake_dependent_option)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Could not find ccache. Consider installing ccache to speed up compilation.
+-- std::exception_ptr is supported.
+-- Current compiler supports avx2 extension. Will build perfkernels.
+-- Current compiler supports avx512f extension. Will build fbgemm.
+-- Found CUDA: /usr/local/cuda (found version "11.7") 
+-- Caffe2: CUDA detected: 11.7
+-- Caffe2: CUDA nvcc is: /usr/local/cuda/bin/nvcc
+-- Caffe2: CUDA toolkit directory: /usr/local/cuda
+-- Caffe2: Header version is: 11.7
+-- Found cuDNN: v8.7.0  (include: /usr/include, library: /usr/lib/x86_64-linux-gnu/libcudnn.so)
+-- /usr/local/cuda/lib64/libnvrtc.so shorthash is d833c4f3
+-- Automatic GPU detection failed. Building for common architectures.
+-- Autodetected CUDA architecture(s): 3.5;5.0;5.2;6.0;6.1;7.0;7.5;8.0;8.6;8.6+PTX
+-- Added CUDA NVCC flags for: -gencode;arch=compute_35,code=sm_35;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_52,code=sm_52;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_86,code=compute_86
+-- Building using own protobuf under third_party per request.
+-- Use custom protobuf build.
+-- 
+-- 3.13.0.0
+-- Caffe2 protobuf include directory: $<BUILD_INTERFACE:/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/protobuf/src>$<INSTALL_INTERFACE:include>
+-- Trying to find preferred BLAS backend of choice: MKL
+-- MKL_THREADING = OMP
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  cmake/Modules/FindMKL.cmake:233 (FIND_PACKAGE)
+  cmake/Modules/FindMKL.cmake:328 (CHECK_ALL_LIBRARIES)
+  cmake/Dependencies.cmake:206 (find_package)
+  CMakeLists.txt:722 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  cmake/Modules/FindMKL.cmake:233 (FIND_PACKAGE)
+  cmake/Modules/FindMKL.cmake:328 (CHECK_ALL_LIBRARIES)
+  cmake/Dependencies.cmake:206 (find_package)
+  CMakeLists.txt:722 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- MKL libraries: /usr/lib/x86_64-linux-gnu/libmkl_intel_lp64.so;/usr/lib/x86_64-linux-gnu/libmkl_gnu_thread.so;/usr/lib/x86_64-linux-gnu/libmkl_core.so;-fopenmp;/usr/lib/x86_64-linux-gnu/libpthread.a;/usr/lib/x86_64-linux-gnu/libm.so;/usr/lib/x86_64-linux-gnu/libdl.a
+-- MKL include directory: /usr/include/mkl
+-- MKL OpenMP type: GNU
+-- MKL OpenMP library: -fopenmp
+-- Brace yourself, we are building NNPACK
+-- NNPACK backend is x86-64
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/fbgemm/CMakeLists.txt:85 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found OpenMP_C: -fopenmp  
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/fbgemm/CMakeLists.txt:85 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found OpenMP_CXX: -fopenmp  
+-- Found OpenMP: TRUE   
+CMake Warning at third_party/fbgemm/CMakeLists.txt:87 (message):
+  OpenMP found! OpenMP_C_INCLUDE_DIRS =
+
+
+CMake Warning at third_party/fbgemm/CMakeLists.txt:186 (message):
+  ==========
+
+
+CMake Warning at third_party/fbgemm/CMakeLists.txt:187 (message):
+  CMAKE_BUILD_TYPE = Release
+
+
+CMake Warning at third_party/fbgemm/CMakeLists.txt:188 (message):
+  CMAKE_CXX_FLAGS_DEBUG is -g
+
+
+CMake Warning at third_party/fbgemm/CMakeLists.txt:189 (message):
+  CMAKE_CXX_FLAGS_RELEASE is -O3 -DNDEBUG
+
+
+CMake Warning at third_party/fbgemm/CMakeLists.txt:190 (message):
+  ==========
+
+
+** AsmJit Summary **
+   ASMJIT_DIR=/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/fbgemm/third_party/asmjit
+   ASMJIT_TEST=OFF
+   ASMJIT_TARGET_TYPE=STATIC
+   ASMJIT_DEPS=pthread;rt
+   ASMJIT_LIBS=asmjit;pthread;rt
+   ASMJIT_CFLAGS=-DASMJIT_STATIC
+   ASMJIT_PRIVATE_CFLAGS=-Wall;-Wextra;-Wconversion;-fno-math-errno;-fno-threadsafe-statics;-fno-semantic-interposition;-DASMJIT_STATIC
+   ASMJIT_PRIVATE_CFLAGS_DBG=
+   ASMJIT_PRIVATE_CFLAGS_REL=-O2;-fmerge-all-constants;-fno-enforce-eh-specs
+-- Using third party subdirectory Eigen.
+-- Using third_party/pybind11.
+-- pybind11 include dirs: /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/cmake/../third_party/pybind11/include
+-- Adding OpenMP CXX_FLAGS: -fopenmp
+-- Will link against OpenMP libraries: /usr/lib/gcc/x86_64-linux-gnu/11/libgomp.so;/usr/lib/x86_64-linux-gnu/libpthread.a
+-- Automatic GPU detection failed. Building for common architectures.
+-- Autodetected CUDA architecture(s): 3.5;5.0;5.2;6.0;6.1;7.0;7.5;8.0;8.6;8.6+PTX
+CMake Warning at cmake/External/nccl.cmake:68 (message):
+  Enabling NCCL library slimming
+Call Stack (most recent call first):
+  cmake/Dependencies.cmake:1366 (include)
+  CMakeLists.txt:722 (include)
+
+
+-- Converting CMAKE_CUDA_FLAGS to CUDA_NVCC_FLAGS:
+    CUDA_NVCC_FLAGS                = -Xfatbin;-compress-all;-DONNX_NAMESPACE=onnx_torch;-gencode;arch=compute_35,code=sm_35;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_52,code=sm_52;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_86,code=compute_86;-Xcudafe;--diag_suppress=cc_clobber_ignored,--diag_suppress=integer_sign_change,--diag_suppress=useless_using_declaration,--diag_suppress=set_but_not_used,--diag_suppress=field_without_dll_interface,--diag_suppress=base_class_has_different_dll_interface,--diag_suppress=dll_interface_conflict_none_assumed,--diag_suppress=dll_interface_conflict_dllexport_assumed,--diag_suppress=implicit_return_from_non_void_function,--diag_suppress=unsigned_compare_with_zero,--diag_suppress=declared_but_not_referenced,--diag_suppress=bad_friend_decl;--expt-relaxed-constexpr;--expt-extended-lambda
+    CUDA_NVCC_FLAGS_DEBUG          = -g;-g;-lineinfo;--source-in-ptx
+    CUDA_NVCC_FLAGS_RELEASE        = -O3;-DNDEBUG
+    CUDA_NVCC_FLAGS_RELWITHDEBINFO = -O2;-g;-DNDEBUG;-g;-lineinfo;--source-in-ptx
+    CUDA_NVCC_FLAGS_MINSIZEREL     = -O1;-DNDEBUG
+-- summary of build options:
+    Install prefix:  /usr/local
+    Target system:   Linux
+    Compiler:
+      C compiler:    /usr/bin/cc
+      CFLAGS:          -fopenmp
+
+-- Converting CMAKE_CUDA_FLAGS to CUDA_NVCC_FLAGS:
+    CUDA_NVCC_FLAGS                = -Xfatbin;-compress-all;-DONNX_NAMESPACE=onnx_torch;-gencode;arch=compute_35,code=sm_35;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_52,code=sm_52;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_86,code=compute_86;-Xcudafe;--diag_suppress=cc_clobber_ignored,--diag_suppress=integer_sign_change,--diag_suppress=useless_using_declaration,--diag_suppress=set_but_not_used,--diag_suppress=field_without_dll_interface,--diag_suppress=base_class_has_different_dll_interface,--diag_suppress=dll_interface_conflict_none_assumed,--diag_suppress=dll_interface_conflict_dllexport_assumed,--diag_suppress=implicit_return_from_non_void_function,--diag_suppress=unsigned_compare_with_zero,--diag_suppress=declared_but_not_referenced,--diag_suppress=bad_friend_decl;--expt-relaxed-constexpr;--expt-extended-lambda
+    CUDA_NVCC_FLAGS_DEBUG          = -g;-g;-lineinfo;--source-in-ptx
+    CUDA_NVCC_FLAGS_RELEASE        = -O3;-DNDEBUG
+    CUDA_NVCC_FLAGS_RELWITHDEBINFO = -O2;-g;-DNDEBUG;-g;-lineinfo;--source-in-ptx
+    CUDA_NVCC_FLAGS_MINSIZEREL     = -O1;-DNDEBUG
+-- Gloo build as SHARED library
+-- Found CUDA: /usr/local/cuda (found suitable version "11.7", minimum required is "7.0") 
+-- CUDA detected: 11.7
+-- Could NOT find PythonLibs (missing: PYTHON_LIBRARIES PYTHON_INCLUDE_DIRS) 
+Generated: /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/build/third_party/onnx/onnx/onnx_onnx_torch-ml.proto
+Generated: /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/build/third_party/onnx/onnx/onnx-operators_onnx_torch-ml.proto
+Generated: /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/build/third_party/onnx/onnx/onnx-data_onnx_torch.proto
+-- 
+-- ******** Summary ********
+--   CMake version             : 3.22.1
+--   CMake command             : /usr/bin/cmake
+--   System                    : Linux
+--   C++ compiler              : /usr/bin/c++
+--   C++ compiler version      : 11.3.0
+--   CXX flags                 :  -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -Wnon-virtual-dtor
+--   Build type                : Release
+--   Compile definitions       : ONNX_ML=1;ONNXIFI_ENABLE_EXT=1;__STDC_FORMAT_MACROS
+--   CMAKE_PREFIX_PATH         : /usr/local/cuda
+--   CMAKE_INSTALL_PREFIX      : /usr/local
+--   CMAKE_MODULE_PATH         : /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/cmake/Modules;/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/cmake/public/../Modules_CUDA_fix
+-- 
+--   ONNX version              : 1.12.0
+--   ONNX NAMESPACE            : onnx_torch
+--   ONNX_USE_LITE_PROTO       : OFF
+--   USE_PROTOBUF_SHARED_LIBS  : OFF
+--   Protobuf_USE_STATIC_LIBS  : ON
+--   ONNX_DISABLE_EXCEPTIONS   : OFF
+--   ONNX_WERROR               : OFF
+--   ONNX_BUILD_TESTS          : OFF
+--   ONNX_BUILD_BENCHMARKS     : OFF
+--   ONNXIFI_DUMMY_BACKEND     : OFF
+--   ONNXIFI_ENABLE_EXT        : OFF
+-- 
+--   Protobuf compiler         : 
+--   Protobuf includes         : 
+--   Protobuf libraries        : 
+--   BUILD_ONNX_PYTHON         : OFF
+-- 
+-- ******** Summary ********
+--   CMake version         : 3.22.1
+--   CMake command         : /usr/bin/cmake
+--   System                : Linux
+--   C++ compiler          : /usr/bin/c++
+--   C++ compiler version  : 11.3.0
+--   CXX flags             :  -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -Wnon-virtual-dtor
+--   Build type            : Release
+--   Compile definitions   : ONNX_ML=1;ONNXIFI_ENABLE_EXT=1
+--   CMAKE_PREFIX_PATH     : /usr/local/cuda
+--   CMAKE_INSTALL_PREFIX  : /usr/local
+--   CMAKE_MODULE_PATH     : /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/cmake/Modules;/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/cmake/public/../Modules_CUDA_fix
+-- 
+--   ONNX version          : 1.4.1
+--   ONNX NAMESPACE        : onnx_torch
+--   ONNX_BUILD_TESTS      : OFF
+--   ONNX_BUILD_BENCHMARKS : OFF
+--   ONNX_USE_LITE_PROTO   : OFF
+--   ONNXIFI_DUMMY_BACKEND : OFF
+-- 
+--   Protobuf compiler     : 
+--   Protobuf includes     : 
+--   Protobuf libraries    : 
+--   BUILD_ONNX_PYTHON     : OFF
+-- Found CUDA with FP16 support, compiling with torch.cuda.HalfTensor
+-- Adding -DNDEBUG to compile flags
+-- MAGMA not found. Compiling without MAGMA support
+-- Could not find hardware support for NEON on this machine.
+-- No OMAP3 processor on this machine.
+-- No OMAP4 processor on this machine.
+-- Found a library with LAPACK API (mkl).
+disabling ROCM because NOT USE_ROCM is set
+-- MIOpen not found. Compiling without MIOpen support
+-- Will build oneDNN Graph
+-- MKLDNN_CPU_RUNTIME = OMP
+-- cmake version: 3.22.1
+CMake Deprecation Warning at third_party/ideep/mkl-dnn/CMakeLists.txt:36 (cmake_policy):
+  The OLD behavior for policy CMP0025 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+
+
+-- DNNL_TARGET_ARCH: X64
+-- DNNL_LIBRARY_NAME: dnnl
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/third_party/oneDNN/cmake/OpenMP.cmake:69 (find_package)
+  third_party/ideep/mkl-dnn/third_party/oneDNN/CMakeLists.txt:117 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/third_party/oneDNN/cmake/OpenMP.cmake:69 (find_package)
+  third_party/ideep/mkl-dnn/third_party/oneDNN/CMakeLists.txt:117 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Could NOT find Doxyrest (missing: DOXYREST_EXECUTABLE) 
+-- Found PythonInterp: /usr/bin/python (found suitable version "3.10.6", minimum required is "2.7") 
+-- Could NOT find Sphinx (missing: SPHINX_EXECUTABLE) 
+-- Enabled workload: TRAINING
+-- Enabled primitives: ALL
+-- Enabled primitive CPU ISA: ALL
+-- Enabled primitive GPU ISA: ALL
+-- Primitive cache is enabled
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/cmake/OpenMP.cmake:62 (find_package)
+  third_party/ideep/mkl-dnn/CMakeLists.txt:179 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:576 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/cmake/OpenMP.cmake:62 (find_package)
+  third_party/ideep/mkl-dnn/CMakeLists.txt:179 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- DNNL_GRAPH_BUILD_FOR_CI is set to be OFF
+-- Compiling oneDNN Graph with CPU runtime OMP support
+-- Graph compiler backend is disabled.
+-- Set version definitions to /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/ideep/mkl-dnn/src/utils/verbose.cpp
+-- Compiled partition cache is enabled
+-- Found MKL-DNN: TRUE
+-- Version: 7.0.3
+-- Build type: Release
+-- CXX_STANDARD: 14
+-- Required features: cxx_variadic_templates
+-- Using Kineto with CUPTI support
+-- Configuring Kineto dependency:
+--   KINETO_SOURCE_DIR = /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/kineto/libkineto
+--   KINETO_BUILD_TESTS = OFF
+--   KINETO_LIBRARY_TYPE = static
+--   CUDA_SOURCE_DIR = /usr/local/cuda
+--   CUDA_INCLUDE_DIRS = /usr/local/cuda/include
+--   CUPTI_INCLUDE_DIR = /usr/local/cuda/include
+--   CUDA_cupti_LIBRARY = /usr/local/cuda/lib64/libcupti.so
+-- Found CUPTI
+-- Found PythonInterp: /usr/bin/python (found version "3.10.6") 
+INFO ROCM_SOURCE_DIR = 
+-- Kineto: FMT_SOURCE_DIR = /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/fmt
+-- Kineto: FMT_INCLUDE_DIR = /media/vadim/data/3rdParty_II/Tourch_Work/pytorch/third_party/fmt/include
+INFO CUPTI_INCLUDE_DIR = /usr/local/cuda/include
+INFO ROCTRACER_INCLUDE_DIR = /include/roctracer
+-- Configured Kineto
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/CMakeDependentOption.cmake:84 (message):
+  Policy CMP0127 is not set: cmake_dependent_option() supports full Condition
+  Syntax.  Run "cmake --help-policy CMP0127" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:725 (cmake_dependent_option)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- GCC 11.3.0: Adding gcc and gcc_s libs to link line
+-- don't use NUMA
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/torchgen/gen.py", line 11, in <module>
+    from typing_extensions import Literal
+ModuleNotFoundError: No module named 'typing_extensions'
+CMake Error at cmake/Codegen.cmake:197 (message):
+  Failed to get generated_headers list
+Call Stack (most recent call first):
+  caffe2/CMakeLists.txt:2 (include)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/build/CMakeFiles/CMakeOutput.log".
+See also "/media/vadim/data/3rdParty_II/Tourch_Work/pytorch/build/CMakeFiles/CMakeError.log".
+make: *** [Makefile:2648: cmake_check_build_system] Error 1
+
+****  Installation failed. Aborting package creation.
+
+Restoring overwritten files from backup... FAILED!
+
+Cleaning up...OK
+
+Bye.
+
+
+

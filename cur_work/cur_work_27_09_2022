@@ -1,0 +1,45 @@
+cur_work_27_09_2022
+
+//---- ---
+План работ на спринт: 26/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+
+
+//------------------------------------------------------------------------------------------------------------------------
+
+
+
+class IRemoteChannelManager 
+{
+    virtual RegisterChannelResult registerChannel(std::string name, pid_t pid, bool reallocate, std::string &out_segment_name) = 0;
+    virtual UnregisterChannelResult unregisterChannel(std::string name, pid_t pid, bool force) = 0; 
+}
+
+
+
+RemoteChannelManagerImpl
+
+
+
+DECLARE_COCLASS(RemoteChannelManagerImpl,tmk::remoting::IRemoteChannelManager)
+{
+public:
+    RegisterChannelResult registerChannel(std::string name, pid_t pid, bool reallocate, std::string &out_segment_name) override;
+    UnregisterChannelResult unregisterChannel(std::string name, pid_t pid, bool force) override;
+private:
+    
+};

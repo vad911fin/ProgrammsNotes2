@@ -1,0 +1,110 @@
+--- https://www.programmersought.com/article/78753664196/ ---
+
+
+//--- посмотреть шаренную память ---
+ipcs -m
+ipcs -p Выводить идентификатор процесса в режиме ipc
+ipcs -c Создатель / владелец вывода метода ipc
+
+
+ipcs -a | grep `whoami`
+ipcs | nawk -v u=`whoami` '/Shared/,/^$/{ if($6==0&&$3==u) print "ipcrm shm",$2,";"}/Semaphore/,/^$/{ if($3==u) print "ipcrm sem",$2,";"}' | /bin/sh
+
+
+//---  в каком процессе были созданы общие объекты, звоните
+ls -l /dev/shm
+
+//--- удалить шаренную память ---
+ipcrm
+
+//--- delete a shared memory segment by ID:
+ipcrm --shmem-id {{shmem_id}}
+ 
+-m, --shmem-id <id>        remove shared memory segment by id
+ -M, --shmem-key <key>      remove shared memory segment by key
+ -q, --queue-id <id>        remove message queue by id
+ -Q, --queue-key <key>      remove message queue by key
+ -s, --semaphore-id <id>    remove semaphore by id
+ -S, --semaphore-key <key>  remove semaphore by key
+ -a, --all[=shm|msg|sem]    remove all (in the specified category)
+ -v, --verbose              explain what is being done
+
+ -h, --help                 display this help
+ -V, --version              display version
+
+
+
+ipcrm -m 18602
+
+
+ipcrm --shmem-id 32779
+
+
+ipcrm -M $id;
+ipcrm -M 0x0000162e
+
+
+ipcrm --all=msg
+ipcrm -Q 0x00000000
+
+//------------------------------
+// --- посмотрим все шаренные сегменты ---
+ipcs -m 
+
+
+------ Shared Memory Segments --------
+key        shmid      owner      perms      bytes      nattch     status      
+0x001077f5 0          postgres   600        56         10                      
+0x00000000 7          vadim      600        524288     2          dest         
+0x00000000 32779      vadim      600        4194304    2          dest         
+0x00000000 14         vadim      600        524288     2          dest         
+0x00000000 16         vadim      600        524288     2          dest         
+0x00000000 19         vadim      600        524288     2          dest         
+0x00000000 22         vadim      600        524288     2          dest         
+0x00000000 24         vadim      600        524288     2          dest         
+0x00000000 30         vadim      600        8388608    2          dest         
+0x00000000 65568      vadim      600        16777216   2          dest         
+0x00000000 32801      vadim      600        33554432   2          dest         
+0x00000000 32804      vadim      600        524288     2          dest         
+0x00000000 47         vadim      600        524288     2          dest         
+0x00000000 50         vadim      600        524288     2          dest         
+0x00000000 53         vadim      600        524288     2          dest         
+0x00000000 32830      vadim      600        4194304    2          dest    
+
+
+nattch - показывает сколько приложений подключено к этому сегменту
+
+ipcs -mp
+
+
+
+// --- поиск процесса по имени ---
+ps aux | grep -i datasender_to_Winnum_Postgresql
+ps aux | grep -i head-server
+ps aux | grep -i creatorResult3Types
+
+
+ps aux | grep -i server_ImageCapture
+ps aux | grep -i client_FakeCamera
+ps aux | grep -i saver_RawDataToSQLite_multiThread
+
+
+
+
+vadim      15441  0.0  0.1 1507960 62528 ?       Sl   08:44   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+vadim      17901  0.0  0.1 1507960 62128 ?       Sl   09:05   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+vadim      19655  0.0  0.1 1507960 62208 ?       Sl   09:15   0:01 //home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql
+
+
+// --- убить процесс по имени ---
+killall -s 9 server_ImageCapture
+killall -s 9 client_FakeCamera
+killall -s 9 saver_RawDataToSQLite_multiThread
+
+kill -9  15441
+
+
+// -- убить приложение которое использует hsared memory ---
+kill -15 <pid>
+
+

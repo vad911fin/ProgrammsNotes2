@@ -1,0 +1,13 @@
+
+// посмотреть установдленные библиотеки 
+dpkg -l |grep 'ii  lib'
+
+
+// удалить установленную библиотеку  libfmt-vadim
+apt-get --purge remove libfmt-vadim
+
+
+// удалить библиотеку libfmt-v801-vadim
+for remove 
+dpkg -r libfmt-v801-vadim
+

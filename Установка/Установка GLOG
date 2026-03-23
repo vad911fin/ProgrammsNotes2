@@ -1,0 +1,52 @@
+https://github.com/google/glog
+
+
+cmake ..
+make -j8
+sudo checkinstall
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/glog/build/libglog-byvadim_0.5.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libglog-byvadim
+
+**********************************************************************
+
+
+//-----------------------------------------------------------------------
+
+
+sudo apt install libgoogle-glog-dev 
+sudo apt-get install libgflags-dev
+sudo apt install libgoogle-glog-dev
+sudo apt-get install protobuf-compiler libprotobuf-dev
+
+
+
+
+u would have to script this to 
+sudo apt install libgoogle-glog-dev
+
+
+
+
+for remove 
+dpkg -r libgoogle-glog-dev
+
+
+//------- Установка с репозитория ---
+sudo apt install libgoogle-glog-dev
+sudo apt install libgoogle-glog0v5
+
+
+//--- Удаление установленные с репозитория ---
+sudo dpkg -r libgoogle-glog-dev
+sudo dpkg -r libgoogle-glog0v5
+
+ dpkg -r glog

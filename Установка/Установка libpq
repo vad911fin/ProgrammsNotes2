@@ -1,0 +1,4 @@
+
+Установка libpq для Postgresql
+
+apt-get install libpq-dev postgresql-server-dev-all

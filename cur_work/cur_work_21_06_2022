@@ -1,0 +1,86 @@
+Result_mandrel&  object_res = static_cast<Result_mandrel&>(ref_object_res);
+
+
+
+
+Cделай, пожалуйста, у себя на этой базе (именно на той, в которую пишет)
+1) pg_dumpall -g -U postgres -h localhost -p 5432 > scripts/globals.sql
+2) pg_dump -h localhost -p 5432 -U postgres -F p -d Имя_базы -f scripts/Имя_базы.sql
+
+
+
+
+pg_dump -h localhost -p 5432 -U vadim -F p -d tmk_local -f scripts/tmk_local.sql
+
+
+
+tmk_local
+
+vadim
+
+pg_dumpall -g -U vadim -h localhost -p 5432 > scripts/globals.sql
+//---------------------------------------
+
+
+TMKDCL-676 code review    8b8268b63a44019d4cdbeb927d2223809c504b88
+
+./storage_createStructResult
+./storage_client_saveToDB --DB       --nameRB=ringbuffer_result  --nameSegment=segment_result  --config=config.json
+
+
+v2/feature/TMKDCL-707_add_array_Deffects_in_structResult   Commit: 4969880cbe2845010d565ecc12fdc90b93185077  TMKDCL-707 writerDB for mandrel write (Result_base& obj) запись в БД тоже работает(но не работает запись в Winnum)
+
+
+//----------------------
+
+CONSOLE("We work in writerWinnum for billet");
+TRACE_N_CONSOLE(WARNING, "curl_easy_perform() failed: %s", curl_easy_strerror(res)");
+
+TRACE_N_CONSOLE(WARNING," [WriterDB_billet] something wrong in func: %s", __PRETTY_FUNCTION__);
+
+TRACE_N_CONSOLE(WARNING, "CURL not initialized! in func: %s", __PRETTY_FUNCTION__);
+
+CONSOLE("curl_multy_poll() failed, code: %d", (static_cast<int>(mc)));
+
+CONSOLE("package for Winnum: %s", result_data_string); // url to winnum
+
+
+
+TRACE_N_CONSOLE(WARNING," [WriterWinnum_billet] something wrong in func: %s", __PRETTY_FUNCTION__);
+
+
+        CONSOLE("Winnum_URL: %s", str_winnum_url);                                // url to winnum
+        // CONSOLE("WinnumConectionString: %s", result_data_string);              // Debug string
+        CONSOLE("all data was show");                                             // we made flush for string
+        // CONSOLE("Test string for check GET: %s", test_data_string);            // Debug test string // res should return: OK,GET,query_string par_1=foo&par_2=bar
+        
+        
+        
+        
+        
+        
+        CONSOLE("package for Winnum: %s", result_data_string);
+        
+        
+        CONSOLE("curl get response after operation : %s", responseString);
+        
+        
+        
+        
+//-------------------------------
+
+
+Result_mandrel&  object_res = static_cast<Result_mandrel&>(ref_object_res);        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+

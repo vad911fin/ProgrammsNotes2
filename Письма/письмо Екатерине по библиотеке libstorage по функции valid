@@ -1,0 +1,31 @@
+Доброе утро, Катя! У меня не проходит один тест в libStorage, функция valid(). Если создать объект ObjDescriptor_temp в разделяемой памяти,  а затем тут же удалить его, то функция valid() все равно выдает, что объект существует. В функции проверка существование проверяется существование указателя на *pObj!= nullptr. Видимо не происходит при удалении объекта установка этого указателя pObj = nullptr.
+
+если изменить немного код
+в файле: ObjectRef.h ввести функцию 
+
+ void reset() {pObj = nullptr;}
+
+и в файле Ipc.h 
+
+изменить заголовк функции:
+
+template <typename T>
+static void destroyShared(managed_shared_memory &segment,
+                          storage::ObjectRef<T> obj) {...}
+
+на 
+
+template <typename T>
+static void destroyShared(managed_shared_memory &segment,
+                          storage::ObjectRef<T>& obj) 
+и добавить новую функцию после 
+{...
+
+segment.destroy_ptr<T>(&obj());
+// ==== last edit 20.04.21 ===
+ obj.reset();
+ // ==== last edit 20.04.21 ===
+...
+}
+
+то теперь valid отрабатывает правильно после удаления объекта, но наверное там потянутся все структуры которые там сохранены и их тоже надо рекурсивно удалить.

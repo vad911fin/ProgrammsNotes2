@@ -1,0 +1,273 @@
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_iarchive::basic_iarchive(unsigned int)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::finish'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_oarchive<boost::archive::binary_oarchive>::init()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::archive_exception::archive_exception(boost::archive::archive_exception const&)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `typeinfo for boost::archive::detail::basic_iarchive'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_oarchive::~basic_oarchive()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::no_flush'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::archive_exception::~archive_exception()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::archive_exception::archive_exception(boost::archive::archive_exception::exception_code, char const*, char const*)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_iarchive::get_library_version() const'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_oprimitive<boost::archive::binary_oarchive, char, std::char_traits<char> >::~basic_binary_oprimitive()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_iarchive<boost::archive::binary_iarchive>::init()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::xdeflate(int)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::before(char const*&, char const*, char*&, char*)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_iarchive::~basic_iarchive()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib_error::check(int)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::default_compression'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_oarchive::end_preamble()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::do_init(boost::iostreams::zlib_params const&, bool, void* (*)(void*, unsigned int, unsigned int), void (*)(void*, void*), void*)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_iarchive<boost::archive::binary_iarchive>::load_override(boost::archive::class_name_type&)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::stream_end'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_oprimitive<boost::archive::binary_oarchive, char, std::char_traits<char> >::basic_binary_oprimitive(std::basic_streambuf<char, std::char_traits<char> >&, bool)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::detail::basic_oarchive::basic_oarchive(unsigned int)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_iprimitive<boost::archive::binary_iarchive, char, std::char_traits<char> >::basic_binary_iprimitive(std::basic_streambuf<char, std::char_traits<char> >&, bool)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::zlib_base()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `typeinfo for boost::archive::archive_exception'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::~zlib_base()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::after(char const*&, char*&, bool)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::default_strategy'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_iprimitive<boost::archive::binary_iarchive, char, std::char_traits<char> >::init()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_oprimitive<boost::archive::binary_oarchive, char, std::char_traits<char> >::save(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `typeinfo for boost::archive::detail::basic_oarchive'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_iprimitive<boost::archive::binary_iarchive, char, std::char_traits<char> >::~basic_binary_iprimitive()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::archive::basic_binary_oprimitive<boost::archive::binary_oarchive, char, std::char_traits<char> >::init()'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::reset(bool, bool)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::sync_flush'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::detail::zlib_base::xinflate(int)'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::best_compression'
+/usr/bin/ld: ../lib/libdbpg.so: undefined reference to `boost::iostreams::zlib::deflated'
+collect2: error: ld returned 1 exit status
+make[2]: *** [dbpg/CMakeFiles/storage_client_saveToDB.dir/build.make:129: bin/storage_client_saveToDB] Error 1
+make[1]: *** [CMakeFiles/Makefile2:709: dbpg/CMakeFiles/storage_client_saveToDB.dir/all] Error 2
+make: *** [Makefile:160: all] Error 2
+
+
+// ------------  Решение -----------
+// добавить поддержку zlib в Boost - сейчас ее нет
+[sudo] password for vadim: 
+Performing configuration checks
+
+    - default address-model    : 64-bit (cached) [1]
+    - default architecture     : x86 (cached) [1]
+
+Building the Boost C++ Libraries.
+
+
+    - compiler supports SSE2   : yes (cached) [2]
+    - compiler supports SSE4.1 : yes (cached) [2]
+    - C++11 mutex              : yes (cached) [2]
+    - lockfree boost::atomic_flag : yes (cached) [2]
+    - has stat::st_mtim        : yes (cached) [2]
+    - has stat::st_mtimensec   : no  (cached) [2]
+    - has stat::st_mtimespec   : no  (cached) [2]
+    - has stat::st_birthtim    : no  (cached) [2]
+    - has stat::st_birthtimensec : no  (cached) [2]
+    - has stat::st_birthtimespec : no  (cached) [2]
+    - has statx                : yes (cached) [2]
+    - has statx syscall        : yes (cached) [2]
+    - cxx11_auto_declarations  : yes (cached) [2]
+    - cxx11_constexpr          : yes (cached) [2]
+    - cxx11_defaulted_functions : yes (cached) [2]
+    - cxx11_final              : yes (cached) [2]
+    - cxx11_hdr_mutex          : yes (cached) [2]
+    - cxx11_hdr_tuple          : yes (cached) [2]
+    - cxx11_lambdas            : yes (cached) [2]
+    - cxx11_noexcept           : yes (cached) [2]
+    - cxx11_nullptr            : yes (cached) [2]
+    - cxx11_rvalue_references  : yes (cached) [2]
+    - cxx11_template_aliases   : yes (cached) [2]
+    - cxx11_thread_local       : yes (cached) [2]
+    - cxx11_variadic_templates : yes (cached) [2]
+    - cxx11_auto_declarations  : yes (cached) [3]
+    - cxx11_constexpr          : yes (cached) [3]
+    - cxx11_defaulted_functions : yes (cached) [3]
+    - cxx11_final              : yes (cached) [3]
+    - cxx11_hdr_mutex          : yes (cached) [3]
+    - cxx11_hdr_tuple          : yes (cached) [3]
+    - cxx11_lambdas            : yes (cached) [3]
+    - cxx11_noexcept           : yes (cached) [3]
+    - cxx11_nullptr            : yes (cached) [3]
+    - cxx11_rvalue_references  : yes (cached) [3]
+    - cxx11_template_aliases   : yes (cached) [3]
+    - cxx11_thread_local       : yes (cached) [3]
+    - cxx11_variadic_templates : yes (cached) [3]
+    - has_icu builds           : no  (cached) [2]
+warning: Graph library does not contain MPI-based parallel components.
+note: to enable them, add "using mpi ;" to your user-config.jam.
+note: to suppress this message, pass "--without-graph_parallel" to bjam.
+    - zlib                     : no  (cached)
+    - bzip2                    : no  (cached)
+    - lzma                     : no  (cached)
+    - zstd                     : no  (cached)
+    - has_lzma_cputhreads builds : no  (cached) [2]
+    - cxx11_decltype           : yes (cached) [2]
+    - cxx11_basic_alignas      : yes (cached) [2]
+    - iconv (libc)             : yes (cached) [2]
+    - icu                      : no  (cached) [2]
+    - icu (lib64)              : no  (cached) [2]
+    - native atomic int32 supported : yes (cached) [2]
+    - native syslog supported  : yes (cached) [2]
+    - pthread supports robust mutexes : yes (cached) [2]
+    - compiler supports SSSE3  : yes (cached) [2]
+    - compiler supports AVX2   : yes (cached) [2]
+    - gcc visibility           : yes (cached) [2]
+    - sfinae_expr              : yes (cached) [2]
+    - cxx11_unified_initialization_syntax : yes (cached) [2]
+    - cxx11_hdr_initializer_list : yes (cached) [2]
+    - cxx11_hdr_chrono         : yes (cached) [2]
+    - cxx11_numeric_limits     : yes (cached) [2]
+    - cxx11_hdr_array          : yes (cached) [2]
+    - cxx11_hdr_atomic         : yes (cached) [2]
+    - cxx11_hdr_type_traits    : yes (cached) [2]
+    - cxx11_allocator          : yes (cached) [2]
+    - cxx11_explicit_conversion_operators : yes (cached) [2]
+    - long double support      : yes (cached) [2]
+warning: skipping optional Message Passing Interface (MPI) library.
+note: to enable MPI support, add "using mpi ;" to user-config.jam.
+note: to suppress this message, pass "--without-mpi" to bjam.
+note: otherwise, you can safely ignore this message.
+    - cxx11_static_assert      : yes (cached) [2]
+    - std::fstream is moveable and swappable : yes (cached) [2]
+    - Has Large File Support   : yes (cached) [2]
+warning: No python installation configured and autoconfiguration
+note: failed.  See http://www.boost.org/libs/python/doc/building.html
+note: for configuration instructions or pass --without-python to
+note: suppress this message and silently skip all Boost.Python targets
+    - libbacktrace builds      : yes (cached) [2]
+    - addr2line builds         : yes (cached) [2]
+    - WinDbg builds            : no  (cached) [2]
+    - WinDbg builds            : no  (cached) [3]
+    - WinDbgCached builds      : no  (cached) [2]
+    - WinDbgCached builds      : no  (cached) [3]
+    - BOOST_COMP_GNUC >= 4.3.0 : yes (cached) [2]
+    - BOOST_COMP_GNUC >= 4.3.0 : yes (cached) [4]
+    - compiler supports SSE2   : yes (cached) [4]
+    - compiler supports SSE4.1 : yes (cached) [4]
+    - C++11 mutex              : yes (cached) [4]
+    - lockfree boost::atomic_flag : yes (cached) [4]
+    - has stat::st_mtim        : yes (cached) [4]
+    - has stat::st_mtimensec   : no  (cached) [4]
+    - has stat::st_mtimespec   : no  (cached) [4]
+    - has stat::st_birthtim    : no  (cached) [4]
+    - has stat::st_birthtimensec : no  (cached) [4]
+    - has stat::st_birthtimespec : no  (cached) [4]
+    - has statx                : yes (cached) [4]
+    - has statx syscall        : yes (cached) [4]
+    - cxx11_auto_declarations  : yes (cached) [4]
+    - cxx11_constexpr          : yes (cached) [4]
+    - cxx11_defaulted_functions : yes (cached) [4]
+    - cxx11_final              : yes (cached) [4]
+    - cxx11_hdr_mutex          : yes (cached) [4]
+    - cxx11_hdr_tuple          : yes (cached) [4]
+    - cxx11_lambdas            : yes (cached) [4]
+    - cxx11_noexcept           : yes (cached) [4]
+    - cxx11_nullptr            : yes (cached) [4]
+    - cxx11_rvalue_references  : yes (cached) [4]
+    - cxx11_template_aliases   : yes (cached) [4]
+    - cxx11_thread_local       : yes (cached) [4]
+    - cxx11_variadic_templates : yes (cached) [4]
+    - cxx11_auto_declarations  : yes (cached) [5]
+    - cxx11_constexpr          : yes (cached) [5]
+    - cxx11_defaulted_functions : yes (cached) [5]
+    - cxx11_final              : yes (cached) [5]
+    - cxx11_hdr_mutex          : yes (cached) [5]
+    - cxx11_hdr_tuple          : yes (cached) [5]
+    - cxx11_lambdas            : yes (cached) [5]
+    - cxx11_noexcept           : yes (cached) [5]
+    - cxx11_nullptr            : yes (cached) [5]
+    - cxx11_rvalue_references  : yes (cached) [5]
+    - cxx11_template_aliases   : yes (cached) [5]
+    - cxx11_thread_local       : yes (cached) [5]
+    - cxx11_variadic_templates : yes (cached) [5]
+    - has_icu builds           : no  (cached) [4]
+    - zlib                     : no  (cached) [6]
+    - bzip2                    : no  (cached) [6]
+    - lzma                     : no  (cached) [6]
+    - zstd                     : no  (cached) [6]
+    - has_lzma_cputhreads builds : no  (cached) [4]
+    - cxx11_decltype           : yes (cached) [4]
+    - cxx11_basic_alignas      : yes (cached) [4]
+    - iconv (libc)             : yes (cached) [4]
+    - icu                      : no  (cached) [4]
+    - icu (lib64)              : no  (cached) [4]
+    - native atomic int32 supported : yes (cached) [4]
+    - native syslog supported  : yes (cached) [4]
+    - pthread supports robust mutexes : yes (cached) [4]
+    - compiler supports SSSE3  : yes (cached) [4]
+    - compiler supports AVX2   : yes (cached) [4]
+    - gcc visibility           : yes (cached) [4]
+    - sfinae_expr              : yes (cached) [4]
+    - cxx11_unified_initialization_syntax : yes (cached) [4]
+    - cxx11_hdr_initializer_list : yes (cached) [4]
+    - cxx11_hdr_chrono         : yes (cached) [4]
+    - cxx11_numeric_limits     : yes (cached) [4]
+    - cxx11_hdr_array          : yes (cached) [4]
+    - cxx11_hdr_atomic         : yes (cached) [4]
+    - cxx11_hdr_type_traits    : yes (cached) [4]
+    - cxx11_allocator          : yes (cached) [4]
+    - cxx11_explicit_conversion_operators : yes (cached) [4]
+    - long double support      : yes (cached) [4]
+    - cxx11_static_assert      : yes (cached) [4]
+    - std::fstream is moveable and swappable : yes (cached) [4]
+    - Has Large File Support   : yes (cached) [4]
+    - libbacktrace builds      : yes (cached) [4]
+    - addr2line builds         : yes (cached) [4]
+    - WinDbg builds            : no  (cached) [4]
+    - WinDbg builds            : no  (cached) [5]
+    - WinDbgCached builds      : no  (cached) [4]
+    - WinDbgCached builds      : no  (cached) [5]
+
+[1] gcc-10
+[2] gcc-10/release/threadapi-pthread/threading-multi/visibility-hidden
+[3] gcc-10/release/build-no/threadapi-pthread/threading-multi/visibility-hidden
+[4] gcc-10/release/link-static/threadapi-pthread/threading-multi/visibility-hidden
+[5] gcc-10/release/build-no/link-static/threadapi-pthread/threading-multi/visibility-hidden
+[6] link-static
+
+Component configuration:
+
+    - atomic                   : building
+    - chrono                   : building
+    - container                : building
+    - context                  : building
+    - contract                 : building
+    - coroutine                : building
+    - date_time                : building
+    - exception                : building
+    - fiber                    : building
+    - filesystem               : building
+    - graph                    : building
+    - graph_parallel           : building
+    - headers                  : building
+    - iostreams                : building
+    - json                     : building
+    - locale                   : building
+    - log                      : building
+    - math                     : building
+    - mpi                      : building
+    - nowide                   : building
+    - program_options          : building
+    - python                   : building
+    - random                   : building
+    - regex                    : building
+    - serialization            : building
+    - stacktrace               : building
+    - system                   : building
+    - test                     : building
+    - thread                   : building
+    - timer                    : building
+    - type_erasure             : building
+    - wave                     : building
+
+...patience...
+...patience...
+...patience...
+...patience...
+...patience...
+...patience...
+...found 14228 targets...
+...updating 215 targets...
+
+
+

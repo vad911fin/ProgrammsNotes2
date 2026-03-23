@@ -1,0 +1,35 @@
+sym           code
+Q           -  113
+A           -  65
+Z              90
+X           -  88
+W           -  87
+E           -  69
+D           -  68
+S           -  83
+C           -  67
+P           -  80
+
+
+ARROW_RIGTH - 27 91 68
+ARROW_RIGTH - 27 91 67
+ARROW_UP    - 27 91 65
+ARROW_DOWN  - 27 91 66
+ENTER       - 10
+BACKSPACE   - 127
+
+
+
+
+KEYPAD_7      55
+KEYPAD_1      49  
+KEYPAD_2      50
+KEYPAD_3      51
+KEYPAD_4      52
+KEYPAD_5      53
+KEYPAD_6      54
+KEYPAD_7      55
+KEYPAD_8      56
+KEYPAD_9      57  
+KEYPAD_0      48
+KEYPAD_,      46

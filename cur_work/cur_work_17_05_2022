@@ -1,0 +1,153 @@
+--- разделить приложение libsaver_RawDataToSQLiteDB на приложение и библиотеку ---
+
+
+ ---  пример перемещения ---
+ git mv hello.html lib
+
+
+
+ --- из папки include файлы :
+ 
+ MultipleThreadMultiBufferWriter.h
+ saver_MakerReaderRB.h
+ saver_Persister_Builder.h
+ saver_Persister_compress_jpegxr.h
+ saver_Persister_compress_lzma.h
+ saver_Persister_compress_off.h
+ saver_Persister_compress_png.h
+ saver_PersisterBase.h
+ saver_Process_Compress.h
+ saver_Process_ReadRB.h
+ saver_Process_saveSQLiteDB.h
+ saver_Types.h
+ tmk_saver_rawDataToSQLite_configReader.h
+ tmk_saver_rawDataToSQLite_options.h
+ tmk_saver_rawDataToSQLiteClass.h
+ 
+ 
+ перенести в папку:
+ /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/
+
+
+ git mv 
+
+
+ git mv  MultipleThreadMultiBufferWriter.h   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/MultipleThreadMultiBufferWriter.h 
+ git mv  saver_MakerReaderRB.h    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_MakerReaderRB.h
+ git mv  saver_Persister_Builder.h     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Persister_Builder.h
+ git mv  saver_Persister_compress_jpegxr.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Persister_compress_jpegxr.h 
+ git mv  saver_Persister_compress_lzma.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Persister_compress_lzma.h
+ git mv  saver_Persister_compress_off.h   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Persister_compress_off.h 
+ git mv  saver_Persister_compress_png.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Persister_compress_png.h
+ git mv  saver_PersisterBase.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_PersisterBase.h
+ git mv  saver_Process_Compress.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Process_Compress.h
+ git mv  saver_Process_ReadRB.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Process_ReadRB.h
+ git mv  saver_Process_saveSQLiteDB.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Process_saveSQLiteDB.h
+ git mv  saver_Types.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/saver_Types.h 
+ git mv  tmk_saver_rawDataToSQLite_configReader.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_configReader.h
+ git mv  tmk_saver_rawDataToSQLite_options.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_options.h
+ git mv  tmk_saver_rawDataToSQLiteClass.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/include/libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLiteClass.h 
+
+
+//=========================================
+
+
+ --- из папки src файлы :
+ 
+ git mv  
+ 
+ MultipleThreadMultiBufferWriter.cpp
+ saver_MakerReaderRB.cpp
+ saver_Persister_Builder.cpp
+ saver_Persister_compress_jpegxr.cpp
+ saver_Persister_compress_lzma.cpp 
+ saver_Persister_compress_off.cpp
+ saver_Persister_compress_png.cpp
+ saver_PersisterBase.cpp
+ saver_Process_Compress.cpp 
+ saver_Process_ReadRB.cpp
+ saver_Process_saveSQLiteDB.cpp
+ saver_Types.cpp
+ tmk_saver_rawDataToSQLite_configReader.cpp 
+ tmk_saver_rawDataToSQLite_options.cpp
+ tmk_saver_rawDataToSQLiteClass.cpp
+  
+ 
+ перенести в папку:
+ /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+  
+  
+  
+ git mv  MultipleThreadMultiBufferWriter.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_MakerReaderRB.cpp                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Persister_Builder.cpp              /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Persister_compress_jpegxr.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Persister_compress_lzma.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Persister_compress_off.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Persister_compress_png.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_PersisterBase.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Process_Compress.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Process_ReadRB.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Process_saveSQLiteDB.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  saver_Types.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  tmk_saver_rawDataToSQLite_configReader.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  tmk_saver_rawDataToSQLite_options.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+ git mv  tmk_saver_rawDataToSQLiteClass.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB/src/
+  
+  
+ //=========================
+ 
+ --- из папки /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Saver_RawDataToSQLiteDB файлы :
+  
+  
+ CMakeLists.txt
+  
+ перенести в папку:
+   
+ /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB
+   
+ git mv  CMakeLists.txt  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libsaver_RawDataToSQLiteDB
+   
+   
+ // ----------------------------------
+ заменить ссылку на файлы:
+ 
+ #include <saverSQLite/tmk_saver_rawDataToSQLite_configReader.h>
+ #include <saverSQLite/saver_Types.h>
+ 
+ на файлы:
+ 
+ #include <libsaver_RawDataToSQLiteDB/tmk_saver_rawDataToSQLite_configReader.h>
+ #include <libsaver_RawDataToSQLiteDB/saver_Types.h> 
+   
+   
+   
+   LIBRARY_SAVER
+   
+   
+//=======================================================
+в приложении Saver_RawDataToSQLiteDB 
+
+
+перенесем файлы:
+
+app_saverSQLite.cpp
+app_saverSQLite_multiThread.cpp
+
+
+git mv  app_saverSQLite.cpp                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Saver_RawDataToSQLiteDB/src
+git mv  app_saverSQLite_multiThread.cpp     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Saver_RawDataToSQLiteDB/src
+
+
+  
+ tmk::saver_SQLite
+  
+  //-------------------------------
+  
+  перенесем файлы:
+  
+  app_server_ImageCapture.cpp 
+  
+git mv   app_server_ImageCapture.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Server_ImageCapture/src
+  
+  

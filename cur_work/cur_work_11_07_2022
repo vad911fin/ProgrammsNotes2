@@ -1,0 +1,74 @@
+//---- решаю проблему с glog ----
+
+ldd -d libaravis-0.8.so.0.8.19
+
+dpkg -r 
+
+
+sudo apt install 
+
+sudo apt install libgoogle-glog-dev
+sudo apt install libgoogle-glog0v5
+
+
+sudo dpkg -r libgoogle-glog-dev
+sudo dpkg -r libgoogle-glog0v5
+
+
+//-----------------------------libglog.so    -----   libglog.so.1  ----
+/usr/local/lib
+ldd -d libglog.so
+
+<pre>linux-vdso.so.1 (0x00007fff33541000)
+	libpthread.so.0 =&gt; /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f9f53f3b000)
+	libgflags.so.2.2 =&gt; /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007f9f53f10000)
+	libstdc++.so.6 =&gt; /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f9f53cf6000)
+	libgcc_s.so.1 =&gt; /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f9f53cdb000)
+	libc.so.6 =&gt; /lib/x86_64-linux-gnu/libc.so.6 (0x00007f9f53ae9000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f9f53fc5000)
+	libm.so.6 =&gt; /lib/x86_64-linux-gnu/libm.so.6 (0x00007f9f5399a000)
+</pre>
+
+//--------------------------
+echo $PATH
+
+
+
+648
+655
+625
+
+//------------- сделать ветки ----
+722
+743
+
+
+/home/vadim/3rdParty/Boost1_78_installed:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+
+
+//----------------------------------
+
+добавить свой путь к PATH /usr/local/lib
+
+export PATH=$PATH:/usr/local/lib
+
+//--------------------------------
+
+В ОС Ubuntu значение переменной PATH содержится в файле /etc/environment, в некоторых других дистрибутивах её также можно найти 
+и в файле /etc/profile. Вы можете открыть файл /etc/environment и вручную дописать туда нужное значение:
+
+sudo vi /etc/environment
+
+//--------------------------------------------------
+
+
+readelf -d /usr/local/lib/libglog.so | grep 'NEEDED'
+
+
+//------------------------------------------------------
+
+
+export PATH=$PATH:/usr/lib/x86_64-linux-gnu
+
+
+

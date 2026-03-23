@@ -1,0 +1,197 @@
+{
+    "SQLiteConnection_Config": {
+        "data_folder": "data_folder",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "data_channelDB.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+    "Saver_SQLiteDB_settings": {
+        "SharedQueueCapacity": 100,
+        "object_name": "default",
+        "saver_camera_00": {
+            "id": 0,
+            "name_RingBuffer": "ringBuffer_cam00",
+            "nodeName": "saver_camera_00",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 1
+        },
+        "saver_camera_01": {
+            "id": 1,
+            "name_RingBuffer": "ringBuffer_cam01",
+            "nodeName": "saver_camera_01",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 3
+        },
+        "saver_camera_02": {
+            "id": 2,
+            "name_RingBuffer": "ringBuffer_cam02",
+            "nodeName": "saver_camera_02",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 3
+        },
+        "serialized_as": "Saver_SQLiteDB_settings"
+    },
+    "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "RBName": {
+                "instanceName": "RBName",
+                "maxFrameSize": 10000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 1000,
+                "sharedMemorySegment": "segment_0"
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "segment_0": {
+                "segmentName": "segment_0",
+                "segmentSize": 50000000
+            }
+        }
+    },
+    "defaultConfigName_serverImageCapture00": {
+        "name_RingBuffer": "ringBuffer_cam00",
+        "object_name": "defaultConfigName_serverImageCapture00",
+        "path": "../test/storage_Data",
+        "port": 60000,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "defaultConfigName_serverImageCapture00",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_00_forCollectingData"
+    },
+    "fake_camera_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 7,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera_Geg01_5mpx",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "RAW",
+        "image_width": 2448,
+        "images_path": "../test/Data",
+        "images_pixel_format": "GRAY8",
+        "object_name": "default",
+        "port": 4444,
+        "portion": 800,
+        "serialized_as": "fake_camera_settings",
+        "time": "40s"
+    },
+    "graph_settings": {
+                "storage_creatorResult3Types0": {
+            "args": "--config=//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//config.json --object=pipe --rb=RBName --shm=segment_0  --max_size=10000 --num_obj=1000 --maxReaders=10  --work_mode=Infrastructure",
+            "configNode": "storage_creatorResult3Types0",
+            "cwd": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin",
+            "dependsOn": [],
+            "id": 0,
+            "path": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//creatorResult3Types",
+            "restartPolicy": "full"
+        },
+        "datasender_to_Winnum_Postgresql0": {
+            "args": "--config=//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//config.json --DB --nameRB=RBName --nameSegment=segment_0 --work_mode=Infrastructure",
+            "configNode": "datasender_to_Winnum_Postgresql0",
+            "cwd": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin",
+            "dependsOn": ["storage_creatorResult3Types0"],
+            "id": 1,
+            "path": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql",
+            "restartPolicy": "full"
+        },
+        
+         "datasender_to_Winnum_Postgresql1": {
+            "args": "--config=//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//config.json --Winnum --nameRB=RBName --nameSegment=segment_0 --work_mode=Infrastructure",
+            "configNode": "datasender_to_Winnum_Postgresql1",
+            "cwd": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin",
+            "dependsOn": ["datasender_to_Winnum_Postgresql0"],
+            "id": 2,
+            "path": "//home//vadim//Projects//task//task_780//TMK-DCL2//build//bin//datasender_to_Winnum_Postgresql",
+            "restartPolicy": "full"
+        },
+        
+        "object_name": "default",
+        "serialized_as": "graph_settings",
+        "wrapp": ""
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 349651848,
+            "readable": "08/11/22 15:45:59.349",
+            "sec": 1660232759
+        },
+        "lastModificationTime": {
+            "nsec": 349976787,
+            "readable": "08/11/22 15:45:59.349",
+            "sec": 1660232759
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "pipeline_settings": {
+        "object_name": "default",
+        "serialized_as": "pipeline_settings"
+    },
+    "serverDB_settings": {
+        "object_name": "default",
+        "section00: [settings_DB]": {
+            "dbhost": "127.0.0.1",
+            "dbimage format": "PNG",
+            "dbname": "tmk_local4",
+            "dbpassword": "1234",
+            "dbpath to images": "http://79.173.96.138:5080/media/fsdb/templates/mandrels",
+            "dbport": "5432",
+            "dbuser": "vadim"
+        },
+        "section01: [version]": {
+            "major version": 2,
+            "minor version": 0,
+            "patch version": 0
+        },
+        "section02: [time limits of working middle block]": {
+            "time limits of working middle block": 15
+        },
+        "section03: [type_of_object]": {
+            "table name of Object": "pipes",
+            "table name of Object defect": "pipes_defects",
+            "table name of ObjectMain": "objects",
+            "type of Object": "PIPE"
+        },
+        
+          "section04: [serverDB_soa]": 
+        {
+            
+            "serverDB_soa_address": "127.0.0.1",
+            "serverDB_soa_port": 43001,
+            "serverDB_soa_concurrency": 2
+        },
+        "serialized_as": "serverDB_settings"
+    },
+    "serverWinnum_settings": {
+        "login": "skz",
+        "object_name": "default",
+        "password": "ghytdsh-!y",
+        "path": "/WinnumCloud/rest/unauth/put/url/",
+        "port": "81",
+        "serialized_as": "serverWinnum_settings",
+        "uuid": "F93ED274-BF15-4BFC-B8E6-1B906DF98FE3",
+        "winnum_address": "online.winnum.io"
+    },
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "boostsegment",
+        "command_queue_size": 500,
+        "main_soa_address": "127.0.0.1",
+        "main_soa_concurrency": 2,
+        "main_soa_port": 57931,
+        "minimal_boost_size": 10485760,
+        "object_name": "default",
+        "port": 60001,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "TMK_shm_memory",
+        "shmem_data_size": 10485760
+    }
+}

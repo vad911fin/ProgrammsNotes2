@@ -1,0 +1,105 @@
+https://docs.docker.com/engine/install/ubuntu/
+
+
+// Uninstall old versions
+ sudo apt-get remove docker docker-engine docker.io containerd runc
+// SET UP THE REPOSITORY
+
+ sudo apt-get update
+
+ sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+
+
+// Add Docker’s official GPG key:
+
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+// Use the following command to set up the stable repository.
+
+echo \
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+// INSTALL DOCKER ENGINE
+
+ sudo apt-get update
+ sudo apt-get install docker-ce docker-ce-cli containerd.io
+
+// проверить что все получилось
+
+sudo docker run hello-world
+
+
+// зайдем в контейнер
+
+docker run -it ubuntu bash
+
+
+// если будет проблема после команды docker run -it ubuntu bash
+// docker: Got permission denied while trying to connect to the Docker daemon socket at unix:///   
+// var/run/docker.sock: Post http://%2Fvar%2Frun%2Fdocker.sock/v1.24/containers/create: dial 
+// unix /var/run/docker.sock: connect: permission denied.
+// See 'docker run --help'. то решение это ввести команду:
+
+sudo chmod 666 /var/run/docker.sock
+
+// если такой проблемы не будет то будет скачен образ
+// введем команды: 
+
+uname -a		// узнать текущую версию и дистрибутив используемой операционной системы.
+
+top
+
+// команда выхода: [ctrl]+[C]
+// проиндексируем репозиторий
+apt update
+
+// установим midnight commander
+apt install mc
+
+// команда exit на выход из контейнера
+exit
+
+// Uninstall Docker Engine
+
+sudo apt-get purge docker-ce docker-ce-cli containerd.io
+
+// To delete all images, containers, and volumes:
+
+ sudo rm -rf /var/lib/docker
+ sudo rm -rf /var/lib/containerd
+
+//==============================================================================
+// УСТАНАВЛИВАЕМ docker-compose
+
+https://docs.docker.com/compose/install/
+
+// Run this command to download the current stable release of Docker Compose:
+
+sudo curl -L "https://github.com/docker/compose/releases/download/1.29.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+// Apply executable permissions to the binary:
+// выставляем права на запуск
+
+sudo chmod +x /usr/local/bin/docker-compose
+
+// проверяем версию
+docker-compose --version
+
+// Upgrading docker-compose
+docker-compose migrate-to-labels
+
+// Uninstallation
+sudo rm /usr/local/bin/docker-compose
+
+
+// если устанавливал используя pip 
+pip uninstall docker-compose
+
+

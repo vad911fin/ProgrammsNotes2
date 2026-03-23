@@ -1,0 +1,288 @@
+{
+    "SQLiteConnection_Config": {
+        "data_folder": "data_folder",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "data_channelDB.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+    "Saver_SQLiteDB_settings": {
+        "SharedQueueCapacity": 100,
+        "object_name": "default",
+        "saver_camera_00": {
+            "id": 0,
+            "name_RingBuffer": "ringBuffer_cam00",
+            "nodeName": "saver_camera_00",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 3
+        },
+        "saver_camera_01": {
+            "id": 1,
+            "name_RingBuffer": "ringBuffer_cam01",
+            "nodeName": "saver_camera_01",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 3
+        },
+           "saver_camera_02": {
+            "id": 2,
+            "name_RingBuffer": "ringBuffer_cam02",
+            "nodeName": "saver_camera_02",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 3
+        },
+        "serialized_as": "Saver_SQLiteDB_settings"
+    },
+    "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "ringBuffer_cam00": {
+                "instanceName": "ringBuffer_cam00",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_0"
+            },
+            "ringBuffer_cam01": {
+                "instanceName": "ringBuffer_cam01",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_1"
+            },
+            "ringBuffer_cam02": {
+                "instanceName": "ringBuffer_cam02",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_2"
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "segment_0": {
+                "segmentName": "segment_0",
+                "segmentSize": 6000000000
+            },
+            "segment_1": {
+                "segmentName": "segment_1",
+                "segmentSize": 3000000000
+            },
+            "segment_2": {
+                "segmentName": "segment_2",
+                "segmentSize": 2500000000
+            }
+        }
+    },
+    "defaultConfigName_serverImageCapture00": {
+        "name_RingBuffer": "ringBuffer_cam00",
+        "object_name": "defaultConfigName_serverImageCapture00",
+        "path": "../test/storage_Data",
+        "port": 60000,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "defaultConfigName_serverImageCapture00",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_00_forCollectingData"
+    },
+     "defaultConfigName_serverImageCapture01": {
+        "name_RingBuffer": "ringBuffer_cam01",
+        "object_name": "defaultConfigName_serverImageCapture01",
+        "path": "../test/storage_Data",
+        "port": 60001,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "defaultConfigName_serverImageCapture01",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_01_forCollectingData"
+    },
+     "defaultConfigName_serverImageCapture02": {
+        "name_RingBuffer": "ringBuffer_cam02",
+        "object_name": "defaultConfigName_serverImageCapture02",
+        "path": "../test/storage_Data",
+        "port": 60002,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "defaultConfigName_serverImageCapture02",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_02_forCollectingData"
+    },
+    
+    "fake_camera_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 12,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera_Geg01_5mpx_testprogramm",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "RAW",
+        "image_width": 2448,
+        "images_path": "../test/Data",
+        "images_pixel_format": "GRAY8",
+        "object_name": "default",
+        "port": 60000,
+        "portion": 120,
+        "serialized_as": "fake_camera_settings",
+        "time": "40s"
+    },
+        "fake_camera_settings_00": {
+        "address": "127.0.0.1",
+        "cameraID": 21,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera_Geg01_5mpx_experience",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "RAW",
+        "image_width": 2448,
+        "images_path": "../test/Data",
+        "images_pixel_format": "GRAY8",
+        "object_name": "fake_camera_settings_00",
+        "port": 60000,
+        "portion": 120,
+        "serialized_as": "fake_camera_settings",
+        "time": "40s"
+    },
+        "fake_camera_settings_01": {
+        "address": "127.0.0.1",
+        "cameraID": 991,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera_Geg01_5mpx",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "RAW",
+        "image_width": 2448,
+        "images_path": "../test/Data",
+        "images_pixel_format": "GRAY8",
+        "object_name": "fake_camera_settings_01",
+        "port": 60001,
+        "portion": 120,
+        "serialized_as": "fake_camera_settings",
+        "time": "40s"
+    },
+     "fake_camera_settings_02": {
+        "address": "127.0.0.1",
+        "cameraID": 67,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_BY_PORTION",
+        "fakecamera_name": "camera_Geg01_5mpx_unique",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "RAW",
+        "image_width": 2448,
+        "images_path": "../test/Data",
+        "images_pixel_format": "GRAY8",
+        "object_name": "fake_camera_settings_02",
+        "port": 60002,
+        "portion": 120,
+        "serialized_as": "fake_camera_settings",
+        "time": "55s"
+    },
+    "graph_settings": {
+        "camera_0": {
+            "args": "--ip_server=127.0.0.1 --port=60000 --looping=object --portion=3 --time=5s --path=images",
+            "configNode": "FakeCamera0",
+            "cwd": "./",
+            "dependsOn": [
+                "server_0"
+            ],
+            "id": 1,
+            "path": "./client_FakeCamera",
+            "restartPolicy": "full"
+        },
+        "object_name": "default",
+        "saver_0": {
+            "args": "--writeDB --use_jpegXR",
+            "configNode": "Saver",
+            "cwd": "./",
+            "dependsOn": [
+                "camera_0",
+                "server_0"
+            ],
+            "id": 2,
+            "path": "./saver_RawDataToSQLite",
+            "restartPolicy": "full"
+        },
+        "serialized_as": "graph_settings",
+        "server_0": {
+            "args": "--ringbuf --port=60000",
+            "configNode": "ListenerServer0",
+            "cwd": "./",
+            "dependsOn": [],
+            "id": 0,
+            "path": "./server_ImageCapture",
+            "restartPolicy": "full"
+        },
+        "wrapp": "xterm"
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 399100577,
+            "readable": "06/20/22 14:20:53.399",
+            "sec": 1655734853
+        },
+        "lastModificationTime": {
+            "nsec": 399558679,
+            "readable": "06/20/22 14:20:53.399",
+            "sec": 1655734853
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "pipeline_settings": {
+        "object_name": "default",
+        "serialized_as": "pipeline_settings"
+    },
+    "serverDB_settings": {
+        "object_name": "default",
+        "section00: [settings_DB]": {
+            "dbhost": "127.0.0.1",
+            "dbimage format": "PNG",
+            "dbname": "tmk_local",
+            "dbpassword": "1234",
+            "dbpath to images": "http://79.173.96.138:5080/media/fsdb/templates/mandrels",
+            "dbport": "5432",
+            "dbuser": "vadim"
+        },
+        "section01: [version]": {
+            "major version": 2,
+            "minor version": 0,
+            "patch version": 0
+        },
+        "section02: [time limits of working middle block]": {
+            "time limits of working middle block": 15
+        },
+        "section03: [type_of_object]": {
+            "table name of Object": "billets",
+            "table name of Object defect": "pipes_defects",
+            "table name of ObjectMain": "objects",
+            "type of Object": "BILLET"
+        },
+        "serialized_as": "serverDB_settings"
+    },
+    "serverWinnum_settings": {
+        "login": "skz",
+        "object_name": "default",
+        "password": "ghytdsh-!y",
+        "path": "/WinnumCloud/rest/unauth/put/url/",
+        "port": "81",
+        "serialized_as": "serverWinnum_settings",
+        "uuid": "F93ED274-BF15-4BFC-B8E6-1B906DF98FE3",
+        "winnum_address": "online.winnum.io"
+    },
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "boostsegment",
+        "command_queue_size": 500,
+        "minimal_boost_size": 10485760,
+        "object_name": "default",
+        "port": 9000,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "TMK_shm_memory",
+        "shmem_data_size": 10485760
+    }
+}

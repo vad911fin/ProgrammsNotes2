@@ -1,0 +1,132 @@
+Table "mandrels" {
+  "id" int [pk, not null, increment]
+  "tech_id" integer [not null]
+  "number" TEXT [not null, default: "----"]
+  "diameter" FLOAT [not null]
+  "last_detection" timestamp [not null]
+  "condition" BOOLEAN[20] [not null]
+}
+
+Table "mandrel_defects" {
+  "id" int [pk, not null, increment]
+  "mandrel_id" integer [not null]
+  "description_id" integer [not null]
+  "detected" timestamp [not null]
+  "position" FLOAT [not null]
+  "depth" FLOAT [not null]
+  "size" FLOAT [not null]
+  "image_url" TEXT [not null]
+}
+
+Table "billets" {
+  "id" int [pk, not null, increment]
+  "description_id" integer
+  "bar_id" integer
+  "tech_id" integer [not null]
+  "detected" timestamp [not null]
+  "diameter1" FLOAT [not null]
+  "diameter2" FLOAT [not null]
+  "diameter3" FLOAT [not null]
+  "length" FLOAT [not null]
+  "condition" BOOLEAN[20] [not null]
+  "image_url" TEXT [not null]
+}
+
+Table "billet_tech" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "diameter_min" FLOAT [not null]
+  "diameter_max" FLOAT [not null]
+  "length_min" FLOAT [not null]
+  "length_max" FLOAT [not null]
+}
+
+Table "bars" {
+  "id" int [pk, not null, increment]
+  "detected" timestamp
+  "order" TEXT [not null]
+  "steel_grade" TEXT [not null]
+  "mass" FLOAT [not null]
+}
+
+Table "pipe_defects" {
+  "id" int [pk, not null, increment]
+  "pipe_id" integer
+  "description_id" integer [not null]
+  "detected" timestamp [not null]
+  "detect_location" integer [not null]
+  "length" FLOAT [not null]
+  "depth" FLOAT [not null]
+  "position" FLOAT [not null]
+  "image_url" TEXT [not null]
+}
+
+Table "pipes" {
+  "id" int [pk, not null, increment]
+  "billet_id" integer
+  "mandrel_id" integer
+  "tech_id" integer [not null]
+  "detected" timestamp [not null]
+  "detect_locaton" integer [not null]
+  "condition" BOOLEAN[20] [not null]
+}
+
+Table "pipe_tech" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "depth_max" FLOAT [not null]
+  "size_max" FLOAT [not null]
+  "length_min" FLOAT [not null]
+  "length_max" FLOAT [not null]
+  "heater_pass" BOOLEAN [not null]
+}
+
+Table "mandrel_tech" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "depth_max" FLOAT [not null]
+  "size_max" FLOAT [not null]
+}
+
+Table "pipe_defect_description" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "description_url" TEXT [not null]
+}
+
+Table "mandrel_defect_description" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "description_url" TEXT [not null]
+}
+
+Table "billet_defect_description" {
+  "id" int [pk, not null, increment]
+  "name" TEXT [not null]
+  "description_url" TEXT [not null]
+}
+
+
+Ref:"mandrel_tech"."id" < "mandrels"."tech_id"
+
+Ref:"mandrels"."id" < "mandrel_defects"."mandrel_id"
+
+Ref:"mandrel_defect_description"."id" < "mandrel_defects"."description_id"
+
+Ref:"billet_defect_description"."id" < "billets"."description_id"
+
+Ref:"bars"."id" < "billets"."bar_id"
+
+Ref:"billet_tech"."id" < "billets"."tech_id"
+
+Ref:"pipes"."id" < "pipe_defects"."pipe_id"
+
+Ref:"pipe_defect_description"."id" < "pipe_defects"."description_id"
+
+Ref:"billets"."id" < "pipes"."billet_id"
+
+Ref:"mandrels"."id" < "pipes"."mandrel_id"
+
+Ref:"pipe_tech"."id" < "pipes"."tech_id"
+
+

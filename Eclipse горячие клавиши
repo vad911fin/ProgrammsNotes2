@@ -1,0 +1,25 @@
+// описание eclipse
+https://wiki.eclipse.org/CDT/User/FAQ#CDT_does_not_recognize_C.2B.2B11_features
+
+// описание gcc
+https://gcc.gnu.org/projects/cxx-status.html
+
+
+
+// включить поддержку с++17 в gcc
+-std=c++17
+    Open Eclipse IDE
+    Go to: Project > Properties > C/C++ Build > Settings > [Compiler/Linker Name] C++ [Compiler/
+    Linker] (eg. GCC C++ Compiler) > Dialect
+    Under the Dialect you can see Language Standard drop-down menu
+    From the menu select the standard you wish to use
+
+
+
+ctrl + space - автодополнение для if for do switch try
+
+
+ctrl + backspace - удаление слова слева
+ctrl + del - удаление слова справа
+ctrl + d  - удаление строки
+ctrl + h  - продвинутый поиск

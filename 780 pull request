@@ -1,0 +1,20 @@
+
+std::string ModeMiddleBlockDB2String(MODE_MIDDLE_BLOCKDB mode);
+MODE_MIDDLE_BLOCKDB String2ModeMiddleBlockDB(const std::string& str_mode);
+
+
+tmk::program_options
+
+
+
+IRemoteDatasender
+
+IDatasender
+
+
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IRemoteDatasender.h  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/IDatasender.h
+
+
+
+git mv /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/src/IRemoteDatasender.cpp  /home/vadim/Projects/task/task_780/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/src/IDatasender.cpp

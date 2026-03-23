@@ -1,0 +1,152 @@
+
+// --- внедряю многопоточность в класс SqlLiteReader ---
+при помощи объекта класса 
+#include <libcommon/ObjectMutex_lock2.h>    // wrapper for mutex
+tmk::common::ObjectMutex_Lock2&  _object_mutex;
+
+tmk::common::ObjectMutex_Lock2&  object_mutex,
+
+
+tmk::common::ObjectMutex_Lock2 object_mutex;
+
+_object_mutex
+
+
+_object_mutex.lock();
+_object_mutex.unlock();
+
+
+
+std::unique_lock lock(_object_mutex.get_mutex());
+
+//--------------------
+
+_pStmt_insertData_tab_service
+
+
+
+//--- 
+            sqlite3_bind_text ( _pStmt_insertData_tab_service, 1, type_data.c_str(),           -1, SQLITE_STATIC );
+            std::string str_compressed_lzma = (compressed_lzma)? "true" : "false";
+            sqlite3_bind_text ( _pStmt_insertData_tab_service, 2, str_compressed_lzma.c_str(), -1, SQLITE_STATIC );
+            sqlite3_bind_int64( _pStmt_insertData_tab_service, 3, boost::numeric_cast<int64_t>(width)            );
+            sqlite3_bind_int64( _pStmt_insertData_tab_service, 4, boost::numeric_cast<int64_t>(height)           );
+            sqlite3_bind_text ( _pStmt_insertData_tab_service, 5, pixel_format.c_str(),        -1, SQLITE_STATIC );
+            sqlite3_bind_int64( _pStmt_insertData_tab_service, 6, boost::numeric_cast<int64_t>(channels)         );
+            sqlite3_bind_int64( _pStmt_insertData_tab_service, 7, boost::numeric_cast<int64_t>(bits_per_pixel)   );
+            sqlite3_bind_int64( _pStmt_insertData_tab_service, 8, boost::numeric_cast<int64_t>(cameraId)         );
+
+            //------------------------
+            
+            
+            
+            
+      _pStmt_insertData_table_raw_frame_index      
+      
+      
+      
+        do {
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  1, boost::numeric_cast<int64_t>(row_id));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  2, boost::numeric_cast<int64_t>(frameHeader.frameId));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  3, boost::numeric_cast<int64_t>(frameHeader.cameraId));
+                    //sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  4, boost::numeric_cast<int64_t>(this->_compressed_type));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  4, boost::numeric_cast<int64_t>(static_cast<int>((this->_compressed_type)) ));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  5, boost::numeric_cast<int64_t>(frameHeader.timestamp));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  6, boost::numeric_cast<int64_t>(frameHeader.timestamp / 1000000000));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  7, boost::numeric_cast<int64_t>(frameHeader.timestamp % 1000000000));
+                    sqlite3_bind_text (_pStmt_insertData_table_raw_frame_index,  8, time_str.c_str(), -1, SQLITE_STATIC);
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index,  9, boost::numeric_cast<int64_t>(frameHeader.frameId));
+                    sqlite3_bind_int64(_pStmt_insertData_table_raw_frame_index, 10, boost::numeric_cast<int64_t>(frameHeader.reserved_0));
+                
+
+                    rc = sqlite3_step(_pStmt_insertData_table_raw_frame_index);
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    compare_exact_match
+                    
+                    
+                    
+                    
+                    
+                    
+tmk::customcompression::AUX_COMPRESSION::
+
+tmk::customcompression::ImageInfoExtension::
+tmk::customcompression::ImageInfoExtension::CreateFromFrameHeader
+
+
+
+
+
+
+
+
+
+
+
+std::string suffix    = "off";
+std::string extension = ".db";
+std::string file_test = TEST_FILE_DB; // + "test_" + suffix + extension;
+
+file_test = file_test + "test_" + suffix + extension;
+
+std::filesystem::path path_toFileDB(path);
+std::filesystem::path path_toImage(path_to_root);
+
+
+
+
+
+
+//-------------------------------
+table_raw_frame_index
+SELECT data_id from table_raw_frame_index WHERE camera_id == 0 AND data_id == 0;
+
+
+
+
+
+SELECT data_id from table_raw_frame_index WHERE camera_id == 7 AND data_id == 1;
+
+
+
+
+
+//--------------------
+
+Удалить файлы Writer SQLite
+
+git rm RawCameraFrameSqlWriter.cpp
+
+git rm SqlLiteWriter.cpp
+
+
+
+
+
+
+QLITE_BUSY: cant to write in DB in insertData_tab_service!
+[SQLiteWriter] :SQLITE_BUSY: cant to write in DB in insertData_tab_service!
+[SQLiteWriter] : SQLITE_DONE: write data in table table_service in DB completed,
+[work local TearDown()] --- TearDown() --- 
+
+
+
+
+
+
+

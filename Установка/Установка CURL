@@ -1,0 +1,9 @@
+// установка CURL, если система не находит его
+
+sudo apt update && sudo apt upgrade && sudo apt install curl && sudo apt-get install libcurl4-openssl-dev
+
+
+// или
+
+sudo apt-get install curl
+sudo apt-get install libssl-dev libcurl4-openssl-dev

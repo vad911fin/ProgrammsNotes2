@@ -1,0 +1,53 @@
+The required versions of the tools for this tree are
+  autoconf 2.69
+  automake 1.15.1
+  libtool 2.2.6
+  gettext 0.14.5
+
+
+// --- Установка зависимых библиотек  ---
+sudo apt-get install libgmp-dev
+sudo apt-get install texinfo
+sudo pip install libctf    // скачать                                                     :  git clone https://github.com/rootfoo/libctf.git    
+                           // затем  в директории содержащей setup.py   выполнить команду :  sudo pip install .
+sudo apt-get install  libiberty-dev                           
+makeinfo
+
+
+
+
+// --- Установка GDB ---
+
+wget "http://ftp.gnu.org/gnu/gdb/gdb-12.1.tar.gz"
+
+tar -xvzf gdb-12.1s.tar.gz
+
+cd gdb-12.1
+gdb-12.1$ ./configure
+gdb-12.1$ make
+gdb-12.1$ checkinstall
+
+
+--- или ---
+mkdir build
+cd build
+CC=gcc ../configure
+make
+
+
+
+
+// --- Удалить GDB ---
+
+sudo apt-get remove gdb                // This will remove just the gdb package itself.
+
+sudo apt-get remove --auto-remove gdb  // This will remove the gdb package and any other dependant packages which are no longer needed.
+
+
+//--------------------------------------------------------------------
+// --- Очистка не собранных до конца  файлов ---
+ run `make distclean' and/or `rm ./config.cache'
+ 
+ make distclean
+
+//--------------------------------------------------------------------

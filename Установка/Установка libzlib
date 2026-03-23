@@ -1,0 +1,19 @@
+Download Zlib by using the following command (please check the version and replace the zlib version string VERSION with the version you need):
+
+wget http://www.zlib.net/zlib-VERSION.tar.gz
+wget http://www.zlib.net/zlib-1.2.12.tar.gz
+Extract the file from the downloaded package:
+
+tar -xvzf zlib-VERSION.tar.gz
+tar -xvzf zlib-1.2.12.tar.gz
+Enter the directory where the package is extracted:
+
+cd zlib-VERSION
+cd zlib-1.2.12
+Now configure Zlib directory:
+
+./configure --prefix=/usr/local/zlib
+Replace “/usr/local/zlib” above with the directory path where you want to copy the files and folders. Check whether you get any error message. Compile and install Zlib. If you are root run the following:
+
+sudo make install
+Library has bee successfully installed.

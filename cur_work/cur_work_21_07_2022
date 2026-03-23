@@ -1,0 +1,191 @@
+    sqlite3_stmt* _pStmt_get_tabs_by_frame_id_withCameraID;   // we set (camera_id (on) and record limits (on) (rec_from and rec_innerJoin) ) -  to use
+    
+    sqlite3_stmt* _pStmt_get_tabs_withCameraID;               // we set (camera_id (on) and record limits (off) ) - use innerJoin for 2 tab: table_data and table_raw_frame_index   // +
+
+    sqlite3_stmt* _pStmt_get_tabs_by_data_id_woCameraID;      // we set (camera_id (off) and record limits (on))  - use innerJoin for 2 tab: table_data and table_raw_frame_index   // +
+    
+    sqlite3_stmt* _pStmt_get_tabs_all_records;                // we set (camera_id (off) and record limits (off))  -use innerJoin for 2 tab: table_data and table_raw_frame_index   // +
+    
+    
+    
+    
+
+enum FILTER_MODE 
+{
+    NO_FILTER,
+    FILTER_DATA_ID,
+    FILTER_FRAME_ID,
+    FILTER_SET_CAMERA_ID,                         // set option camera_id  - (get all records with pointed camera_id, filter all records with data_id <= 1)
+    
+    FILTER_SET_RECORD_ID,                         // set option rec_from, rec_to  (all records by data_id with range: rec_from - rec_to)
+    FILTER_SET_CAMERA_ID_AND_SET_RECORD_ID,       // set option camera_id and  option rec_from, rec_to  (all records by frame_id with range: rec_from - rec_to)
+    FILTER_NOTSET_CAMERA_ID_AND_NOTSET_RECORD_ID, // options camera_id and  rec_from, rec_to  - not setted (get all records with all camera_id, records with data_id <= 1) - all records
+};
+
+//----------------------------------------------------------------------------------
+
+
+std::string sql = "SELECT tab_raw.*, tab.*
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id="+ cameraID_str + ";";
+
+std::string sql = "SELECT tab_raw.*, tab.*                            \
+                       FROM table_data as tab                         \
+                       INNER JOIN table_raw_frame_index as tab_raw    \
+                       ON tab.id = tab_raw.data_id                    \
+                       WHERE tab_raw.camera_id= ? ";                         // wait 1 parametr : cameraID,
+
+
+
+SELECT tab_raw.*, tab.*
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id= 1;
+
+
+//--- rename ---
+tabs_by_data_id_withCameraID
+
+make_get_tabs_by_data_id_withCameraID(sqlite3_stmt*& pStmt)
+
+make_get_tabs_withCameraID(sqlite3_stmt*& pStmt)
+
+
+//----------------------------------------------------------------------------------
+SELECT tab_raw.*, tab.*
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id= 67;
+
+fields in tab innerJoin: 
+
+id
+data_id
+frame_id
+camera_id
+compressed_type
+timestamp
+time_ms
+time_nanosec
+time_text
+sync_info
+reserved
+id
+timestamp
+time_text
+sync_info
+size
+data
+
+//----------------------------------------------------------------------------------
+
+
+SELECT tab_raw.id, tab_raw.data_id, tab_raw.frame_id, tab_raw.camera_id,
+       tab_raw.compressed_type, tab_raw.timestamp, tab_raw.time_ms, tab_raw.time_nanosec, tab_raw.time_text,
+       tab_raw.sync_info, tab_raw.reserved,
+       tab.size, tab.data
+
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.camera_id= 67;
+
+//----------------------------------------------------------------------------------
+
+tab_raw.id,               INTEGER   0
+tab_raw.data_id,          INTEGER   1
+tab_raw.frame_id,         INTEGER   2
+tab_raw.camera_id,        INTEGER   3
+tab_raw.compressed_type,  INTEGER   4     
+tab_raw.timestamp,        INTEGER   5
+tab_raw.time_ms,          INTEGER   6
+tab_raw.time_nanosec,     INTEGER   7       
+tab_raw.time_text,        TEXT      8
+tab_raw.sync_info,        INTEGER   9
+tab_raw.reserved,         INTEGER   10
+ 
+tab.size,                 INTEGER   11
+tab.data                  BLOB      12
+
+//----------------------------------------------------------------------------------
+
+
+
+
+_pStmt_get_tabs_withCameraID             -> _pStmt_get_blob_withCameraID;
+_pStmt_get_tabs_by_data_id_woCameraID    -> _pStmt_get_blob_withRecordsRange;   -> _pStmt_get_blob_by_data_id_withRecordsRange;
+_pStmt_get_tabs_by_frame_id_withCameraID -> _pStmt_get_blob_withCameraID_withRecordRange;
+
+//----------------------------------------------------------------------------------
+
+SELECT tab_raw.id, tab_raw.data_id, tab_raw.frame_id, tab_raw.camera_id,
+                       tab_raw.compressed_type, tab_raw.timestamp, tab_raw.time_ms, tab_raw.time_nanosec, tab_raw.time_text,
+                       tab_raw.sync_info, tab_raw.reserved,
+                       tab.size, tab.data
+                       FROM table_data as tab
+                       INNER JOIN table_raw_frame_index as tab_raw
+                       ON tab.id = tab_raw.data_id
+                       WHERE tab_raw.data_id >= 1
+
+
+//----------------------------------------------------------------------------------
+make_get_blob_all_records
+make_get_blob_all_records(_pStmt_get_blob_all_records);
+//-----------------------------------------------------------------------------------
+
+
+read_saveBlob_fromInnerJoinTabs -> read_blob_4mode
+//-----------------------------------------------------------------------------------
+
+
+ int read_blobs_4mode  (
+                            void*                        pbuffer,    // pbuffer  -  pointer to blob of data
+                            size_t&                      buf_size,   // buf_size - length of data pointed to by pbuffer in bytes, example: 15425 bytes
+                            const std::string&           path,       // path to the saving files
+                            const std::string&           filename,   // filename, which will used in process of saving on HDD
+                            const std::string&           extension,  // pointed extension of the result file
+                            size_t                       cameraID,
+                            const tmk::types::ImageInfo& imageInfo,
+                            size_t                       rec_from,
+                            size_t                       rec_to,
+                            const FILTER_MODE            mode
+                         );
+
+//-----------------------------------------------------------------------------------
+
+
+SELECT tab_raw.id, tab_raw.data_id, tab_raw.frame_id, tab_raw.camera_id,
+       tab_raw.compressed_type, tab_raw.timestamp, tab_raw.time_ms, tab_raw.time_nanosec, tab_raw.time_text,
+       tab_raw.sync_info, tab_raw.reserved,
+       tab.size, tab.data
+FROM table_data as tab
+INNER JOIN table_raw_frame_index as tab_raw
+ON tab.id = tab_raw.data_id
+WHERE tab_raw.data_id >= 1 AND tab_raw.data_id <= 5
+
+//-----------------------------------------------------------------------------------
+
+
+
+// Read a complex Select by InnerJoin for               blob from database db. Return an SQLite error code.
+int SqlLiteReader::read_blobs_4mode (  
+                                      void*                        pbuffer,        // pbuffer  -  pointer to blob of data
+                                      size_t&                      buf_size,       // buf_size - length of data pointed to by pbuffer in bytes, example: 15425 bytes
+                                      const std::string&           path,           // path to the saving files
+                                      const std::string&           filename,       // filename, which will used in process of saving on HDD
+                                      const std::string&           extension,      // pointed extension of the result file
+                                      size_t                       cameraID,
+                                      const tmk::types::ImageInfo& imageInfo,
+                                      size_t                       rec_from,
+                                      size_t                       rec_to,
+                                      const FILTER_MODE            mode
+                                   )
+
+
+
+
+

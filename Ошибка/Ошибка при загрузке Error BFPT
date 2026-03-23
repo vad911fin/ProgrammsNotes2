@@ -1,0 +1,1 @@
+BFPT parsing failed. Please consider using SPI_NOR_SKIP_SFDP when declearing the flash.

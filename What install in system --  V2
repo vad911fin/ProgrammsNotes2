@@ -1,0 +1,428 @@
+// -- for Ubuntu 22.04  19.02.2023 by vad. V2    --
+// -- CMAKE PARAMETRS for BUILD --
+ BUILD_SHARED_LIBS                true
+ CMAKE_POSITION_INDEPENDENT_CODE  true
+ CMAKE_CUDA_ARCHITECTURES         35;37;50;52;60;61;70;75;80;86
+ 
+ ENABLE_CXX11=ON
+ 
+ 
+ 
+ cmake .. -GNinja -DBUILD_SHARED_LIBS=ON  -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_CUDA_ARCHITECTURES="35;37;50;52;60;61;70;75;80;86"  -DCUDA_NVCC_FLAGS="--std c++14"
+ 
+ export PATH="$PATH:/usr/local/lib/boost_1.81/include"
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/boost_1.81/lib
+ 
+ echo $PATH
+ echo $LD_LIBRARY_PATH
+     
+export PATH="$PATH:/usr/lib/x86_64-linux-gnu"      
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/x86_64-linux-gnu
+//----------------
+
+
+001   -- Flex and Bison
+     sudo apt install flex
+     sudo apt install bison
+     sudo apt install ninja-build
+     sudo apt install ant
+     sudo apt install maven
+     sudo apt install manpages-dev automake autoconf
+     
+     
+002   -- OpenGL
+      sudo apt install freeglut3-dev
+      sudo apt install mesa-utils
+
+
+003  -- git
+     sudo apt install git
+     git config --global user.name "Vadim Yarmushov"
+     git config --global user.email vad_911@mail.ru
+
+
+004  -- mc
+     sudo apt install mc
+
+005  -- gcc
+     sudo apt -y install build-essential
+     sudo apt install gcc-9 g++-9
+     sudo apt install gcc-10 g++-10
+     sudo apt install gcc-11 g++-11
+     sudo apt install gcc-12 g++-12
+     
+006  -- hdf5     
+     sudo apt install -y libhdf5-dev
+     
+     
+     
+007. -- assembler
+     sudo apt install nasm  
+     
+     
+
+008. Установил Java JDK
+     sudo apt install openjdk-8-jdk        // становка 8 й версии JDK
+     sudo apt install openjdk-11-jdk       // становка 11 й версии JDK
+     sudo apt install openjdk-18-jdk       // становка 18 й версии JDK     
+     
+     
+     
+009. -- gfortran
+     sudo apt install gfortran     
+     
+
+
+010 -- VS code + extensions
+
+
+
+011. sudo apt install -y liblzma-dev
+012. sudo apt install liblz4-1  liblz4-dev liblz4-tool lz4 
+     sudo apt install libzstd-dev
+     sudo apt install libzip-dev
+     sudo apt install libb2-1 libb2-dev
+     sudo apt install bzip2 libbz2-1.0  libbz2-dev
+
+
+013.  sudo apt install libicu-dev
+
+
+014.  sudo apt install libgoogle-glog-dev
+
+
+015.  fmt
+
+// --- make stage image №2  in TimeShift ---
+
+016  -- openMPI
+     sudo apt install libopenmpi-dev libopenmpi3  openmpi-bin  openmpi-common openmpi-doc
+
+
+
+017  install boost 1.81.0 :
+
+       Скачивай  
+        boost_1_81_0.tar.bz2
+        
+        файл boost_1_81_0.tar.gz - не используй не получится собрать в Ubuntu
+        -- how add MPI
+        -- https://masumhabib.com/blog/how-to-install-the-boost-library-with-mpi-and-without-root-access/
+
+
+      -- install boost in folder:  /usr/local/lib/libboost_1.81
+
+       ./bootstrap.sh --prefix=/usr/local/lib/libboost_1.81
+        sudo ./b2
+        
+        
+        sudo ./b2 install
+        
+        
+        
+       sudo gedit .bashrc
+       or
+       sudo gedit ~/.profile  
+        
+       ########### install path to BOOST ##########
+       ### 
+       export PATH="$PATH:/usr/local/lib/libboost_1.81/include"
+       export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/libboost_1.81/lib     
+     
+     
+// --- make stage image №3  in TimeShift ---
+     
+018  -- Clang
+     // sudo apt install clang                                   // -- this install clang14  // don't use it
+     // sudo apt install clang lldb lld                          // -- this install clang14  // don't use it
+     sudo apt install clang-15 clangd-15 libclang-15-dev         // -- this install clang15
+
+
+
+019  -- md4c
+     sudo apt install libmd4c-dev  libmd4c-html0 libmd4c-html0-dev libmd4c0
+     
+020   -- qt dependancy
+      sudo apt install libgl1-mesa-dev libvulkan-dev libxcb-xinput-dev libxcb-xinerama0-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-randr0 libxcb-icccm4
+
+021   -- ffmpeg
+      sudo apt install ffmpeg  ffmpeg-doc libavcodec-dev libavcodec-extra   libavdevice-dev  libavfilter-dev  libavfilter-extra    libavformat-dev libavformat-extra  libavutil-dev  libpostproc-dev  libswresample-dev  libswscale-dev 
+     
+022   -- some multimedia
+      sudo apt install libfaac-dev libmp3lame-dev libvorbis-dev
+      sudo apt install libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev
+      sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+      sudo apt-get install libprotobuf-dev protobuf-compiler
+      
+       ---  VTK
+      sudo apt-get install python3-vtk7
+
+      --- libva
+      sudo apt-get install libva-dev
+     
+      --- gtk2.0 ---
+      sudo apt-get install libgtk2.0-dev
+    
+      --- dc1394 ---
+      sudo apt install libdc1394-dev
+      
+      ---зависимости для установки Aravis ---
+     становить зависимую библиотеку: 
+     sudo apt-get install libxml2-dev
+     sudo apt-get install libusb-1.0
+     sudo apt install gobject-introspection
+
+     для установки glib-2.0
+     sudo apt-get install libperl-dev
+     sudo apt-get install libgtk2.0-dev
+      
+     sudo apt install libilmbase-dev
+     sudo apt install libopenexr-dev
+     sudo apt install libtbb2
+     sudo apt install libv4l-dev
+     sudo apt install libv4l2rds0
+     sudo apt install openexr python3-numpy
+     sudo apt-get -y install x264 v4l-utils
+      
+      
+      
+      
+         
+023    -- GTK  
+       sudo apt-get install libgtk-3-dev
+
+
+024   -- postgresql      
+      sudo apt install libpq-dev postgresql-server-dev-all
+ 
+     
+025   -- CURL 
+      sudo apt install curl
+     
+022  -- Qt
+    // -- use this command 
+     -- Qt5        
+      sudo apt install -y qtcreator qtbase5-dev qt5-qmake qtbase5-examples qtdeclarative5-examples   
+      sudo apt install libfontconfig1 build-essential mesa-common-dev libglu1-mesa-dev
+      sudo apt install qt5-qmake qttools5-dev qttools5-dev-tools qtwebengine5-dev libqt5svg5-dev libqt5websockets5-dev
+
+     // -- from source
+     ./configure -prefix $PWD/qtbase
+     cmake --build .
+     export LLVM_INSTALL_DIR=/usr/lib/llvm-15
+     echo $LLVM_INSTALL_DIR 
+     
+     
+
+   made point in timeshift
+//----------------------------------------------------------------
+
+023  install nvidia_video_drv 415 + CUDA + CUDNN
+
+023  -- TensorRT
+     -- download TensorRT 
+      https://developer.nvidia.com/nvidia-tensorrt-8x-download
+     -- install TensorRT
+     https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html#downloading
+
+     Install TensorRT from the Debian local repo package. Replace ubuntuxx04, 8.x.x, and cuda-x.x with your specific OS version, TensorRT version, and CUDA version
+     os="ubuntuxx04"
+     tag="8.x.x-cuda-x.x"
+
+     result : 
+     os="ubuntu2204"
+     tag="8.5.3-cuda-11.8"
+     sudo dpkg -i nv-tensorrt-local-repo-${os}-${tag}_1.0-1_amd64.deb
+     sudo cp /var/nv-tensorrt-local-repo-${os}-${tag}/*-keyring.gpg /usr/share/keyrings/
+     
+     /*--*/ -- install pip
+     sudo apt install python3-pip
+     
+     
+      -- If using Python 3.x:
+     python3 -m pip install numpy
+     sudo apt install python3-libnvinfer-dev
+     -- The following additional packages will be installed:
+     python3-libnvinfer
+     -- If you plan to use TensorRT with TensorFlow:
+     python3 -m pip install protobuf
+     sudo apt install uff-converter-tf
+     -- The graphsurgeon-tf package will also be installed with the preceding command.
+
+     If you would like to run the samples that require ONNX graphsurgeon or use the Python module for your own project, run:
+     python3 -m pip install numpy onnx
+     sudo apt install onnx-graphsurgeon
+     
+024.  FLAC     
+      sudo apt -y install libflac++6v5
+      sudo apt install libsndfile1-dev    
+     
+     
+     sudo apt install libopus-dev libmp3lame-dev libfdk-aac-dev libvpx-dev libx264-dev yasm libass-dev libtheora-dev libvorbis-dev mercurial cmake build-essential
+     sudo apt install libpostproc-dev
+     
+     sudo apt install build-essential libxmu-dev libxi-dev libgl-dev   
+     sudo apt install libglew-dev
+       
+     sudo apt install build-essential libxmu-dev libxi-dev libgl-dev   
+     sudo apt install libglew-dev
+     
+     
+     sudo apt install libcholmod3
+     sudo apt install libcholmod2
+     sudo apt install libblas3 libcamd2 libccolamd2 libgcc-s1 libgomp1 liblapack3 libmetis5 libsuitesparseconfig5
+     
+     
+     sudo apt install libsuperlu5
+     sudo apt install libadolc-dev
+     sudo apt install libatlas-base-dev
+
+
+     sudo apt install libfl-dev               
+     sudo apt install libgtg0 libgtg-dev       
+     sudo apt install  libmpfr-dev libgmp-dev libmpfr6 libmpfr-doc             
+     
+     sudo apt install hwloc
+        
+        -- FFTW
+        sudo apt install fftw-dev
+        sudo apt install fftw3
+        sudo apt install libfftw3-bin
+        sudo apt install libfftw3-dev
+        
+        -- UMFPACK
+        sudo apt install libsuitesparse-dev
+        sudo apt install libsuitesparse-doc
+        
+        
+025. sudo apt install *gflags*
+
+025A.  eigen
+         cd build_dir
+         cmake source_dir
+         make install
+         
+         
+
+026  -- ceres
+
+sudo apt-get install cmake
+# google-glog + gflags
+sudo apt-get install libgoogle-glog-dev libgflags-dev
+# Use ATLAS for BLAS & LAPACK
+sudo apt-get install libatlas-base-dev
+# Eigen3
+sudo apt-get install libeigen3-dev
+# SuiteSparse (optional)
+sudo apt-get install libsuitesparse-dev        
+        
+        tar zxf ceres-solver-2.1.0.tar.gz
+        mkdir ceres-bin
+        cd ceres-bin
+        cmake ../ceres-solver-2.1.0
+        make -j3
+        make test
+        # Optionally install Ceres, it can also be exported using CMake which
+        # allows Ceres to be used without requiring installation, see the documentation
+        # for the EXPORT_BUILD_DIR option for more information.
+        # make install -- dont use
+        sudo checkinstall
+        
+027     Colmap    
+        git clone https://github.com/colmap/colmap.git
+        cd colmap
+        git checkout dev
+        mkdir build
+        cd build
+        cmake .. -GNinja
+        ninja
+        sudo ninja install
+
+
+      Error:
+         Another issue has reported the building error:
+         In file included from /usr/local/include/ceres/ceres.h:65,
+                 from /home/vadim/3rdparty/colmap_3.8/colmap/src/base/essential_matrix.h:39,
+                 from /home/vadim/3rdparty/colmap_3.8/colmap/src/base/essential_matrix.cc:32:
+         /usr/local/include/ceres/product_manifold.h:274:36: error: ‘void_t’ is not a member of ‘std’
+
+         #1482
+      Solvetion:
+         Use ceres 2.0 or 2.1 instead of master branch.
+        
+        
+        
+        
+        error: /colmap/src/base/image.cc:120:3: error: ‘assert’ was not declared in this scope
+        
+        Solve:
+        insert line in file:  colmap/src/base/image.cc:
+        
+        #include <cassert>
+        
+        
+        
+        comment form  sudo ninja install
+        Set runtime path of "/usr/local/bin/colmap" to ""
+        
+        
+028.    Install graphic
+         sudo apt install libpng-tools libpng-dev  libtiff-dev libgif-dev libopenjp2-7-dev libjpeg-dev libopenexr-dev libwebp-dev 
+         
+029.    VTK
+         git clone https://github.com/Kitware/VTK.git
+
+         --- все остальное стандартно  ---
+         mkdir build
+         cd build
+         cmake ..
+         make -j16
+         sudo checkinstall         
+        
+        
+030     leptonica
+ 
+031     tesseract
+ 
+032     aravis
+ 
+ 
+033     MKL 
+        sudo apt install intel-mkl libmkl-dev        
+        
+034         --- SDL2 ---
+       sudo apt install libsdl2-2.0-0
+       sudo apt-get install libsdl2-dev
+       
+035   SFML       
+       git clone  https://github.com/SFML/SFML.git
+
+       #FLAC
+       sudo apt install flac
+       sudo apt install libflac-dev 
+       
+       
+       
+036    -- Eigen
+       sudo apt install libeigen3-dev
+        cmake .. -GNinja -DBUILD_SHARED_LIBS=ON  -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+        
+        
+037     -- TBB
+        sudo apt install libtbb-dev        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        

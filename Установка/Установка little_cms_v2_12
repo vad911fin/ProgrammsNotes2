@@ -1,0 +1,24 @@
+Установка из репозитория
+https://github.com/mm2/Little-CMS/releases
+
+
+
+sudo apt install liblcms2-utils
+
+//-------------------------------------------------------
+
+https://github.com/LuaDist/lcms
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/Little-CMS/lib-littlecms-byvadim-v2-12_2.12-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r lib-littlecms-byvadim-v2-12
+
+**********************************************************************
+
+

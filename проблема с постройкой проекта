@@ -1,0 +1,32 @@
+проблема с постройкой проекта 
+conversion from ‘const nlohmann::basic_json<>’ to ‘fmt::v7::detail::value<fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char> >’ is ambiguous
+[build]  1438 |   return check<T>(arg_mapper<Context>().map(val));
+
+31.10.2022   Merge pull request #143 from tmk-org/v2/fix/FLIR-support                                           afe7dd0d
+31.10.2022   Merge pull request #142 from tmk-org/v2/feature/TMKDCL-802-buffering_in_UpdatableFrameStorage      6f2ddac1
+03.10.2022   Merge pull request #147 from tmk-org/v2/bug/TMKDCL-850-sigfault-on-camera-locked                   c7bc81b1
+14.11.2022   Merge pull request #148 from tmk-org/v2/feature/TMKDCL-778_resource_monitor                        24a07333
+
+
+
+
+
+ In file included from /usr/local/include/fmt/format.h:44,
+[build]                  from /usr/local/include/fmt/ostream.h:13,
+[build]                  from /usr/local/include/fmt/printf.h:14,
+[build]                  from /home/vadim/Projects/Temp/TMK-DCL2/libcommon/log/include/log/trace.h:8,
+[build]                  from /home/vadim/Projects/Temp/TMK-DCL2/libcommon/include/libcommon/RuntimeError.h:16,
+[build]                  from /home/vadim/Projects/Temp/TMK-DCL2/libcommon/include/libcommon/config_exceptions.h:6,
+[build]                  from /home/vadim/Projects/Temp/TMK-DCL2/libcommon/include/libcommon/FromJsonAcceptor.h:8,
+[build]                  from /home/vadim/Projects/Temp/TMK-DCL2/libcommon/tests/configuration/to_json_from_json_acceptors_tests.cpp:3:
+[build] /usr/local/include/fmt/core.h: In instantiation of ‘fmt::v7::detail::value<Context> fmt::v7::detail::make_arg(const T&) [with bool IS_PACKED = true; Context = fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char>; fmt::v7::detail::type <anonymous> = fmt::v7::detail::type::custom_type; T = nlohmann::basic_json<>; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]’:
+[build] /usr/local/include/fmt/core.h:1589:64:   required from ‘fmt::v7::format_arg_store<Context, Args>::format_arg_store(const Args& ...) [with Context = fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char>; Args = {nlohmann::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long int, long unsigned int, double, std::allocator, nlohmann::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> > >}]’
+[build] /usr/local/include/fmt/core.h:1605:18:   required from ‘fmt::v7::format_arg_store<Context, Args ...> fmt::v7::make_format_args(const Args& ...) [with Context = fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char>; Args = {nlohmann::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long int, long unsigned int, double, std::allocator, nlohmann::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> > >}]’
+[build] /usr/local/include/fmt/printf.h:655:68:  required from ‘std::__cxx11::basic_string<Char> fmt::v7::sprintf(const S&, const Args& ...) [with S = const char*; Args = {nlohmann::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long int, long unsigned int, double, std::allocator, nlohmann::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> > >}; Char = char]’
+[build] /home/vadim/Projects/Temp/TMK-DCL2/libcommon/log/include/log/trace.h:99:32:   required from ‘static std::string tmk::common::log::CallToPrintf<tupleSize, std::tuple<_UTypes ...>, std::integer_sequence<long unsigned int, _Idx ...> >::InvokePrintf(Args& ...) [with long unsigned int tupleSize = 2; Args = {const char*, nlohmann::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long int, long unsigned int, double, std::allocator, nlohmann::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> > >}; long unsigned int ...idxs = {1}; std::string = std::__cxx11::basic_string<char>]’
+[build] /home/vadim/Projects/Temp/TMK-DCL2/libcommon/log/include/log/trace.h:123:127:   required from ‘std::enable_if_t<(is_same_v<typename std::tuple_element<0, std::tuple<_Tps ...> >::type, const char*> && (sizeof... (Args) > 1)), void> tmk::common::log::console(Args ...) [with Args = {const char*, nlohmann::basic_json<std::map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long int, long unsigned int, double, std::allocator, nlohmann::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> > >}; std::enable_if_t<(is_same_v<typename std::tuple_element<0, std::tuple<_Tps ...> >::type, const char*> && (sizeof... (Args) > 1)), void> = void; typename std::tuple_element<0, std::tuple<_Tps ...> >::type = const char*]’
+[build] /home/vadim/Projects/Temp/TMK-DCL2/libcommon/tests/configuration/to_json_from_json_acceptors_tests.cpp:293:5:   required from here
+[build] /usr/local/include/fmt/core.h:1438:49: error: conversion from ‘const nlohmann::basic_json<>’ to ‘fmt::v7::detail::value<fmt::v7::basic_printf_context<fmt::v7::detail::buffer_appender<char>, char> >’ is ambiguous
+[build]  1438 |   return check<T>(arg_mapper<Context>().map(val));
+[build]       |                                                 ^
+

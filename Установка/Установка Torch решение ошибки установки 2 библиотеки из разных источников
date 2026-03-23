@@ -1,0 +1,937 @@
+
+[cmake] 
+[cmake] -- Configuring done
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:216 (add_library):
+[cmake]   Cannot generate a safe runtime search path for target dclalgo because files
+[cmake]   in some directories may conflict with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   AzimuthEvaluationTests because files in some directories may conflict with
+[cmake]   libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:280 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target ZenithEvaluationTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:282 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   PolarDecompositionTests because files in some directories may conflict with
+[cmake]   libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:284 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target PolarExpandTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:286 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target MapToMatTests because
+[cmake]   files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:288 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target ImagesTests because
+[cmake]   files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:290 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target EdgeAwareTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:292 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target ImageHolderTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:294 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   ImageSegmentationTests because files in some directories may conflict with
+[cmake]   libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:296 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target ReconstructorTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:297 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target CylinderModelTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:299 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   ReconstructionUtilsTests because files in some directories may conflict
+[cmake]   with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:301 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   ShellParametersCalculatorTests because files in some directories may
+[cmake]   conflict with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:303 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target MathTests because
+[cmake]   files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:305 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target MandrelDetectorTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:307 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:267 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target CircleModelTests
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:309 (add_algorithm_test)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:274 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   BaseDNNRoiClassifierTests because files in some directories may conflict
+[cmake]   with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] Call Stack (most recent call first):
+[cmake]   libdclalgo/CMakeLists.txt:334 (add_algorithm_test_with_additional_libraries)
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/CMakeLists.txt:341 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   TorchSFPSinglePixelShiftEvaluatorTests because files in some directories
+[cmake]   may conflict with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/tools/CMakeLists.txt:5 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target Expander because
+[cmake]   files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at libdclalgo/tools/CMakeLists.txt:8 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target getImageMaps because
+[cmake]   files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] _CMAKE_CUDA_WHOLE_FLAG
+[cmake] CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+[cmake] Missing variable is:
+[cmake] CMAKE_CUDA_COMPILE_OBJECT
+[cmake] CMake Warning at middleBlocks/billet_processing/CMakeLists.txt:23 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target billet_processing
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at middleBlocks/contour_densifier/CMakeLists.txt:23 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target contour_densifier
+[cmake]   because files in some directories may conflict with libraries in implicit
+[cmake]   directories:
+[cmake] 
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at middleBlocks/mandrel_dnn_reconstructor/CMakeLists.txt:23 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   mandrel_dnn_reconstructor because files in some directories may conflict
+[cmake]   with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] CMake Warning at middleBlocks/mandrel_dnn_postprocessor/CMakeLists.txt:23 (add_executable):
+[cmake]   Cannot generate a safe runtime search path for target
+[cmake]   mandrel_dnn_postprocessor because files in some directories may conflict
+[cmake]   with libraries in implicit directories:
+[cmake] 
+[cmake]     runtime library [liblzma.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libsqlite3.so.0] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libtbb.so.12] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_lp64.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_intel_thread.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmkl_core.so] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5OpenGL.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Widgets.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Gui.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libQt5Core.so.5] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmpxx.so.4] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libmpfr.so.6] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake]     runtime library [libgmp.so.10] in /usr/lib/x86_64-linux-gnu may be hidden by files in:
+[cmake]       /home/vadim/anaconda3/lib
+[cmake] 
+[cmake]   Some of these libraries may not be found correctly.
+[cmake] 
+[cmake] 
+[cmake] -- Generating done
+[cmake] CMake Generate step failed.  Build files cannot be regenerated correctly.
+[proc] The command: /home/vadim/.local/bin/cmake --no-warn-unused-cli -DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=TRUE -DCMAKE_BUILD_TYPE:STRING=Debug -DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc -DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++ -S/home/vadim/Projects/task/task_879/TMK-DCL2 -B/home/vadim/Projects/task/task_879/TMK-DCL2/build -G Ninja exited with code: 1 and signal: null
+

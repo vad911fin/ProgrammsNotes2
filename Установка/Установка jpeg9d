@@ -1,0 +1,46 @@
+https://ijg.org
+
+с сайта для linux качай архив jpegsrc.v9d.tar.gz
+другой архив  jpegsr9d.zip   -- для Windows, проблемы с кодировкой!!! Смотри внимательно!!!
+
+// 
+
+	./configure
+	make
+	make test
+If that doesn't complain, do
+	make install
+	
+	
+//-----------------------------------------------------	
+# на команду 
+./configure
+
+#выскакивает ошибка:
+configure: error: cannot run /bin/bash ./config.sub
+
+# установить dos2unix
+sudo apt install dos2unix
+
+# в текущей папке где нахожится файл configure выполнить команду
+dos2unix *
+
+# можно снова попробовать команду
+ ./configure
+ 
+ 
+ 
+ 
+ 
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/jpeg-9d/libjpeg9d-vadim_9d-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libjpeg9d-vadim
+
+**********************************************************************
+

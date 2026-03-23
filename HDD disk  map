@@ -1,0 +1,398 @@
+# --- добавить в fstab ---
+
+
+
+/dev/sda3: LABEL="MovB" BLOCK_SIZE="512" UUID="01D1FA5E7AA74F30" TYPE="ntfs" PARTUUID="f2662d1d-f857-55da-32a2-6f1f7c0e8aef"
+
+# add my old hdd disk from windows
+UUID="F2AEDC35AEDBF059"  /home/vadim/old_comp/MovA        ntfs-3g defaults,uid=1000    0 0   # /dev/sda2 
+UUID="01D1FA5E7AA74F30"  /home/vadim/old_comp/MovB        ntfs-3g defaults,uid=1000    0 0   # /dev/sda3
+UUID="01D1FA5E6F814E30"  /home/vadim/old_comp/Movie       ntfs-3g defaults,uid=1000    0 0   # /dev/sdc7 
+
+
+UUID="01D1FA5E6D085EF0"   /home/vadim/old_comp/CPP        ntfs-3g defaults,uid=1000    0 0   # /dev/sdc6 
+UUID="01D1FA5E596C3AB0"   /home/vadim/old_comp/Photo      ntfs-3g defaults,uid=1000    0 0   # /dev/sdd5
+UUID="01D1FA5E6A881CB0"   /home/vadim/old_comp/Family     ntfs-3g defaults,uid=1000    0 0   # /dev/sdc5
+UUID="A454D40854D3DADE"   /home/vadim/old_comp/Distr      ntfs-3g defaults,uid=1000    0 0   # /dev/sdc1
+UUID="340E957A0E9535B8"   /home/vadim/old_comp/Office     ntfs-3g defaults,uid=1000    0 0   # /dev/sdd1
+UUID="01D1FA5E5FC60DA0"   /home/vadim/old_comp/Books      ntfs-3g defaults,uid=1000    0 0   # /dev/sdd7
+
+
+# --- добавить в fstab ---
+
+
+# --- узнать UUID диска ---
+# sudo fdisk -l
+#----------------------------------------------------------------------------------------
+Disk /dev/loop0: 4 KiB, 4096 bytes, 8 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop1: 18,45 MiB, 19341312 bytes, 37776 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop2: 356,16 MiB, 373460992 bytes, 729416 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop3: 55,56 MiB, 58261504 bytes, 113792 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop4: 61,89 MiB, 64901120 bytes, 126760 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop5: 63,22 MiB, 66293760 bytes, 129480 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop6: 70,41 MiB, 73834496 bytes, 144208 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop7: 238,07 MiB, 249634816 bytes, 487568 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+GPT PMBR size mismatch (4294965246 != 7814037167) will be corrected by write.
+
+
+Disk /dev/sda: 3,64 TiB, 4000787030016 bytes, 7814037168 sectors
+Disk model: ST4000VN000-1H41
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: gpt
+Disk identifier: 629F6871-1DDB-4A0F-8DBF-A6AA7FEF6A76
+
+Device          Start        End    Sectors  Size Type
+/dev/sda1          34     262177     262144  128M Microsoft reserved
+/dev/sda2      264192 3291064875 3290800684  1,5T Microsoft basic data
+/dev/sda3  3291064876 7814037133 4522972258  2,1T Microsoft basic data
+
+Partition 1 does not start on physical sector boundary.
+Partition 3 does not start on physical sector boundary.
+
+
+Disk /dev/sdb: 223,57 GiB, 240057409536 bytes, 468862128 sectors
+Disk model: ADATA SU650     
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: ED40EF8D-6907-435C-97CA-AAF89C2D04DD
+
+Device       Start       End   Sectors   Size Type
+/dev/sdb1     2048      4095      2048     1M BIOS boot
+/dev/sdb2     4096   1054719   1050624   513M EFI System
+/dev/sdb3  1054720 468860927 467806208 223,1G Linux filesystem
+
+
+Disk /dev/sdc: 1,82 TiB, 2000398934016 bytes, 3907029168 sectors
+Disk model: ST32000542AS    
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x71011e40
+
+Device     Boot      Start        End    Sectors   Size Id Type
+/dev/sdc1             2048 1374986239 1374984192 655,6G  7 HPFS/NTFS/exFAT
+/dev/sdc2       1374987285 3907024064 2532036780   1,2T  f W95 Ext'd (LBA)
+/dev/sdc5       1374987348 1790749484  415762137 198,3G  7 HPFS/NTFS/exFAT
+/dev/sdc6       1790749548 2056255739  265506192 126,6G  7 HPFS/NTFS/exFAT
+/dev/sdc7       2056255803 3876304064 1820048262 867,9G  7 HPFS/NTFS/exFAT
+
+
+Disk /dev/sdd: 1,82 TiB, 2000398934016 bytes, 3907029168 sectors
+Disk model: WDC WD20EARS-00M
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xc829c829
+
+Device     Boot      Start        End    Sectors   Size Id Type
+/dev/sdd1             2048  800589134  800587087 381,7G  7 HPFS/NTFS/exFAT
+/dev/sdd2       1034967038 3907024064 2872057027   1,3T  f W95 Ext'd (LBA)
+/dev/sdd5       1415005260 2249421299  834416040 397,9G  7 HPFS/NTFS/exFAT
+/dev/sdd6       2249422848 3077521407  828098560 394,9G  7 HPFS/NTFS/exFAT
+/dev/sdd7       3077523917 3907024064  829500148 395,5G  7 HPFS/NTFS/exFAT
+/dev/sdd8       1034967040 1066215423   31248384  14,9G 82 Linux swap / Solaris
+/dev/sdd9       1066217472 1415004159  348786688 166,3G 83 Linux
+
+Partition table entries are not in disk order.
+
+
+Disk /dev/loop8: 236,8 MiB, 248299520 bytes, 484960 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop9: 164,76 MiB, 172761088 bytes, 337424 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop10: 346,33 MiB, 363151360 bytes, 709280 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop11: 248,76 MiB, 260841472 bytes, 509456 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop12: 81,26 MiB, 85209088 bytes, 166424 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop13: 91,69 MiB, 96141312 bytes, 187776 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop14: 174,78 MiB, 183271424 bytes, 357952 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop15: 174,73 MiB, 183214080 bytes, 357840 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop16: 140,84 MiB, 147685376 bytes, 288448 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop17: 45,86 MiB, 48087040 bytes, 93920 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop18: 43,63 MiB, 45748224 bytes, 89352 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop19: 47,98 MiB, 50315264 bytes, 98272 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop20: 284 KiB, 290816 bytes, 568 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop21: 284 KiB, 290816 bytes, 568 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop22: 353,93 MiB, 371126272 bytes, 724856 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop23: 348,77 MiB, 365707264 bytes, 714272 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop24: 349,89 MiB, 366882816 bytes, 716568 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop25: 295,71 MiB, 310079488 bytes, 605624 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop26: 45,93 MiB, 48156672 bytes, 94056 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/loop27: 141,13 MiB, 147984384 bytes, 289032 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+#----------------------------------------------------------------------------------------
+/dev/sdb3: UUID="61ea4e45-a034-4e9b-ad2f-c1d9b346c264" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="a9491c98-4f2b-4be3-bc3a-b37ef6798ce7"
+/dev/loop1: TYPE="squashfs"
+/dev/loop19: TYPE="squashfs"
+/dev/loop27: TYPE="squashfs"
+/dev/sdd9: UUID="0EE2-D16E" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="c829c829-09"
+/dev/sdd7: LABEL="Books" BLOCK_SIZE="512" UUID="01D1FA5E5FC60DA0" TYPE="ntfs" PARTUUID="c829c829-07"
+/dev/sdd5: LABEL="Photo" BLOCK_SIZE="512" UUID="01D1FA5E596C3AB0" TYPE="ntfs" PARTUUID="c829c829-05"
+/dev/sdd1: LABEL="Office" BLOCK_SIZE="512" UUID="340E957A0E9535B8" TYPE="ntfs" PARTUUID="c829c829-01"
+/dev/sdd8: UUID="837f8968-2ba3-4c15-92d2-39994ed0adaf" TYPE="swap" PARTUUID="c829c829-08"
+/dev/sdd6: LABEL="sys" BLOCK_SIZE="512" UUID="F460194360190DCC" TYPE="ntfs" PARTUUID="c829c829-06"
+/dev/loop17: TYPE="squashfs"
+/dev/loop8: TYPE="squashfs"
+/dev/loop25: TYPE="squashfs"
+/dev/sdb2: UUID="13FD-2CFB" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="EFI System Partition" PARTUUID="173c0096-a75e-4838-996d-7c411a85abf0"
+/dev/sdb1: PARTUUID="d8bfb659-5451-472c-848c-6cf15405b8e7"
+/dev/loop15: TYPE="squashfs"
+/dev/loop6: TYPE="squashfs"
+/dev/loop23: TYPE="squashfs"
+/dev/loop13: TYPE="squashfs"
+/dev/loop4: TYPE="squashfs"
+/dev/loop21: TYPE="squashfs"
+/dev/loop11: TYPE="squashfs"
+/dev/loop2: TYPE="squashfs"
+/dev/loop0: TYPE="squashfs"
+/dev/loop18: TYPE="squashfs"
+/dev/loop9: TYPE="squashfs"
+/dev/loop26: TYPE="squashfs"
+/dev/sdc7: LABEL="Movie" BLOCK_SIZE="512" UUID="01D1FA5E6F814E30" TYPE="ntfs" PARTUUID="71011e40-07"
+/dev/sdc5: LABEL="Family" BLOCK_SIZE="512" UUID="01D1FA5E6A881CB0" TYPE="ntfs" PARTUUID="71011e40-05"
+/dev/sdc1: LABEL="Distr" BLOCK_SIZE="512" UUID="A454D40854D3DADE" TYPE="ntfs" PARTUUID="71011e40-01"
+/dev/sdc6: LABEL="CPP" BLOCK_SIZE="512" UUID="01D1FA5E6D085EF0" TYPE="ntfs" PARTUUID="71011e40-06"
+/dev/loop16: TYPE="squashfs"
+/dev/loop7: TYPE="squashfs"
+/dev/loop24: TYPE="squashfs"
+/dev/sda2: LABEL="MovA" BLOCK_SIZE="512" UUID="F2AEDC35AEDBF059" TYPE="ntfs" PARTUUID="27a0cb9c-05f4-4b05-9613-7dcea38f23b2"
+/dev/sda3: LABEL="MovB" BLOCK_SIZE="512" UUID="01D1FA5E7AA74F30" TYPE="ntfs" PARTUUID="f2662d1d-f857-55da-32a2-6f1f7c0e8aef"
+/dev/sda1: PARTLABEL="Mi" PARTUUID="79d9bdaa-50a7-11e6-a78f-c860006ca513"
+/dev/loop14: TYPE="squashfs"
+/dev/loop5: TYPE="squashfs"
+/dev/loop22: TYPE="squashfs"
+/dev/loop12: TYPE="squashfs"
+/dev/loop3: TYPE="squashfs"
+/dev/loop20: TYPE="squashfs"
+/dev/loop10: TYPE="squashfs"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#----------------------------------------------------------------------------------------
+
+
+
+
+
+
+/dev/sdb3: UUID="61ea4e45-a034-4e9b-ad2f-c1d9b346c264" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="a9491c98-4f2b-4be3-bc3a-b37ef6798ce7"
+
+/dev/sdd9: UUID="0EE2-D16E" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="c829c829-09"
+/dev/sdd7: LABEL="Books" BLOCK_SIZE="512" UUID="01D1FA5E5FC60DA0" TYPE="ntfs" PARTUUID="c829c829-07"
+/dev/sdd5: LABEL="Photo" BLOCK_SIZE="512" UUID="01D1FA5E596C3AB0" TYPE="ntfs" PARTUUID="c829c829-05"
+/dev/sdd1: LABEL="Office" BLOCK_SIZE="512" UUID="340E957A0E9535B8" TYPE="ntfs" PARTUUID="c829c829-01"
+/dev/sdd8: UUID="837f8968-2ba3-4c15-92d2-39994ed0adaf" TYPE="swap" PARTUUID="c829c829-08"
+/dev/sdd6: LABEL="sys" BLOCK_SIZE="512" UUID="F460194360190DCC" TYPE="ntfs" PARTUUID="c829c829-06"
+
+/dev/sdb2: UUID="13FD-2CFB" BLOCK_SIZE="512" TYPE="vfat" PARTLABEL="EFI System Partition" PARTUUID="173c0096-a75e-4838-996d-7c411a85abf0"
+/dev/sdb1: PARTUUID="d8bfb659-5451-472c-848c-6cf15405b8e7"
+/dev/sdc7: LABEL="Movie" BLOCK_SIZE="512" UUID="01D1FA5E6F814E30" TYPE="ntfs" PARTUUID="71011e40-07"
+/dev/sdc5: LABEL="Family" BLOCK_SIZE="512" UUID="01D1FA5E6A881CB0" TYPE="ntfs" PARTUUID="71011e40-05"
+/dev/sdc1: LABEL="Distr" BLOCK_SIZE="512" UUID="A454D40854D3DADE" TYPE="ntfs" PARTUUID="71011e40-01"
+/dev/sdc6: LABEL="CPP" BLOCK_SIZE="512" UUID="01D1FA5E6D085EF0" TYPE="ntfs" PARTUUID="71011e40-06"
+/dev/sda2: LABEL="MovA" BLOCK_SIZE="512" UUID="F2AEDC35AEDBF059" TYPE="ntfs" PARTUUID="27a0cb9c-05f4-4b05-9613-7dcea38f23b2"
+/dev/sda3: LABEL="MovB" BLOCK_SIZE="512" UUID="01D1FA5E7AA74F30" TYPE="ntfs" PARTUUID="f2662d1d-f857-55da-32a2-6f1f7c0e8aef"
+/dev/sda1: PARTLABEL="Mi" PARTUUID="79d9bdaa-50a7-11e6-a78f-c860006ca513"
+
+#----------------------------------------------------------------------------------------
+ short name   label                             UUID
+/dev/sda1    unknown
+/dev/sda2    MovA
+/dev/sda3    MovB
+
+/dev/sdb1
+/dev/sdb2
+/dev/sdb3
+/dev/sdb4
+
+/dev/sdc1    Distr
+/dev/sdc2    extended
+/dev/sdc5    Family
+/dev/sdc6    CPP
+/dev/sdc7    Movie
+
+/dev/sdd1    Office
+/dev/sdd2    extended
+/dev/sdd8    linux swap
+/dev/sdd9      - fat32
+/dev/sdd5     Photo
+/dev/sdd6     sys
+/dev/sdd7     Books
+
+
+//----------- подключение ---------
+
+sudo mount /dev/sda2     /home/vadim/old_comp/MovA
+sudo mount /dev/sda3     /home/vadim/old_comp/MovB
+sudo mount /dev/sdc7     /home/vadim/old_comp/Movie
+
+sudo mount /dev/sdc6    /home/vadim/old_comp/CPP
+sudo mount /dev/sdd5    /home/vadim/old_comp/Photo
+sudo mount /dev/sdc5    /home/vadim/old_comp/Family
+
+
+#----------------------------------------------------------------------------------------
+
+команды получения имен
+ls -l /dev/disk/by-uuid
+ls -l /dev/disk/by-id
+ls -l /dev/disk/by-label
+
+

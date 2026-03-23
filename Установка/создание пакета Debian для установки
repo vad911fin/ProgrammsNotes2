@@ -1,0 +1,12 @@
+sudo apt-get install checkinstall
+
+
+создание пакета
+sudo checkinstall
+
+// ответить на вопросы
+
+
+// насильная установка если есть ошибка dpkg error: “trying to overwrite file, which is also in…”
+
+sudo apt-get -o Dpkg::Options::="--force-overwrite" install pencv_4.5.1_20210428-1_amd64.deb

@@ -1,0 +1,184 @@
+# Инструкция по сборке минимального проекта:
+# заходим в каталог где будет располагаться наш проект
+# делаем рекурсивное клонирование:
+
+git clone  --recurse-submodule  https://github.com/tmk-org/TMK_DCL.git
+
+# переходим в каталог TMK_DCL
+cd TMK_DCL/
+
+# переходим в ветку dev
+git checkout dev2
+# делаем update submodule
+git submodule update
+# тянем с сервера lfyyst субмодулей
+git pull
+
+
+
+// --- использовать эту строчку ---
+git clone --recurse-submodules  git@github.com:tmk-org/TMK-DCL2.git
+
+
+// ======================== все проект стянут с сервера с библитотеками ======================
+# TMK_DCL
+General repository for TMK Projects Group. This is INTEGRATION repository.
+
+# Branches
+
+`main` - history of Releases and Tags
+`dev` - daily build repository
+`TMKDCL-xxx` - developer branches by issues in Jira for merge by pull-request strategy to dev-branch
+
+# Build and run system in docker
+
+Prepare your docker image //TODO: or use it from the project repository 
+
+//TODO: write how-to
+
+Prepare and run data sources and server (process pipeline adn tcp command server) as docker services
+
+//TODO:
+
+Prepare pipline configuration file
+Run the system manager (tcp client //TODO: or send http requessts). You can use `netcat` utility for this goals.
+
+Start the system using commands by command API
+//TODO: command specification
+
+You can attach to process for debug //TODO: write how-to
+//TODO: attach isn't testing now
+
+Obtain the results (logs) of process using `docker log ???` 
+//TODO: find the better solution then docker log
+
+# Build and run on the host system
+
+!ATTENTION! You CAN build and run this solution in SOS cases directly. Enviroment is prepared for this issue. But it's strongly NOT RECOMMENDED.
+
+Enviroment:
+```
+sudo apt install lib
+```
+Build:
+```
+git clone  --recurse-submodule  https://github.com/tmk-org/TMK_DCL.git
+cd TMK_DCL
+mkdir -p build && cd build
+cmake ..
+make -j$(nproc)
+```
+Run from build-directory
+```
+cd components
+```
+Start data source
+```
+export TEST_SOURCE_PATH="/mnt/tmk/testdb/pencil_frames_5" && bin/tmk-camera 9999 
+или 
+TEST_SOURCE_PATH="/mnt/tmk/testdb/pencil_frames_5"  bin/tmk-camera 9999
+// TEST_SOURCE_PATH="/mnt/testdb/pencil_frames_5" bin/tmk-camera 9999
+```
+Start server
+```
+  bin/tmk-server 4444
+```
+PS: you can start tmk-camera and tmk-server as daemon with 
+//TODO: check the work is correct
+```
+bin/tmk-server 4444 1
+```
+Start command tcp client
+```
+bin/tmk-manager localhost 4444
+```
+(or use `netcat` utility for this goals as `netcat localhost 4444`)
+
+// !!!! в module tmk-manager ввести строку:
+config:default
+
+
+
+Test system:
+1) Send `stop` command to server by tcp. After some waitting the system should be stopped without any errors.
+2) Send `init` command for start pipeline. 
+
+//TODO: init command by IP has paramerer - configuration .json-file for configure pipeline -- in progress
+
+//TODO: 
+
+
+
+Check that all modules are started (by default: `tmk-server`, `tmk-first`, `tmk-middle`, `tmk-last`)
+```
+ps aux | grep tmk
+```
+3) Send `stop` command. Pipeline should be stopped correctly. Check that all modules are finished.
+
+
+// небольшие изменения в использовании проекта TMK_DCL
+
+Как пользоваться:
+1) запустить камеру
+2) запустить сервер
+3) запустить tcp-менеджер
+В нем команды: 
+  config:default -- старт pipeline
+  s или stop -- стоп pipeline
+  q - выход из менеджера
+  
+  //======================================================================================  
+  
+  // проверка утечки памяти  вариант 1
+  // 0. записать два файла: vfirst.sh vmiddle.sh     в каталог TMK_DCL/build/components/bin
+  // установить права на эти файлы: chmod +x vmiddle.sh vfirst.sh
+  
+  chmod +x vmiddle.sh vfirst.sh 
+
+    
+  // 1. запустим камеру из директории :  TMK_DCL/build/components/   
+  
+  export TEST_SOURCE_PATH="/mnt/tmk/testdb/pencil_frames_5" && bin/tmk-camera 9999 
+  
+  // 2. запустим сервер
+ 
+  (valgrind --tool=memcheck --leak-check=yes bin/tmk-server 4444 2>&1) | tee mem.log
+
+  // запустим manager
+  
+  bin/tmk-manager localhost 4444
+  
+  // на запрос ввести:
+  config:default
+  
+  //======================================================================================
+
+  // проверка утечки памяти  вариант 2
+  // 1. запустим камеру из директории :  TMK_DCL/build/components/   
+  
+  export TEST_SOURCE_PATH="/mnt/tmk/testdb/pencil_frames_5" && bin/tmk-camera 9999 
+  
+  // 2. запустим сервер
+ 
+  gdb bin/tmk-server
+   
+  // на запрос программы ввести:
+  run 4444
+   
+
+  // запустим manager
+  
+  bin/tmk-manager localhost 4444
+  
+  // на запрос ввести:
+  config:default
+
+  //======================================================================================
+
+
+
+
+
+
+
+

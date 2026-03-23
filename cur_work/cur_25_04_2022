@@ -1,0 +1,152 @@
+TMKDCL-662
+
+
+ //        ----------------откуда ---------------------                                            // -------------------куда ---------------------------
+
+// --- include ---
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/include/saverSQLite    |     /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+// --- src ---                                                                                |
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source             |     /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+153651
+
+
+
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/include/saverSQLite/tmk_saver_rawDataToSQLite_load.h
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/include/saverSQLite/tmk_saver_rawDataToSQLite_write.h
+
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source/tmk_saver_rawDataToSQLite_load.cpp
+/home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source/tmk_saver_rawDataToSQLite_write.cpp
+
+
+
+                  // --- откуда ---                                                                                                               // --- куда ---
+git mv /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/include/saverSQLite/tmk_saver_rawDataToSQLite_load.h       /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/include/saverSQLite/tmk_saver_rawDataToSQLite_write.h      /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+
+tmk_saver_rawDataToSQLite_load.h
+tmk_saver_rawDataToSQLite_write.h
+
+
+/home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source/tmk_saver_rawDataToSQLite_load.cpp             /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Saver_RawDataToSQLiteDB/src/source/tmk_saver_rawDataToSQLite_write.cpp    /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+tmk_saver_rawDataToSQLite_load.cpp
+tmk_saver_rawDataToSQLite_write.cpp
+
+
+//------------------------------------
+
+
+#include  <storage/sqlite_interop/tmk_saver_rawDataToSQLite_load.h>
+#include  <storage/sqlite_interop/tmk_saver_rawDataToSQLite_write.h>
+
+
+//------------------------------------
+
+Вадим,за cherry-pick'ай коммит 4eccdb30d6204a91322d8f2b84fa8831f52055e3 из v2\demo в 624
+
+Вадим,за cherry-pic
+k'ай коммит 4eccdb30d6204a91322d8f2b84fa8831f52055e3 из v2\demo в 624
+
+
+
+git cherry-pick 4eccdb30d6204a91322d8f2b84fa8831f52055e3
+
+git cherry-pick  4eccdb30d6204a91322d8f2b84fa8831f52055e3
+
+
+
+TMKDCL-662-SQLite-file-handle-leakage
+
+writeBlob() // --- двойная финализация
+
+
+
+void SqlLiteWriter::closeDB(/*sqlite3* pDB*/) 
+{
+    
+
+    int  numberRetry      = 0;
+    bool retry            = false;
+    bool table_created    = false;
+
+
+    int rc = 0;
+    if (_pDB!=nullptr)
+    {
+        rc = sqlite3_close(_pDB);
+
+        if (rc == SQLITE_BUSY) 
+        {
+            CONSOLE("[SqlLiteWriter] in func: closeDB cant close db ");
+            retry = true;
+            numberRetry = numberRetry + 1;
+          //  std::this_thread::yield();
+        }
+
+        if (rc == SQLITE_OK)
+        {
+            
+            CONSOLE("DB closed  properly, all ok ");
+        }    
+        _pDB = nullptr;
+    }
+} // end func closeDB()
+
+
+
+814457599981040  -10 12
+
+//---------------------------------------------------------------------------------
+
+
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/image_types.h   /home/vadim/Project/TASK/TMK-DCL2/libcommon/include/libcommon/image_types.h
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/image_types.cpp             /home/vadim/Project/TASK/TMK-DCL2/libcommon/src/image_types.cpp 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

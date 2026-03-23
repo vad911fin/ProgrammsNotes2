@@ -1,0 +1,5 @@
+// =========== manual по visual studio code ========
+
+https://code.visualstudio.com/docs/cpp/config-linux
+
+[Ctrl+Shift+P] - создание  конфигурационного файла c_cpp_properties.json

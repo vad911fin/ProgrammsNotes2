@@ -1,0 +1,26 @@
+
+
+1- Avoid to use sudo when you don't need to.
+2- Since you're using Python3, the appropriate way the install a package in Python3 is using pip3.
+So the command will be as follows: pip3 install --user <package_name> Where:
+
+    pip3 is for Python3.
+
+    install to install a package using pip3.
+
+    --user to save that downloaded package in the current user directory (so you'll not need more privileges).
+
+    package_name any Python package.
+
+EDIT:
+1. Install the necessary packages for Python and ssl: sudo apt-get install libreadline-gplv2-dev libncursesw5-dev libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev
+
+    Download and unzip "Python-3.7.0.tar.xz" from https://www.python.org/ftp/python/ into your home directory.
+
+    Open terminal in that directory and run: ./configure
+
+    Build and install: sudo make && sudo make install
+
+    Install packages with: pip3 install package_name
+
+

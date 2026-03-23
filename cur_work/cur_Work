@@ -1,0 +1,448 @@
+git clone --recursive git@github.com:tmk-org/TMK-DCL2.git
+
+git clone  --recurce-submodule git@github.com:tmk-org/TMK-DCL2.git
+
+
+633 
+
+
+
+Задачи : 632, 633, 624, 637, 648, 625, 647, 655
+  https://github.com/tmk-org/TMK-DCL2
+
+
+- 633 (документация)
+  https://github.com/tmk-org/TMK-DCL2/tree/v2/feature/TMKDCL-633_docs_optionsFakeCamera_ImageCapture_Saver
+  ветка: v2/feature/TMKDCL-633_docs_optionsFakeCamera_ImageCapture_Saver
+  
+
+- 624 (рефакториг) - занимался
+
+- 637 (refactoring middle blocka) - не заводил задач, все делал в процессе реализации рабочих задач
+
+- 632 (FakeCamera читает данные SQLiteDB)  - чтение FakeCamera'ой данных записанных в новом формате (в бд SLLite) назначена Oleg Zhavoronkov  
+
+  https://github.com/tmk-org/TMK-DCL2/tree/v2/feature/TMKDCL-632_FakeCamera_loadImages_fromDB
+  ветка: v2/feature/TMKDCL-632_FakeCamera_loadImages_fromDB
+
+- 648 (Реализовать функцию экспорта данных из DB SQLite в зависимости от id камеры) - кратко: загрузить картинки на HDD из базы по camera_id
+  (в 648 также находятся окончание тестов из 625 задачи, здесь же сделал изменение SQLWriter и SQLReader - добавил поддержку многопоточности, использовал statement вместо постоянной компиляции функций) 
+
+- 648 (Многопоточность для SqlLiteReader SqlLiteWriter ) 
+  добавил поддержку многопоточности, использовал statement вместо постоянной компиляции функций
+
+  https://github.com/tmk-org/TMK-DCL2/tree/v2/feature/TMKDCL-648_export_from_SQLiteDB_by_camera_id
+  ветка: v2/feature/TMKDCL-648_export_from_SQLiteDB_by_camera_id
+  
+  
+- 625 (Unit тесты для классов задачи TMKDCL-469)
+  https://github.com/tmk-org/TMK-DCL2/tree/v2/feature/TMKDCL-625_tests_for_saver_rawSQLiteDB
+   ветка:  v2/feature/TMKDCL-625_tests_for_saver_rawSQLiteDB
+    
+- 647 (добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage) - не реализовано
+  ветка:
+
+- 655 (Сделать функцию экспорта данных из DB SQLite в зависимости от номера frame_id) - сделано
+  ветка: v2/feature/TMKDCL-655_saveOnHDD_with_frame_id
+   
+  
+
+- 660 (TMKDCL-660 определить причину возникновения артефактов на изображениях в базе SQLite)
+  ветка: v2/feature/TMKDCL-660_reason_for_artifacts_on_images
+  the reason for the artifacts in the images
+  *** снова открылась задача
+  отпочковаться от v2/demo и делать правки
+  
+  
+  
+- 563, просто откомпилировать компилятором gcc 11.1 сообщить результат компиляции Олегу (задача просто откомпилировать) задача не моя, задана всем!!!
+
+
+- 672,    TMKDCL-672 (починить неправильный формат записи цветного png изображения в БД SQLite)
+  v2/feature/TMKDCL-672_fix_pixel_format_for_saveIn_DBSQlite  - сделал
+  
+  
+  
+- 660 - определить причину возникновения артефактов при кодировании\декодировании JpegXR - выполнил
+  v2/feature/TMKDCL-660_fix_bug_in_jpegxr_compress
+  
+  
+  
+- 676 - На базе ветки v2/demo сделать прототип записи в Winnum и PostgresqlDB результата реконструкции и нахождения диаметра и длины гильзы
+ TMKDCL-676_saveTo_Winnum_andPostgresqlDB_structResult
+ отпочковаться от ветки: origin/v2/demo  создать ветку  v2/feature/TMKDCL-676_saveTo_Winnum_andPostgresqlDB_structResult 
+ перенести cherrypickom все комиты все из v2/demo
+ в  ветку  v2/feature/TMKDCL-676_saveTo_Winnum_andPostgresqlDB_structResult и там произвести все изменения
+ 
+ 
+ - 677 - Время отправляемое WriterWinnum в Winnum не соответствует требуемому формату
+  TMKDCL-677 - сделано уже в ветке 624, поэтому ветку не заводил
+  TMKDCL-677_fix_timeToWinnum
+  
+  
+  
+- 706 Добавить секцию в config.json которая будет содержать свойства структуры Result описывающей объект исследования(труба, гильза, оправка)
+v2/feature/TMKDCL-706_add_section_config_json_for_classResult
+     
+ 
+- 707 - Добавить массив объектов класса Deffect в производный класс от структуры Result 
+ v2/feature/TMKDCL-707)_add_array_Deffects_in_structResult
+ 
+ 
+- 718 - Удаление связи с базы данных и настройкой на Winnum
+ v2/feature/TMKDCL-718_fix_application_storage_client_saveToDB_removeStaticInit_ConfigJSON
+ 
+
+
+ -735  Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+  v2/feature/TMKDCL-735_add_Event_field_toWinnumSendData_as_Timestamp
+  git branch -d  v2/feature/TMKDCL-735_add_Event_field_toWinnumSendData_as_Timestamp
+ 
+ 
+ Закрыть задачи (реализация этих задач находятся в 624 задаче)
+
+- 678  - Ворнинг при сборке libjpegxr, предупреждение: the use of `tmpnam' is dangerous, better use `mkstemp'
+- 684  - разобраться с netClient_FakeCamera.cpp
+- 685  - Service_Pack.h - лишний
+- 686  - убрать зависимости от Gtest отовсюду,кроме тестов
+- 687  - не должно быть тестов рядом с исполняемыми файлами.
+ 
+ 
+ 
+ 
+ // --- делаю задачи ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+   v2/feature/TMKDCL-722_saver_RawDataToSQLite_multiThread_fix_signal_to_exit
+    
+  git checkout -b   v2/feature/TMKDCL-722_saver_RawDataToSQLite_multiThread_fix_signal_to_exit
+
+
+
+
+- 743 - Рефакторинг SQLiteExporter'a   (сделано)
+  v2/feature/TMKDCL-743_refactoringExporterSQlite
+  git checkout -b v2/feature/TMKDCL-743_refactoringExporterSQlite
+ 
+ 
+ 
+ 
+- 742 обновить инструкции по запуску приложений и эмуляции
+  v2/feature/TMKDCL-742_update_manual_for_application_TMK
+  v2/feature/TMKDCL-742_update_manual_fix_conflictMerge
+ 
+ 
+ 
+ 
+ 
+ 
+ //------------------------------------------------------------------------------------------------------------
+ - 707 - Добавить массив объектов класса Deffect в производный класс от структуры Result 
+ - 685 - Service_Pack.h - лишний
+ - 735 - Добавить к urlencoded строке посылки в виннум таймстэмп ивента
+ - 742 - обновить инструкции по запуску приложений и эмуляции
+ 
+ 
+ перенести комитты от 11 мая и 12 мая из ветки v2/demo в ветку v2/feature/TMKDCL-676_saveTo_Winnum_andPostgresqlDB_structResult:
+  1  - 484365f8ee5fbe575ebe6ef9ecf57574a716cdf4  - TMKDCL-624 compile version with class Result
+  2  - 4cb90a8a8def437d92d8d27aa1ac1378d9c14783  - addition
+  3  - fe9467a736bca75529877ca1736707f3725d742f  - TMKDCL-624 implement func save class Result in DB Postgresql
+  4  - 7155c9309e6f80e1b17e8cdf806bffcae2607ed7  - addition
+  5  - 40be0d4ca4f0332f93a497b4e1010be05a720c74  - fix create framedataset inside object "obj_demo"  
+  для cherrypick перейти на ветку в которой хочешь получить новые комиты  допустим в ветку feature и
+  сделать git  cherrypick 484365f8ee5fbe575ebe6ef9ecf57574a716cdf4 итд
+  
+ writer_ResultInRB
+ 
+
+
+
+
+// --- Делаю задачи:  --- 
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!   сделано 
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам                                             делаю
+v2/feature/TMKDCL-741_cutout_extra_unnecessary_structures
+
+
+git checkout -b v2/feature/TMKDCL-741_cutout_extra_unnecessary_structures
+
+
+  // --- сделать ---
+- 723 - datasender при завершении ловит сегфолт в 100% случаев
+- 765 - Посылать в виннум массив диаметров (сигналы CVS.D2.2.5.[1-N])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ---- Глобальный рефакторин 624 задачи ---
+//------- что слито : ----
+задачу    слить в задачу
+655             -> 648 (сделано)
+648             -> 625 (сделано)
+625             -> 632 (сделано)
+624             -> в божеский вид   (занимаюсь в текщее время, рефакторинг)
+624             -> 632 (в проекте)
+632             -> 625 (в проекте)
+
+//-------------------------------
+//---- ---
+План работ на спринт: 12/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum. 
+ветка: 647 
+ветка: 632 
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом
+
+
+удалить файлы datasender 
+
+first.h
+middle.h
+//-------------------------------
+
+
+
+
+
+
+
+
+
+
+
+// test_classPersist_mode
+// 2048х2448 = GRAY8
+// 890 - clear
+// 880 - errors in compress
+// 885 - errors in compress
+
+// 888 - clear  
+// 887 - errors
+
+  
+
+Очередность: 633(документация), 624(рефакториг), 637(refactoring middle blocka), 632 (FakeCamera читает данные SQLiteDB)
+
+1. задача 633
+   статья на запуск в Confluence
+
+
+2. сделать decpmressor из jpegxr
+3. сделать конвертер greyColor(RGB) как Pix_gray = SQRT( (pix.red ^2) + (pix.green ^2) + (pix.blue ^2)  )
+
+
+в папке MiddleBlocks сделать папку Processes
+
+//--------------
+положить инфо о запуске FakeCamera в Confluence/Инфраструктура проекта/Запуск FakeCamera 
+git checkout v2/feature/TMKDCL-633
+
+//--------------
+git checkout v2/demo
+
+
+git checkout -b v2/feature/TMKDCL-632_FakeCamera_loadImages_fromDB
+
+
+
+
+git checkout -b v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG
+
+// --- TMKDCL-624_refactoring_moveSQLITE_from_DBPG ---
+создать папку в storage/sqlite
+
+
+folder: sqlite_interop
+namespace: sqlite_interop
+
+using namespace tmk::sqlite_interop;
+
+
+//--- переместим файлы sqlite из папки dbpg
+//--- h файлы
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/RawCameraFrameSqlWriter.h  /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/SqlLiteWriter.h            /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/sqlite_RawData_read.h      /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/sqlite_RawData_write.h     /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/TransactionGuard.h         /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/sqlite_RawData_filesystem.h    /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/sqlite_RawData_KeeperConfig.h  /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/sqlite_RawData_loadCPU.h       /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/configFile_types.h         /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/load_configFile.h          /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/create_configFile.h        /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage/sqlite_interop
+
+
+
+//--- cpp файлы
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/RawCameraFrameSqlWriter.cpp         /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/SqlLiteWriter.cpp                   /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop                     
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/sqlite_RawData_read.cpp             /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/sqlite_RawData_write.cpp            /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/TransactionGuard.cpp                /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/sqlite_RawData_filesystem.cpp       /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/sqlite_RawData_KeeperConfig.cpp     /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/sqlite_RawData_loadCPU.cpp          /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/configFile_types.cpp                /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/load_configFile.cpp                 /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+git mv /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/create_configFile.cpp               /home/vadim/Project/TASK/TMK-DCL2/libstorage/src/sqlite_interop
+
+
+
+
+
+//--- удалить файлы FindPOSTGRES.cmake, FindPQXX.cmake из middleBlocks/Server_ImageCapture ---
+удалить файлы:
+git rm /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Server_ImageCapture/cmake/modules/FindPOSTGRES.cmake
+git rm /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Server_ImageCapture/cmake/modules/FindPQXX.cmake
+удалить папку:
+git rm /home/vadim/Project/TASK/TMK-DCL2/middleBlocks/Server_ImageCapture
+//------------------------------------------------------
+
+
+
+//----------- замена headers ---------
+было:
+#include <dbpg/sqlite_RawData_write.h>
+
+стало:
+#include <storage/sqlite_interop/sqlite_RawData_write.h>
+
+
+было:
+dbpg/sqlite_RawData_read.h
+стало:
+#include <storage/sqlite_interop/sqlite_RawData_read.h>
+
+было:
+#include <dbpg/RawCameraFrameSqlWriter.h>
+стало:
+#include <storage/sqlite_interop/RawCameraFrameSqlWriter.h>
+
+
+
+было:
+dbpg/SqlLiteWriter.h
+
+стало:
+#include <storage/sqlite_interop/SqlLiteWriter.h>
+
+было:
+#include <dbpg/TransactionGuard.h>
+
+стало:
+#include <storage/sqlite_interop/TransactionGuard.h>
+
+
+
+было:
+dbpg/sqlite_RawData_filesystem.h>
+Стало:
+#include <storage/sqlite_interop/sqlite_RawData_filesystem.h>
+
+
+
+было:
+#include <dbpg/sqlite_RawData_KeeperConfig.h>
+
+стало:
+#include <storage/sqlite_interop/sqlite_RawData_KeeperConfig.h>
+
+
+было:
+#include <dbpg/sqlite_RawData_loadCPU.h>
+стало:
+#include <storage/sqlite_interop/sqlite_RawData_loadCPU.h>
+
+
+
+было:
+#include <dbpg/configFile_types.h>
+стало:
+#include <storage/sqlite_interop/configFile_types.h>
+
+
+было:
+#include <dbpg/load_configFile.h>
+стало:
+#include <storage/sqlite_interop/load_configFile.h>
+
+было:
+#include <dbpg/create_configFile.h>
+стало:
+#include <storage/sqlite_interop/create_configFile.h>
+
+
+
+
+# work with multi config.json
+configFile_types.h
+load_configFile.h
+create_configFile.h
+
+configFile_types.cpp
+load_configFile.cpp
+create_configFile.cpp
+
+
+
+
+
+
+
+//------- dependancy -----
+
+# add dependency
+
+# lib curl - for 
+sudo apt-get install curl
+sudo apt-get install libssl-dev libcurl4-openssl-dev
+
+# lib pq
+apt-get install libpq-dev postgresql-server-dev-all
+
+# lib SQLlite
+
+sudo apt update
+sudo apt upgrade
+sudo apt-cache search sqlite
+sudo apt install sqlite3
+sudo apt install libsqlite3-dev
+sqlite3 --version
+
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+
+
+//-------------------------------------------
+
+замена  namespace tmk::blob_sqlite  на  tmk::sqlite_interop
+
+
+

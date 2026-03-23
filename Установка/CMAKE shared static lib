@@ -1,0 +1,11 @@
+ set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fpic")  // установить опцию fPic
+ 
+ 
+ 
+ 
+ cmake .. -DBUILD_SHARED_LIBS=ON                // построить shared библиотеку
+ 
+
+cmake .. -DCMAKE_BUILD_TYPE=Debug               //  To build with debug:
+
+set(CMAKE_CXX_STANDARD 17)

@@ -1,0 +1,7 @@
+
+
+for launch.json
+
+// https://code.visualstudio.com/docs/cpp/launch-json-reference
+// additionalSOLibSearchPath - Tells GDB or LLDB what paths to search for .so files. Separate multiple paths with a semicolon. For example: "/Users/user/dir1;/Users/user/dir2".
+// symbolSearchPath#         - Tells the Visual Studio Windows Debugger what paths to search for symbol (.pdb) files. Separate multiple paths with a semicolon. For example: "C:\\Symbols;C:\\SymbolDir2".

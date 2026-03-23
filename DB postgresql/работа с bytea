@@ -1,0 +1,109 @@
+# создадим таблицу ext_lob
+createdb ext_lob
+
+#подключимся к таблице ext_lob
+\c ext_lob
+
+# посмотрим в каком формате выводтся данные для bytea_output
+SHOW bytea_output;
+
+# приведем строку 'Hello' к bytea
+SELECT 'Hello'::bytea;
+
+# добавим нулевой символ к строке 'Hello'
+SELECT  'Hello'::bytea || '\x00'::bytea;
+
+# установим режим спецпоследовательности
+SET bytea_output = 'escape';
+
+
+# создадим таблицу demo_bytea c 2 столбцами, первый столбец - имя файла, второй хранит массив данных
+ 
+ CREATE TABLE "demo_bytea" (
+  filename text NOT NULL,
+  data bytea NOT NULL  
+);
+
+# вместе с этой таблицей demo_bytea будет создана и TOAST таблица для хранения больших значений data и ашдутфьу
+# найдем служебную информацию запросом 
+
+SELECT reltoastrelid::regclass AS toat_table
+FROM   pg_class
+WHERE oid = 'demo_bytea'::regclass;
+
+#выдаст примерно:
+pg_toast.pg_toast_17138
+
+
+// можно посмотреть ее структуру
+\d pg_toast.pg_toast_17138
+
+
+TOAST table "pg_toast.pg_toast_17138"
+   Column   |  Type   
+------------+---------
+ chunk_id   | oid
+ chunk_seq  | integer
+ chunk_data | bytea
+Owning table: "public.demo_bytea"
+Indexes:
+    "pg_toast_17138_index" PRIMARY KEY, btree (chunk_id, chunk_seq)
+
+
+в таблице колонки:
+chunk_id   - идентификатор значения
+chunk_seq  - порядковый номер фрагмента занчения
+chunk_data - данные фрагмента
+
+# индекс будет 
+ pg_toast.pg_toast_17138_index
+ 
+ к стандартному имени таблицы "toast"  pg_toast. надо добавить имя индекса pg_toast_17138_index
+ 
+ 
+ #добавим к таблице ext_lob файл 
+ 
+INSERT INTO demo_bytea(filename, data) VALUES ('pic06.png', pg_read_binary_file('/home/vadim/Projects/screens/pic06.png'));
+ # работает только с /tmp/pic01.png
+INSERT INTO demo_bytea(filename, data) VALUES ('pic06.png', pg_read_binary_file('/tmp/pic01.png'));   
+INSERT INTO demo_bytea(filename, data) VALUES ('pic06.png', pg_read_binary_file('/home/vadim/screens/pic01.png'));
+
+
+# проблема с правами
+# к файлам обращается postgres:postgres а к этой папке владельцем которой является vadim у него доступа нет, поменяем доступ
+sudo chown -R postgres:postgres /home/vadim/screens
+
+# дадим права админа пользователю vadim
+GRANT pg_read_server_files TO vadim WITH ADMIN OPTION
+
+//==============================================================================
+// Работа с библиотекой libpq для сохранения в системной таблице: pg_largeobject
+// -----------------------------------------------------------------------------
+// https://postgrespro.ru/docs/postgrespro/9.6/lo-interfaces#lo-write
+// -----------------------------------------------------------------------------
+
+
+1. Создание большого объекта
+Oid lo_create(PGconn *conn, int mode);
+
+Oid inv_oid = lo_create(conn, INV_READ|INV_WRITE);
+
+
+2. Запись данных в большой объект
+int lo_write(PGconn *conn, int fd, const char *buf, size_t len);
+
+// PGconn *conn     - Объект, описывающий подключение к Postgresql, через которое пересылается команда.
+// int fd           - файловый дескриптор
+// const char *buf  - Указатель на буфер с данными
+// size_t len       - длина файла для записи
+
+//========================================================================
+// https://postgrespro.ru/docs/postgrespro/9.6/libpq-exec
+
+PGresult *PQprepare(PGconn *conn,
+                    const char *stmtName,
+                    const char *query,
+                    int nParams,
+                    const Oid *paramTypes);
+
+

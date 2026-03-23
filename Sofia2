@@ -1,0 +1,7 @@
+
+В версии 1.16 (1.15, по-моему, тоже) и выше команда для вызова головы такая: "/give @p minecraft:player_head{SkullOwner:имя игрока} 1". Причём имя игрока пишется на английском. Варианты имён:
+sho, sdv, christ, cmeptb, kpss, jmyh -- на фото выставлены;
+jaska, kill, icon, svet, sled, honey, wait -- на фото в ячейках.
+
+
+/give @p minecraft:player_head{SkullOwner:sho} 1

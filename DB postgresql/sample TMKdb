@@ -1,0 +1,53 @@
+BEGIN TRANSACTION;
+-- insert objects --
+INSERT INTO objects VALUES (DEFAULT, (SELECT object_types.id FROM object_types WHERE object_types.name = 'mandrel'), 53, 'obj_demo');
+-- insert mandrels --
+INSERT INTO mandrels(id, object_id, last_detection, diameter, condition) VALUES (DEFAULT, (select  max(id) as max_object_id from objects o), '2021-08-26 09:40:22.744', 18031.000000, FALSE);
+-- insert defects --
+INSERT INTO mandrels_defects(id, detected_timestamp, mandrel_id, defect_id, position, size, depth, precision, image_url) VALUES (DEFAULT, '2021-08-26 09:40:22.744', (select  max(id) as max_mandrel_id from mandrels m), 2, 12987.000000, 57.000000, 18.000000, -1.000000, 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+INSERT INTO mandrels_defects(id, detected_timestamp, mandrel_id, defect_id, position, size, depth, precision, image_url) VALUES (DEFAULT, '2021-08-26 09:40:22.744', (select  max(id) as max_mandrel_id from mandrels m), 2, 5230.000000, 27.000000, 18.000000, -1.000000, 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+INSERT INTO mandrels_defects(id, detected_timestamp, mandrel_id, defect_id, position, size, depth, precision, image_url) VALUES (DEFAULT, '2021-08-26 09:40:22.744', (select  max(id) as max_mandrel_id from mandrels m), 1, 11260.000000, 88.000000, 10.000000, -1.000000, 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+ COMMIT;
+ 
+ 
+ 
+//------------------- Вставка объекта [1]-------------------- 
+-- insert objects --
+CREATE OR REPLACE FUNCTION insert_objects( 
+                                             v_object_type_str  TEXT     -- type: mandrel, pipe, billets
+                                           , v_obj_number       TEXT
+                                           , v_obj_generated_id TEXT 
+                                         )
+RETURNS VOID AS
+$$ 
+BEGIN
+       INSERT INTO objects
+                               ( 
+                                  id
+                                , obj_type
+                                , obj_number
+                                , obj_generated_id
+                               )
+                               VALUES
+                               (
+                                 DEFAULT
+                               , (SELECT object_types.id FROM object_types WHERE object_types.name = v_object_type_str)
+                               , v_obj_number
+                               , v_obj_generated_id 
+                               );
+
+END;
+$$
+LANGUAGE plpgsql;
+
+
+// ---- примеры запроса вставки в  ----
+SELECT insert_objects( 'mandrel',  'number014', '26-08-2021');  
+SELECT insert_objects( 'pipe',  'number014', '26-08-2021');  
+SELECT insert_objects( 'billet',  'number015', '26-08-2021 14:18:00'); 
+
+//------------------- Вставка объекта [2]--------------------                                               
+
+
+
+

@@ -1,0 +1,244 @@
+связь объектов
+
+
+// ============== ObjectRef ==============
+// Общий объект 
+
+
+namespace tmk::storage 
+{
+  template<typename ObjTy>
+  struct ObjectRef
+    {
+      private:
+          ObjTy &get() {return *pObj;}
+
+      protected:
+          ObjTy *pObj = nullptr;
+
+    }
+
+}
+//========================================
+
+
+//=============== Ipc.h ==================
+// класс предоставляет интерфейс для 
+// создания sharedMemory при помощи
+// библиотеки Boost 
+// 
+
+namespace tmk::ipc {
+
+
+// Create shared memory segment
+createSharedMemory();
+
+// Open shared memory segment for r/w access
+openSharedMemory();
+
+// Destroy shared memory segment and free system memory
+void destroySharedMemory();
+
+// Get size of free space in shared memory segment
+size_t availableSharedMemory();
+
+// Grow shared memory,
+// no process should be mapped/modifying the shared memory while the growing
+// is performed
+void growSharedMemory();
+
+// brief Create named object (Frame, Frameset or ObjectDescriptor) in shared memory segment.
+ObjectRef<T> createShared();
+
+
+// Get access to named object in shared memory segment
+ObjectRef<T> findShared();
+
+// Delete object from shared memory segment
+// Delete named object from shared memory segment
+void destroyShared(); 
+
+}
+//========================================
+
+//=============== IObject.h ==================
+
+namespace tmk::storage {
+
+enum class StorageType { NO_SAVE, SHORT_TERM, LONG_TERM };
+
+struct ObjectID {
+  char     name[72];
+  uint64_t id = 0;
+};
+
+using json = nlohmann::json;
+using ObjectsIDs = std::vector<ObjectID>;
+
+
+template <typename IdType> class IObject {
+protected:
+
+using IDType = IdType;
+
+public:
+
+json toJson() {
+    json ret;
+    ret["id"] = id.id;
+    ret["name"] = id.name;
+    ret["storage_type"] = (int)storageType;
+    return ret;
+  }
+
+  void fromJson(const json &obj) {
+    id = obj["name"].get<std::string>();
+    id.id = obj["id"].get<uint64_t>();
+    storageType = (StorageType)obj["storage_type"].get<int>();
+  }
+
+  IdType id;
+  StorageType storageType;
+
+}
+
+
+}
+
+//==========================================
+//=============== Frame.h ==================
+namespace tmk::storage {
+
+struct FrameID : public ObjectID 
+{
+  using ObjectID::ObjectID;
+};
+
+class Frame : public IObject<FrameID> {
+public:
+
+  json toJsonDB(const FramesetID &parentId) const;
+  void fromJsonDB(const json &);
+
+  json toJson() const;
+  void fromJson(const json &);
+
+  cv::Mat image();
+  void setImage(const cv::Mat &);
+ 
+  TimeT timeStamp;
+  int sequenceNum;
+  int source;
+
+protected:
+  ipc::buffer imageData;
+  int width;
+  int height;
+  int matType;
+
+}
+//==========================================
+
+//=============== Frameset.h ==================
+
+namespace tmk::storage {
+
+struct FramesetID : public ObjectID {
+  using ObjectID::ObjectID;
+};
+
+using FrameRef = ObjectRef<Frame>;
+using FramesetRef = ObjectRef<class Frameset>;
+
+
+class Frameset : public IObject<FramesetID> {
+public:
+
+  json toJsonDB(const IDType &parentId) const;
+  void fromJsonDB(const json &j);
+
+  json toJson() const;
+  void fromJson(const json &j, const ipc::void_allocator &shmemAlloc);
+
+  FrameRef addFrame();
+
+  size_t framesCount() const;
+
+  FrameRef frame(const FrameID &id);
+
+  void removeFrame(const FrameID &id);
+
+  std::vector<FrameID> framesIDs();
+
+protected:
+  using FramesValueType = std::pair<const FrameID, Frame>;
+  using FramesAllocator = ipc::allocator<FramesValueType, ipc::segment_manager>;
+  using Frames = ipc::map<FrameID, Frame, std::less<ObjectID>, FramesAllocator>;
+
+  Frames frames;
+
+}
+
+
+}
+
+
+//=============================================
+//=============== ObjectDescriptor ==================
+
+namespace tmk::storage {
+
+enum class ObservableType { BILLET, MANDREL, PIPE, PIPE_COOLED };
+
+struct ObjectDescriptorID : public ObjectID 
+{
+  using ObjectID::ObjectID;
+};
+
+using ObjectDescriptorRef = ObjectRef<class ObjectDescriptor>;
+
+class ObjectDescriptor : public IObject<ObjectDescriptorID> {
+public:
+
+  // Do NOT use this constructor standalone!
+  // use createShared() instead
+  ObjectDescriptor(ipc::void_allocator&, std::string &, StorageType, ObservableType);
+
+  // create new Frameset into ObjectDescriptor internal storage
+  template <typename... Args>
+  FramesetRef addFrameset(const ipc::void_allocator &shmemAlloc,
+                          const std::string &name, Args &&...args)
+
+  // emplaces existing frameset into ObjectDescriptor internal storage
+  // no Frame data copy should occur
+  FramesetRef addFrameset(Frameset &&frameset);
+
+  size_t framesetsCount();
+
+  std::vector<FramesetID> framesetsIDs();
+
+  FramesetRef frameset(const FramesetID &id);
+
+  void removeFrameset(const FramesetID &id);
+
+  json toJson() const;
+  void fromJson(const json &, const ipc::void_allocator &shmemAlloc);
+
+
+
+protected:
+  using FramesetsValueType = std::pair<const FramesetID, Frameset>;
+  using FramesetsAllocator =
+      ipc::allocator<FramesetsValueType, ipc::segment_manager>;
+  using Framesets =
+      ipc::map<FramesetID, Frameset, std::less<ObjectID>, FramesetsAllocator>;
+
+  ObservableType type;
+  Framesets framesets;
+
+}
+
+
+}
+

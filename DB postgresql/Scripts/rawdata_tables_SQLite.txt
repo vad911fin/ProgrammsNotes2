@@ -1,0 +1,24 @@
+
+
+create table if not exists table_data (
+                          id                 INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                          time_ms            INTEGER NOT NULL,
+                          time_nanosec       INTEGER NOT NULL,
+                          time_text          TEXT NOT NULL,   
+                          sync_info          INTEGER NOT NULL,
+                          reserved           INTEGER,         
+                          size               INTEGER NOT NULL,
+                          data               BLOB NOT NULL    
+                       );
+                       
+                       
+                       
+-- table for service info, what kind of data we store in      table_data                  
+create table if not exists table_info (
+                          id                 INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                          type_data          TEXT NOT NULL,                             // image, keypoint, coords
+                          file_extension     TEXT NOT NULL,                             // png, dat, 
+                          pixel_format       TEXT NOT NULL,                             // RGB, BRG, RGBA
+                          pixel_height       INTEGER NOT NULL,                          // height of pic in pixels
+                          pixel_width        INTEGER NOT NULL,                          // width  of pic in pixels
+                       );

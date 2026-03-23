@@ -1,0 +1,86 @@
+libcommon/include/libcommon/aux/aux_time.h
+
+
+
+
+namespace tmk::common::aux
+
+git rm time_utils.cpp
+
+
+
+#include <libcommon/aux/aux_time.h>
+#include <log/trace.h>
+
+
+using tmk::common::aux::getFullTimeString;
+
+
+namespace tmk::common::aux
+
+
+
+#include <storage/Time.h>
+
+
+#include <boost/lexical_cast.hpp>
+
+#include <filesystem>
+
+
+namespace sf = tmk::service_func;
+
+
+commits:
+
+039f72ffe1781c7419b5c5e52df0008d9e76dfa5           build fix                 от 22 июня   2022        Oleg          ветка origin/TMKDCL-512_oleg_dev
+f781c7b31957d0f532f1b830307c67afa1f2fe36           Code clean up             от 27 апреля 2022        Женя Викулов  ветка origin/HEAD
+
+
+
+
+
+commit
+
+6637adfbf9062caf3342597207c3000e6f9280d0          06 Июля 2022         TMKDCL-735 add event time to billet and remove letter 'T' from dataTtime    
+
+                                                  third-party/colmap
++0 −28		CMakeLists.txt       There isn’t anything to compare. 039f72ffe1781c7419b5c5e52df0008d9e76dfa5 is up to date with all commits from
+                                      f781c7b31957d0f532f1b830307c67afa1f2fe36. Try switching the base for your comparison.
++1 −1		src/CMakeLists.txt   There isn’t anything to compare. 039f72ffe1781c7419b5c5e52df0008d9e76dfa5 is up to date with all commits from
+                                      f781c7b31957d0f532f1b830307c67afa1f2fe36. Try switching the base for your comparison.
+
+
++1 −4		src/base/database.h         There isn’t anything to compare. 039f72ffe1781c7419b5c5e52df0008d9e76dfa5 is up to date with all commits from 
+                                             f781c7b31957d0f532f1b830307c67afa1f2fe36. Try switching the base for your comparison.
++1 −5		src/base/database_memory.cpp
++0 −4		src/base/database_memory.h
++0 −2		src/base/database_sqlite.h
++22 −109		src/controllers/serial_reconstruction.cc
++2 −13		src/controllers/serial_reconstruction.h
++2 −20		src/feature/extraction.cc
++3 −5		src/feature/extraction.h
++1 −1		src/feature/matching.cc
++2 −2		src/tools/CMakeLists.txt
++5 −9		src/tools/example2.cc
++1 −1		src/ui/reconstruction_manager_widget.cc
+  
+                                                  
+                                                
+                                                  
+
+
+
+
+
+
+0f4b8d3ef00005867826970a80da466cd60f35d1
+fcd51eb23c00b9ce17494d9d4028ceb8922cdfc5
+2000c3bdb21cb4aaee1ef216555bb8a5438990aa
+93e3bdae96c1f8256c9e61df35a415936dc7f84d
+dcaf88d5bf34b63f0f4558c8fa04456908682cde
+7cc99cafc7cd2eab56cd25cda1319d00314654cf
+
+
+
+039f72ffe1781c7419b5c5e52df0008d9e76dfa5 is up to date with all commits from f781c7b31957d0f532f1b830307c67afa1f2fe36. Try switching the base for your comparison.

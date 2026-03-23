@@ -1,0 +1,39 @@
+checkout 4868
+
+
+создать ветку switch v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+git checkout v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+
+пеерейти в эту ветки, 
+
+в эту ветку сделать cherypick
+
+//-----------------------
+Установить
+// boost178
+
+//-----------------------
+перейти на коммит 48685d5328df3553f6e894d7ab09b50cc28a44ca
+git checkout 48685d5328df3553f6e894d7ab09b50cc28a44ca
+
+
+
+создать новую ветку и перейти в нее
+git branch v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+git checkout -b v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+
+внести изменения
+
+
+
+//--- удалить ветку ---
+git branch -d v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+
+
+
+git push --set-upstream origin v2/feature/vadim_dev_TMKDCL-469_saver_SQLiteDB
+
+
+
+ + complite
+layout = version

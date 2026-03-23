@@ -1,0 +1,44 @@
+
+//----- делать ---
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+- 741 - по максимуму сократить количество классов прокладок к конфигурационным тэгам
+- 761 - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture, чтобы сделать  761 - отпочковаться от  738 !!!!
+(+)- 685  - залить  v2/demo    
+посмотреть как в 738
+в 749 олег сделал для serverImageCapture
+  723 - datasender при завершении ловит сегфолт в 100% случаев
+
+
+
+//---  
+
+- 722 - saver_RawDataToSQLite_multiThread не хочет нормально завершаться пока не придет хотя бы один кадр
+  v2/feature/TMKDCL-722_saver_RawDataToSQLite_multiThread_fix_signal_to_exit
+   
+  git checkout -b   v2/feature/TMKDCL-722_saver_RawDataToSQLite_multiThread_fix_signal_to_exit
+  
+  
+- 761  - datasender_TO_WINNUM_POSTGRES как в infrastructure serverImageCapture
+     v2/feature/TMKDCL-761_convert_Datasender_TO_WINNUM_POSTGRES_for_start_inInfrastructure_byGoogleFruit
+     
+     git checkout -b v2/feature/TMKDCL-761_convert_Datasender_TO_WINNUM_POSTGRES_for_start_inInfrastructure_byGoogleFruit
+
+
+//===========================================
+
+https://habr.com/ru/post/278413/ - Обзор примитивов синхронизации — mutex и cond
+https://habr.com/ru/post/278685/ - Обзор примитивов синхронизации — спинлоки и тайны ядра процессора
+https://habr.com/ru/post/438042/ - Эволюция переключения контекста x86 в Linux
+
+спинлок - выполняет функцию - запрещает исполнение фрагмента кода несколькими паралельными нитями. Внутри ядра мютекс реализован при помощи спинлоков -,  авот спинлоки реализованы сами по себе, автономно, они действительно базовый примитив - сделаны на базе атомарных операций, предоставляемых процессором. Спинлок - просто переменная, которая содержит ноль или единицу.
+Если ноль - спинлок свободен и его можно захватить, если не ноль - спинлок заперт и нить будет ждать, крутясь в небольшом цикле непрерывной проверки освобождения спинлока
+
+переключение контекста - переключение между процессами.
+
+
+
+11.49 пришел
+
+10.30
+
+22.20

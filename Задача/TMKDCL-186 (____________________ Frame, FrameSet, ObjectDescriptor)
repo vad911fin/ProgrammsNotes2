@@ -1,0 +1,32 @@
+Расширение Frame, FrameSet, ObjectDe-r
+
+https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/141656065
+
+camera_settings
+
+
+
+
+class CameraSettings
+{
+   std::string m_cameraName; // name of the camera
+   int id_cam;               // id of the camera
+
+   std::chrono::year  m_year;
+   std::chrono::month m_month;
+   std::chrono::day   m_day;
+
+   std::chrono::hour  m_hour;
+   std::chrono::min   m_min;
+   std::chrono::sec   m_sec;
+   std::chrono::milliseconds m_millisec
+   
+
+   Time time
+   size_t m_width;           // width of the picture
+   size_t m_hight;           // hight of the picture
+   size_t m_bitperPixel;     // bit_depth of the picture, bit per Pixel 
+
+
+}
+

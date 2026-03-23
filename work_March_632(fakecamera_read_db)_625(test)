@@ -1,0 +1,19 @@
+Основная ветка TMKDCL-632
+
+//-----------------------------------------------------
+TMKDCL-625
+
+
+
+
+Unit тесты для классов задачи TMKDCL-469
+
+
+
+TMKDCL-625_tests_for_saver_rawSQLiteDB
+
+
+git checkout -b v2/feature/TMKDCL-625_tests_for_saver_rawSQLiteDB
+
+//-----------------------------------------------------
+

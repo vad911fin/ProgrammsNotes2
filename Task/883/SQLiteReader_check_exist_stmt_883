@@ -1,0 +1,32 @@
+// --- SQLite_Reader
+ 1    make_get_blob_by_frame_id_withCameraID( _pStmt_get_blob_by_frame_id_withCameraID);                                         +    _pStmt_get_blob_by_frame_id_withCameraID
+ 2    make_get_blob_withCameraID(_pStmt_get_blob_withCameraID);                                                                  +    _pStmt_get_blob_withCameraID
+ 3    make_get_blob_by_data_id_withRecordsRange(_pStmt_get_blob_by_data_id_withRecordsRange);                                    +    _pStmt_get_blob_by_data_id_withRecordsRange
+ 4    make_get_blob_all_records(_pStmt_get_blob_all_records);                                                                    +    _pStmt_get_blob_all_records
+ 5    make_stmt_read_tab_version(_pStmt_read_tab_version, name_table_version);                                                   +    _pStmt_read_tab_version
+ 6    make_stmt_readBlob(_pStmt_readBlob, name_table_data);                                                                      +    _pStmt_readBlob
+ 7    make_stmt_read_table_service(_pStmt_read_table_service, name_table_service);                                               +    _pStmt_read_table_service
+ 8    make_stmt_read_all_table_service(_pStmt_read_all_table_service, name_table_service);                                       +    _pStmt_read_all_table_service
+ 9    make_stmt_read_table_service_byCameraID( _pStmt_read_table_service_byCameraID, name_table_service /*,  _cameraID*/);       +    _pStmt_read_table_service_byCameraID    
+10    make_stmt_read_list_record_id(_pStmt_read_list_record_id_by_frame_id, name_table_raw_frame_index);                         +    _pStmt_read_list_record_id_by_frame_id
+11    make_stmt_read_table_raw_frame_index(_pStmt_read_table_raw_frame_index, name_table_raw_frame_index);                       +    _pStmt_read_table_raw_frame_index
+12    make_pstmt_read_list_record_id_by_data_id(_pStmt_read_list_record_id_by_data_id, name_table_raw_frame_index);              +    _pStmt_read_list_record_id_by_data_id
+13    make_pStmt_get_unique_cameraID(_pStmt_get_unique_cameraID, name_table_raw_frame_index);                                    +    _pStmt_get_unique_cameraID
+14    make_stmt_get_max_numrecord(_pStmt_get_max_numrecord, tab_name);                                                           +    _pStmt_get_max_numrecord
+15    make_stmt_get_min_numrecord(_pStmt_get_min_numrecord, tab_name);                                                           +    _pStmt_get_min_numrecord
+16    make_stmt_get_versionSQLiteDB(_pStmt_get_versionSQLiteDB);                                                                 +    _pStmt_get_versionSQLiteDB
+//-----------------------------------------------------------------
+// --- SQLite_Writer
+    
+01    make_stmt_get_max_numrecord(_pStmt_get_max_numrecord, table_name);                                                         +    _pStmt_get_max_numrecord
+02    make_stmt_get_min_numrecord(_pStmt_get_min_numrecord, table_name);                                                         +    _pStmt_get_min_numrecord
+03    make_stmt_insertData_table_raw_frame_index(_pStmt_insertData_table_raw_frame_index, table_name);                           -
+04    make_stmt_delete_record_tabVersion(_pStmt_delete_record_tabVersion, table_name_version);                                   +    _pStmt_delete_record_tabVersion
+05    make_stmt_insertData_tab_version(_pStmt_insertData_tab_version, table_name_version);                                       +    _pStmt_insertData_tab_version
+06    make_stmt_read_tab_version(_pStmt_read_tab_version, table_name_version);                                                   +    _pStmt_read_tab_version
+07    make_stmt_insertData_tab_service(_pStmt_insertData_tab_service, table_name_service);                                       +    _pStmt_insertData_tab_service
+08    make_stmt_load_tableService(_pStmt_load_tableService, table_name_service);                                                 +    _pStmt_load_tableService
+09    make_stmt_readBlob(_pStmt_readBlob, table_name_data);                                                                      +    _pStmt_readBlob
+10    make_stmt_read_list_record_id(_pStmt_read_list_record_id, table_name_data);                                                +    _pStmt_read_list_record_id
+11    make_stmt_write_blob(_pStmt_write_blob, table_name_data);                                                                  +    _pStmt_write_blob
+12    make_stmt_get_versionSQLiteDB(_pStmt_get_versionSQLiteDB);                                                                 - 

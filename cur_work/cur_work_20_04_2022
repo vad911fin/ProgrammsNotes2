@@ -1,0 +1,12 @@
+
+TMKDCL-655 (Сделать функцию экспорта данных из DB SQLite в зависимости от номера frame_id)
+ветка: v2/feature/TMKDCL-655_saveOnHDD_with_frame_id
+
+
+./storage_client_saveRAWData --load_onHDD  --path_load="/home/vadim/pic"  --type_file=png   --cameraID=1 --rec_from=1 --rec_to=10
+
+пример вывода картинок для камера с camera_id = 1
+
+test_rawdata_camera_id_1_frame_id_72.png
+test_rawdata_camera_id_1_frame_id_73.png
+test_rawdata_camera_id_1_frame_id_74.png

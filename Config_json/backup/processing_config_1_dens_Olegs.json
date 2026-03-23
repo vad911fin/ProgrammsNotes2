@@ -1,0 +1,475 @@
+{
+    "SQLiteConnection_Config": {
+        "data_folder": "/home/skylark/datasets/TMKDCL-570/data/",
+        "max_db_size": 700000000,
+        "name_DBSQLite": "filtered_billets.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+    "Saver_SQLiteDB_settings": {
+        "SharedQueueCapacity": 100,
+        "object_name": "default",
+        "saver_camera_00": {
+            "id": 0,
+            "name_RingBuffer": "out_RawringBuffer_0",
+            "nodeName": "saver_camera_00",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 4
+        },
+        "serialized_as": "Saver_SQLiteDB_settings"
+    },
+    "camera_0_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 0,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_ENDLESS",
+        "fakecamera_name": "camera0",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "PNG",
+        "image_width": 2448,
+        "images_path": "/home/skylark/datasets/from_factory/def2/exported_images/compressedDB_2022-04-26_22_37:6.888934/0/",
+        "images_pixel_format": "GRAY8",
+        "object_name": "camera_0_settings",
+        "port": 60000,
+        "portion": 16,
+        "serialized_as": "fake_camera_settings",
+        "time": "1s"
+    },
+    "camera_1_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 1,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_ENDLESS",
+        "fakecamera_name": "camera0",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "PNG",
+        "image_width": 2448,
+        "images_path": "/home/skylark/datasets/from_factory/def2/exported_images/compressedDB_2022-04-26_22_37:6.888934/1/",
+        "images_pixel_format": "GRAY8",
+        "object_name": "camera_1_settings",
+        "port": 60001,
+        "portion": 16,
+        "serialized_as": "fake_camera_settings",
+        "time": "1s"
+    },
+    "camera_2_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 2,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_ENDLESS",
+        "fakecamera_name": "camera0",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "PNG",
+        "image_width": 2448,
+        "images_path": "/home/skylark/datasets/from_factory/def2/exported_images/compressedDB_2022-04-26_22_37:6.888934/2/",
+        "images_pixel_format": "GRAY8",
+        "object_name": "camera_2_settings",
+        "port": 60002,
+        "portion": 16,
+        "serialized_as": "fake_camera_settings",
+        "time": "1s"
+    },
+    "camera_intrinsic_settings": {
+        "0": {
+            "R00": 1.0,
+            "R01": 0.0,
+            "R02": 0.0,
+            "R10": 0.0,
+            "R11": 1.0,
+            "R12": 0.0,
+            "R20": 0.0,
+            "R21": 0.0,
+            "R22": 1.0,
+            "cameraId": 0,
+            "cx": 1223.5,
+            "cy": 1023.5,
+            "fx": 10296.695355129661,
+            "fy": 10257.461372173166,
+            "height": 2048,
+            "k1": -0.0210450061207235,
+            "k2": -0.443473931337478,
+            "matlab_notation": false,
+            "p1": 0.0,
+            "p2": 0.0,
+            "t0": 0.0,
+            "t1": 0.0,
+            "t2": 0.0,
+            "width": 2448
+        },
+        "1": {
+            "R00": 0.9995335777173605,
+            "R01": -0.002969445164553829,
+            "R02": 0.030394233185718527,
+            "R10": 0.003043409654683008,
+            "R11": 0.9999925186473337,
+            "R12": -0.0023875315779186986,
+            "R20": -0.030386916151641772,
+            "R21": 0.002478920082714361,
+            "R22": 0.9995351370922467,
+            "cameraId": 1,
+            "cx": 1223.5,
+            "cy": 1023.5,
+            "fx": 10291.7968282077,
+            "fy": 10242.719384629674,
+            "height": 2048,
+            "k1": -0.0210450061207235,
+            "k2": -0.443473931337478,
+            "matlab_notation": false,
+            "p1": 0.0,
+            "p2": 0.0,
+            "t0": -98.46838148750551,
+            "t1": 0.5108839983329447,
+            "t2": 1.7770661227464175,
+            "width": 2448
+        },
+        "2": {
+            "R00": 0.9995434039775845,
+            "R01": -0.0026465436730354923,
+            "R02": 0.03009949121646546,
+            "R10": 0.0025962069616359803,
+            "R11": 0.9999951655648937,
+            "R12": 0.0017113025020085385,
+            "R20": -0.03010387473923778,
+            "R21": -0.0016323766194550867,
+            "R22": 0.9995454427249701,
+            "cameraId": 2,
+            "cx": 1223.5,
+            "cy": 1023.5,
+            "fx": 10193.083859199563,
+            "fy": 10147.374959938834,
+            "height": 2048,
+            "k1": -0.0210450061207235,
+            "k2": -0.443473931337478,
+            "matlab_notation": false,
+            "p1": 0.0,
+            "p2": 0.0,
+            "t0": -199.2504046696447,
+            "t1": 2.0046830373295803,
+            "t2": 6.515392692882344,
+            "width": 2448
+        },
+        "object_name": "default",
+        "serialized_as": "camera_intrinsic_settings"
+    },
+    "capture_service_settings": {
+        "cameras": [
+            {
+                "bpp": 1,
+                "deviceConfig": {},
+                "height": 2048,
+                "ip": "10.0.1.1",
+                "master": true,
+                "ringBufferName": "ringBuffer_cam00",
+                "width": 2448
+            },
+            {
+                "bpp": 1,
+                "deviceConfig": {},
+                "height": 2048,
+                "ip": "10.0.1.2",
+                "master": false,
+                "ringBufferName": "ringBuffer_cam01",
+                "width": 2448
+            },
+            {
+                "bpp": 1,
+                "deviceConfig": {},
+                "height": 2048,
+                "ip": "10.0.1.3",
+                "master": false,
+                "ringBufferName": "ringBuffer_cam02",
+                "width": 2448
+            },
+            {
+                "bpp": 1,
+                "deviceConfig": {},
+                "height": 2048,
+                "ip": "10.0.1.4",
+                "master": false,
+                "ringBufferName": "out_RawringBuffer_0",
+                "width": 2448
+            }
+        ],
+        "object_name": "default",
+        "provider": "",
+        "serialized_as": "capture_service_settings"
+    },
+    "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "out_EventringBuffer_1": {
+                "instanceName": "out_EventringBuffer_1",
+                "maxFrameSize": 1024,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "out_segment_2"
+            },
+            "out_RawringBuffer_0": {
+                "instanceName": "out_RawringBuffer_0",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "out_segment_1"
+            },
+            "out_RawringBuffer_1": {
+                "instanceName": "out_RawringBuffer_1",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 64,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "out_ReconstructBuffer_0": {
+                "instanceName": "out_ReconstructBuffer_0",
+                "maxFrameSize": 3000000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 10,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "outputResultToWinnumRB": {
+                "instanceName": "outputResultToWinnumRB",
+                "maxFrameSize": 1024,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 10,
+                "sharedMemorySegment": "out_segment_3"
+            },
+            "ringBuffer_cam00": {
+                "instanceName": "ringBuffer_cam00",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_0"
+            },
+            "ringBuffer_cam01": {
+                "instanceName": "ringBuffer_cam01",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_1"
+            },
+            "ringBuffer_cam02": {
+                "instanceName": "ringBuffer_cam02",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_2"
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "out_segment_1": {
+                "segmentName": "out_segment_1",
+                "segmentSize": 1500000000
+            },
+            "out_segment_2": {
+                "segmentName": "out_segment_2",
+                "segmentSize": 10000000
+            },
+            "out_segment_3": {
+                "segmentName": "out_segment_3",
+                "segmentSize": 100000000
+            },
+            "out_segment_4": {
+                "segmentName": "out_segment_4",
+                "segmentSize": 1500000000
+            },
+            "segment_0": {
+                "segmentName": "segment_0",
+                "segmentSize": 1500000000
+            },
+            "segment_1": {
+                "segmentName": "segment_1",
+                "segmentSize": 1500000000
+            },
+            "segment_2": {
+                "segmentName": "segment_2",
+                "segmentSize": 1500000000
+            }
+        }
+    },
+    "image_contours_config": {
+        "cameras_used_for_scale": [
+            0,
+            1,
+            2
+        ],
+        "intermediate_data_path": "/tmp",
+        "max_x": 0.998,
+        "max_y": 0.24,
+        "maxval": 255.0,
+        "min_x": 0.002,
+        "min_y": 0.002,
+        "object_name": "default",
+        "output_ring_buffer": "outputResultToWinnumRB",
+        "serialized_as": "image_contours_config",
+        "thresh": 20.0
+    },
+    "incremental_mapper_settings": {
+        "ba_global_function_tolerance": 0.0,
+        "ba_global_images_freq": 500,
+        "ba_global_images_ratio": 1.1,
+        "ba_global_max_num_iterations": 6,
+        "ba_global_max_refinement_change": 0.0005,
+        "ba_global_max_refinements": 5,
+        "ba_global_pba_gpu_index": -1,
+        "ba_global_points_freq": 250000,
+        "ba_global_points_ratio": 1.1,
+        "ba_global_use_pba": true,
+        "ba_local_function_tolerance": 0.0,
+        "ba_local_max_num_iterations": 6,
+        "ba_local_max_refinement_change": 0.001,
+        "ba_local_max_refinements": 2,
+        "ba_local_num_images": 6,
+        "ba_min_num_residuals_for_multi_threading": 50000,
+        "ba_refine_extra_params": true,
+        "ba_refine_focal_length": false,
+        "ba_refine_principal_point": false,
+        "extract_colors": false,
+        "fix_existing_images": false,
+        "ignore_watermarks": false,
+        "init_image_id1": -1,
+        "init_image_id2": -1,
+        "init_num_trials": 200,
+        "max_extra_param": 1.0,
+        "max_focal_length_ratio": 10.0,
+        "max_model_overlap": 20,
+        "max_num_models": 50,
+        "min_focal_length_ratio": 0.1,
+        "min_model_size": 10,
+        "min_num_matches": 15,
+        "multiple_models": true,
+        "num_threads": -1,
+        "object_name": "default",
+        "serialized_as": "incremental_mapper_settings"
+    },
+    "mandrel_detector_settings": {
+        "binary_thresh": 100,
+        "input_image_height": 2448,
+        "input_image_width": 2048,
+        "input_instance_name": "ringBuffer_cam00",
+        "input_pool_size": 100,
+        "input_segment_name": "segment_0",
+        "intput_segment_size": 1500000000,
+        "object_name": "default",
+        "object_size_thresh": 800000,
+        "output_instance_name": "out_EventringBuffer_1",
+        "output_pool_size": 0,
+        "output_segment_name": "",
+        "output_segment_size": 140737043345888,
+        "serialized_as": "mandrel_detector_settings"
+    },
+    "mandrel_processing_settings": {
+        "channels": [
+            "ringBuffer_cam00",
+            "ringBuffer_cam01",
+            "ringBuffer_cam02"
+        ],
+        "destroyOutChannels": true,
+        "filterInputStreams": true,
+        "maxAliveReconstructors": 1,
+        "object_name": "default",
+        "outChannelName": "out_RawringBuffer_0",
+        "outRecChannelName": "out_ReconstructBuffer_0",
+        "outRecRawChannelName": "out_RawringBuffer_1",
+        "serialized_as": "mandrel_processing_settings"
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 16326971,
+            "readable": "05/19/22 16:14:02.16",
+            "sec": 1652976842
+        },
+        "lastModificationTime": {
+            "nsec": 443068140,
+            "readable": "06/26/22 13:35:38.443",
+            "sec": 1656250538
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "serverImageCapture00": {
+        "name_RingBuffer": "ringBuffer_cam00",
+        "object_name": "serverImageCapture00",
+        "path": "../test/storage_Data",
+        "port": 60000,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "serverImageCapture00",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_00_forCollectingData"
+    },
+    "serverImageCapture01": {
+        "name_RingBuffer": "ringBuffer_cam01",
+        "object_name": "serverImageCapture01",
+        "path": "../test/storage_Data",
+        "port": 60001,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "serverImageCapture01",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_01_forCollectingData"
+    },
+    "serverImageCapture02": {
+        "name_RingBuffer": "ringBuffer_cam02",
+        "object_name": "serverImageCapture02",
+        "path": "../test/storage_Data",
+        "port": 60002,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "serverImageCapture02",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_02_forCollectingData"
+    },
+    "sift_extraction_settings": {
+        "darkness_adaptivity": false,
+        "domain_size_pooling": false,
+        "dsp_max_scale": 3.0,
+        "dsp_min_scale": 0.16666666666666666,
+        "dsp_num_scales": 10,
+        "edge_threshold": 10.0,
+        "estimate_affine_shape": false,
+        "first_octave": -1,
+        "gpu_index": "-1",
+        "max_image_size": 3200,
+        "max_num_features": 50000,
+        "max_num_orientations": 2,
+        "normalization": "L2",
+        "num_octaves": 4,
+        "num_threads": -1,
+        "object_name": "default",
+        "octave_resolution": 3,
+        "peak_threshold": 0.005,
+        "serialized_as": "sift_extraction_settings",
+        "upright": false,
+        "use_gpu": true
+    },
+    "sift_matching_settings": {
+        "confidence": 0.999,
+        "cross_check": true,
+        "gpu_index": "-1",
+        "guided_matching": true,
+        "max_distance": 0.7,
+        "max_error": 4.0,
+        "max_num_matches": 32768,
+        "max_num_trials": 10000,
+        "max_ratio": 0.8,
+        "min_inlier_ratio": 0.25,
+        "min_num_inliers": 100,
+        "min_num_trials": 100,
+        "multiple_models": false,
+        "num_threads": 3,
+        "object_name": "default",
+        "serialized_as": "sift_matching_settings",
+        "use_gpu": true
+    }
+}

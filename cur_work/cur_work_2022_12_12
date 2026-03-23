@@ -1,0 +1,83 @@
+date : 2022 - 12 - 01
+
+//---- ---
+План работ на спринт: 13/11/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647 добавить для приложения client_FakeCamera опцию последовательного чтения списка баз данных SQLite с блобами изображений и передачу этих данных на server_CaptureImage                                                                                                              (-)  
+ветка: 632 чтение FakeCamera'ой данных записанных в новом формате (в бд SQLLite)                                                 (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 Добавить массив объектов класса Defect в производный класс от структуры Result                                        (+)
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа (передали Саше Буйлову)
+
+
+
+TMKDCL-853 - DataSender посылает не все нужные сигналы записи                                                                                 (+)
+TMKDCL-854 - Избыточный лог внутри datasender                                                                                                 (+)  сделал
+TMKDCL-849 - DBconnection_Config::_port должен быть int а не std::string                                                                      (+)  сделал, замечания поправил
+TMKDCL-780 - Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом  работаю с замечаниями для pull request   (+)
+TMKDCL-883 - Сделать Wrapper для stmt SQLite                                                                                                  (+)
+TMKDCL-868 - Молчаливая смерть saver_RawDataToSQLite_multiThread при проблемах с конфигом                                                     (+)  
+
+
+ 	
+TMKDCL-853   DataSender посылает не все нужные сигналы записи  (вроде решили)                                                                  (+)
+
+//---
+TMKDCL-764   Разобраться с непонятным включением JXRGlue.c                                     (+)  сделал
+TMKDCL-803   убрать goto и метки из кода использующего jpegxr                                  (-), пока отложить
+TMKDCL-806   dataSender при эксепшене внутри потока вставки в БД/Виннум зависает навсегда      (+)  сделал
+TMKDCL-879   Плохие результаты по номерам-опция сохранения кадров с номерами в отдельные файлы (-)  приступить
+
+
+
+//--- ----------------------------------------------------------
+
+TMKDCL-868 исправлял замечания Олега 
+
+
+
+
+
+TMKDCL-868 [Olegs remarks] clear garbage, TRACE in one line
+
+TMKDCL-868 [Olegs remarks] use func RingBufferInstanceSettingsByRingBufferName(const std::string& RBName)
+
+TMKDCL-868 [Olegs remarks] 
+
+
+
+
+
+
+#include <libcommon/ChannelSettings.h>
+
+RingBufferInstanceSettings RingBufferInstanceSettingsByRingBufferName(const std::string& RBName) const; 
+
+
+int fill_settings_from_RingBufferSettings(RBSettings& settings, const ConfigData_named& configData)
+
+ChannelSettings - class
+
+RBSettings
+
+
+
+
+
+
+
+
+
+

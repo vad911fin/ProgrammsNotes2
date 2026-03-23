@@ -1,0 +1,46 @@
+
+// Confluence по взаимодействию с winnum
+https://tmk-group.atlassian.net/wiki/spaces/TMKREP/pages/108494870/O+WINNUM+c#%D0%98%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D0%BE-%D0%B2%D0%B7%D0%B0%D0%B8%D0%BC%D0%BE%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8E-%D1%81-%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE%D0%BC.
+
+// ----------------------------
+  http://online.winnum.io:
+  LOGIN:    skz
+  PASSWORD: ghytdsh-!y
+
+UUID: F93ED274-BF15-4BFC-B8E6-1B906DF98FE3
+
+
+
+//  Проверка результата записи в Winnum
+http://online.winnum.io:81/WinnumCloud/views/query/list.jsp
+
+http://online.winnum.io/Winnum/views/navigation/home/list.jsp  // зайти в application
+
+// Запись данных в Winnum
+/----------------------------- for  1 defect short version [1] -------------------------------------
+-- make only one value per line - work !!!
+
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?
+
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS&type=0&value=1                               // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1&type=3&value=0                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.1&type=13&value=0                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.2&type=25&value=64                        // "success" key:  "93274154861906983" 
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.3&type=28&value=2021-10-25 08:56:05.533   // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.4&type=11&value=0                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5&type=13&value=1                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.1&type=13&value=5                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.2&type=25&value=64                      // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.3&type=28&value=2021-10-25 08:56:05.533 // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.4&type=13&value=0                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.5&type=13&value=286                     // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.6&type=13&value=11                      // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.7&type=13&value=13531                   // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.10&type=25&value=reflow                 // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.8&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels                                                                                                                                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.11&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels                                                                                                                                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.9&type=11&value=0                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.6&type=13&value=13549                     // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.CR&type=11&value=1                        // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.ERR&type=11&value=0                       // "success" key:  "93274154861906983"
+

@@ -1,0 +1,4 @@
+- 765 Посылать в виннум массив диаметров (сигналы CVS.D2.2.5.[1-N])
+
+
+git checkout -b v2/feature/TMKDCL-765_send_inWinnum_arrayDiameter_ofBillets

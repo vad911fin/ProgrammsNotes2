@@ -1,0 +1,1077 @@
+// -- for Ubuntu 22.04  19.02.2023 by vad. V2    --
+// -- CMAKE PARAMETRS for BUILD --
+ BUILD_SHARED_LIBS                true
+ CMAKE_POSITION_INDEPENDENT_CODE  true
+ CMAKE_CUDA_ARCHITECTURES         35;37;50;52;60;61;70;75;80;86
+ 
+ ENABLE_CXX11=ON
+ 
+ 
+ 
+ cmake .. -GNinja -DBUILD_SHARED_LIBS=ON  -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_CUDA_ARCHITECTURES="35;37;50;52;60;61;70;75;80;86"  -DCUDA_NVCC_FLAGS="--std c++14"
+ 
+ export PATH="$PATH:/usr/local/lib/boost_1.81/include"
+ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/boost_1.81/lib
+ 
+ echo $PATH
+ echo $LD_LIBRARY_PATH
+     
+export PATH="$PATH:/usr/lib/x86_64-linux-gnu"      
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/x86_64-linux-gnu
+//----------------
+
+
+001   -- Flex and Bison
+     sudo apt install flex
+     sudo apt install bison
+     sudo apt install ninja-build
+     sudo apt install ant
+     sudo apt install maven
+     sudo apt install manpages-dev automake autoconf
+     
+     
+002   -- OpenGL
+      sudo apt install freeglut3-dev
+      sudo apt install mesa-utils
+
+
+003  -- git
+     sudo apt install git
+     git config --global user.name "Vadim Yarmushov"
+     git config --global user.email vad_911@mail.ru
+
+
+     git config --global user.name "vad38"
+     git config --global user.email vadim911992@icloud.com
+
+
+
+004  -- mc
+     sudo apt install mc
+
+005  -- gcc
+     sudo apt -y install build-essential
+     sudo apt install gcc-9 g++-9
+     sudo apt install gcc-10 g++-10
+     sudo apt install gcc-11 g++-11
+     sudo apt install gcc-12 g++-12
+     
+006  -- hdf5     
+     sudo apt install -y libhdf5-dev
+     
+     
+     
+007. -- assembler
+     sudo apt install nasm  
+     
+     
+
+008. Установил Java JDK
+     sudo apt install openjdk-8-jdk        // становка 8 й версии JDK
+     sudo apt install openjdk-11-jdk       // становка 11 й версии JDK
+     sudo apt install openjdk-18-jdk       // становка 18 й версии JDK     
+     
+     
+     
+009. -- gfortran
+     sudo apt install gfortran     
+     
+
+
+010 -- VS code + extensions
+
+
+
+011. sudo apt install -y liblzma-dev
+012. sudo apt install liblz4-1  liblz4-dev liblz4-tool lz4 
+     sudo apt install libzstd-dev
+     sudo apt install libzip-dev
+     sudo apt install libb2-1 libb2-dev
+     sudo apt install bzip2 libbz2-1.0  libbz2-dev
+
+
+013.  sudo apt install libicu-dev
+
+
+014.  sudo apt install libgoogle-glog-dev
+
+
+015.  fmt
+
+// --- make stage image №2  in TimeShift ---
+
+016  -- openMPI
+     sudo apt install libopenmpi-dev libopenmpi3  openmpi-bin  openmpi-common openmpi-doc
+
+
+
+017  install boost 1.81.0 :
+
+       Скачивай  
+        boost_1_81_0.tar.bz2
+        
+        файл boost_1_81_0.tar.gz - не используй не получится собрать в Ubuntu
+        -- how add MPI
+        -- https://masumhabib.com/blog/how-to-install-the-boost-library-with-mpi-and-without-root-access/
+
+
+      -- install boost in folder:  /usr/local/lib/libboost_1.81
+
+       ./bootstrap.sh --prefix=/usr/local/lib/libboost_1.81
+        sudo ./b2
+        
+        
+        sudo ./b2 install
+        
+        
+        
+       sudo gedit .bashrc
+       or
+       sudo gedit ~/.profile  
+        
+       ########### install path to BOOST ##########
+       ### 
+       export PATH="$PATH:/usr/local/lib/libboost_1.81/include"
+       export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib/libboost_1.81/lib     
+     
+     
+// --- make stage image №3  in TimeShift ---
+     
+018  -- Clang
+     // sudo apt install clang                                   // -- this install clang14  // don't use it
+     // sudo apt install clang lldb lld                          // -- this install clang14  // don't use it
+     sudo apt install clang-15 clangd-15 libclang-15-dev         // -- this install clang15
+
+
+
+019  -- md4c
+     sudo apt install libmd4c-dev  libmd4c-html0 libmd4c-html0-dev libmd4c0
+     
+020   -- qt dependancy
+      sudo apt install libgl1-mesa-dev libvulkan-dev libxcb-xinput-dev libxcb-xinerama0-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxcb-randr0 libxcb-icccm4
+
+021   -- ffmpeg
+      sudo apt install ffmpeg  ffmpeg-doc libavcodec-dev libavcodec-extra   libavdevice-dev  libavfilter-dev  libavfilter-extra    libavformat-dev libavformat-extra  libavutil-dev  libpostproc-dev  libswresample-dev  libswscale-dev 
+     
+022   -- some multimedia
+      sudo apt install libfaac-dev libmp3lame-dev libvorbis-dev
+      sudo apt install libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev
+      sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+      sudo apt-get install libprotobuf-dev protobuf-compiler
+      
+       ---  VTK
+      sudo apt-get install python3-vtk7
+
+      --- libva
+      sudo apt-get install libva-dev
+     
+      --- gtk2.0 ---
+      sudo apt-get install libgtk2.0-dev
+    
+      --- dc1394 ---
+      sudo apt install libdc1394-dev
+      
+      ---зависимости для установки Aravis ---
+     становить зависимую библиотеку: 
+     sudo apt-get install libxml2-dev
+     sudo apt-get install libusb-1.0
+     sudo apt install gobject-introspection
+
+     для установки glib-2.0
+     sudo apt-get install libperl-dev
+     sudo apt-get install libgtk2.0-dev
+      
+     sudo apt install libilmbase-dev
+     sudo apt install libopenexr-dev
+     sudo apt install libtbb2
+     sudo apt install libv4l-dev
+     sudo apt install libv4l2rds0
+     sudo apt install openexr python3-numpy
+     sudo apt-get -y install x264 v4l-utils
+      
+      
+      
+      
+         
+023    -- GTK  
+       sudo apt-get install libgtk-3-dev
+
+
+024   -- postgresql      
+      sudo apt install libpq-dev postgresql-server-dev-all
+ 
+     
+025   -- CURL 
+      sudo apt install curl
+     
+022  -- Qt
+    // -- use this command 
+     -- Qt5        
+      sudo apt install -y qtcreator qtbase5-dev qt5-qmake qtbase5-examples qtdeclarative5-examples   
+      sudo apt install libfontconfig1 build-essential mesa-common-dev libglu1-mesa-dev
+      sudo apt install qt5-qmake qttools5-dev qttools5-dev-tools qtwebengine5-dev libqt5svg5-dev libqt5websockets5-dev
+
+     // -- from source
+     ./configure -prefix $PWD/qtbase
+     cmake --build .
+     export LLVM_INSTALL_DIR=/usr/lib/llvm-15
+     echo $LLVM_INSTALL_DIR 
+     
+     
+
+   made point in timeshift
+//----------------------------------------------------------------
+
+023  install nvidia_video_drv 415 + CUDA + CUDNN
+
+023  -- TensorRT
+     -- download TensorRT 
+      https://developer.nvidia.com/nvidia-tensorrt-8x-download
+     -- install TensorRT
+     https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html#downloading
+
+     Install TensorRT from the Debian local repo package. Replace ubuntuxx04, 8.x.x, and cuda-x.x with your specific OS version, TensorRT version, and CUDA version
+     os="ubuntuxx04"
+     tag="8.x.x-cuda-x.x"
+
+     result : 
+     os="ubuntu2204"
+     tag="8.5.3-cuda-11.8"
+     sudo dpkg -i nv-tensorrt-local-repo-${os}-${tag}_1.0-1_amd64.deb
+     sudo cp /var/nv-tensorrt-local-repo-${os}-${tag}/*-keyring.gpg /usr/share/keyrings/
+     
+     /*--*/ -- install pip
+     sudo apt install python3-pip
+     
+     
+      -- If using Python 3.x:
+     python3 -m pip install numpy
+     sudo apt install python3-libnvinfer-dev
+     -- The following additional packages will be installed:
+     python3-libnvinfer
+     -- If you plan to use TensorRT with TensorFlow:
+     python3 -m pip install protobuf
+     sudo apt install uff-converter-tf
+     -- The graphsurgeon-tf package will also be installed with the preceding command.
+
+     If you would like to run the samples that require ONNX graphsurgeon or use the Python module for your own project, run:
+     python3 -m pip install numpy onnx
+     sudo apt install onnx-graphsurgeon
+     
+024.  FLAC     
+      sudo apt -y install libflac++6v5
+      sudo apt install libsndfile1-dev    
+     
+     
+     sudo apt install libopus-dev libmp3lame-dev libfdk-aac-dev libvpx-dev libx264-dev yasm libass-dev libtheora-dev libvorbis-dev mercurial cmake build-essential
+     sudo apt install libpostproc-dev
+     
+     sudo apt install build-essential libxmu-dev libxi-dev libgl-dev   
+     sudo apt install libglew-dev
+       
+     sudo apt install build-essential libxmu-dev libxi-dev libgl-dev   
+     sudo apt install libglew-dev
+     
+     
+     sudo apt install libcholmod3
+     sudo apt install libcholmod2
+     sudo apt install libblas3 libcamd2 libccolamd2 libgcc-s1 libgomp1 liblapack3 libmetis5 libsuitesparseconfig5
+     
+     
+     sudo apt install libsuperlu5
+     sudo apt install libadolc-dev
+     sudo apt install libatlas-base-dev
+
+
+     sudo apt install libfl-dev               
+     sudo apt install libgtg0 libgtg-dev       
+     sudo apt install  libmpfr-dev libgmp-dev libmpfr6 libmpfr-doc             
+     
+     sudo apt install hwloc
+        
+        -- FFTW
+        sudo apt install fftw-dev
+        sudo apt install fftw3
+        sudo apt install libfftw3-bin
+        sudo apt install libfftw3-dev
+        
+        -- UMFPACK
+        sudo apt install libsuitesparse-dev
+        sudo apt install libsuitesparse-doc
+        
+        
+025. sudo apt install *gflags*
+
+025A.  eigen
+         cd build_dir
+         cmake source_dir
+         make install
+         
+         
+
+026  -- ceres
+
+sudo apt-get install cmake
+# google-glog + gflags
+sudo apt-get install libgoogle-glog-dev libgflags-dev
+# Use ATLAS for BLAS & LAPACK
+sudo apt-get install libatlas-base-dev
+# Eigen3
+sudo apt-get install libeigen3-dev
+# SuiteSparse (optional)
+sudo apt-get install libsuitesparse-dev        
+        
+        tar zxf ceres-solver-2.1.0.tar.gz
+        mkdir ceres-bin
+        cd ceres-bin
+        cmake ../ceres-solver-2.1.0
+        make -j3
+        make test
+        # Optionally install Ceres, it can also be exported using CMake which
+        # allows Ceres to be used without requiring installation, see the documentation
+        # for the EXPORT_BUILD_DIR option for more information.
+        # make install -- dont use
+        sudo checkinstall
+        
+027     Colmap    
+        git clone https://github.com/colmap/colmap.git
+        cd colmap
+        git checkout dev
+        mkdir build
+        cd build
+        cmake .. -GNinja
+        ninja
+        sudo ninja install
+
+
+      Error:
+         Another issue has reported the building error:
+         In file included from /usr/local/include/ceres/ceres.h:65,
+                 from /home/vadim/3rdparty/colmap_3.8/colmap/src/base/essential_matrix.h:39,
+                 from /home/vadim/3rdparty/colmap_3.8/colmap/src/base/essential_matrix.cc:32:
+         /usr/local/include/ceres/product_manifold.h:274:36: error: ‘void_t’ is not a member of ‘std’
+
+         #1482
+      Solvetion:
+         Use ceres 2.0 or 2.1 instead of master branch.
+        
+        
+        
+        
+        error: /colmap/src/base/image.cc:120:3: error: ‘assert’ was not declared in this scope
+        
+        Solve:
+        insert line in file:  colmap/src/base/image.cc:
+        
+        #include <cassert>
+        
+        
+        
+        comment form  sudo ninja install
+        Set runtime path of "/usr/local/bin/colmap" to ""
+        
+        
+028.    Install graphic
+         sudo apt install libpng-tools libpng-dev  libtiff-dev libgif-dev libopenjp2-7-dev libjpeg-dev libopenexr-dev libwebp-dev 
+         
+029.    VTK
+         git clone https://github.com/Kitware/VTK.git
+
+         --- все остальное стандартно  ---
+         mkdir build
+         cd build
+         cmake ..
+         make -j16
+         sudo checkinstall         
+        
+        
+030     leptonica
+ 
+031     tesseract
+ 
+032     aravis
+ 
+ 
+033     MKL 
+        sudo apt install intel-mkl libmkl-dev        
+        
+034         --- SDL2 ---
+       sudo apt install libsdl2-2.0-0
+       sudo apt-get install libsdl2-dev
+       
+035   SFML       
+       git clone  https://github.com/SFML/SFML.git
+
+       #FLAC
+       sudo apt install flac
+       sudo apt install libflac-dev 
+       
+       
+       
+036    -- Eigen
+       sudo apt install libeigen3-dev
+        cmake .. -GNinja -DBUILD_SHARED_LIBS=ON  -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+        
+        
+037     -- TBB
+        sudo apt install libtbb-dev        
+        
+        
+        
+        
+        
+// -- -- -- -- -- -- -- -- -- -- --
+     // -- для GCC
+sudo update-alternatives --config gcc
+sudo update-alternatives --config g++
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 10
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 10
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 20
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 20
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 30
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 30
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 40
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 40        
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 50
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 60
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 60
+        
+
+ // -- для CLANG
+sudo update-alternatives --config clang        
+sudo update-alternatives --config clang++
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-15   10
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-15 10
+
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-17   20
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-17 20        
+
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-18   30
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 30
+sudo update-alternatives --install /usr/bin/clang-cl   clang-cl   /usr/bin/clang-cl-18   35
+sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-19   40
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-19 40
+        
+        
+//-- Qt 8.7.2
+// -- Установка Qt с исходников source
+Установка Qt 6.8.2 на Ubuntu 24.04
+
+1. Установка зависимостей
+Перед сборкой Qt необходимо установить все необходимые зависимости. Выполните следующие команды:
+
+
+sudo apt update
+sudo apt install build-essential libgl1-mesa-dev libxkbcommon-x11-dev libxcb-xinerama0-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxext-dev libxfixes-dev libxi-dev libxrender-dev libxcb1-dev libx11-xcb-dev libxcb-glx0-dev libxcb-keysyms1-dev libxcb-image0-dev libxcb-shm0-dev libxcb-icccm4-dev libxcb-sync-dev libxcb-xfixes0-dev libxcb-shape0-dev libxcb-randr0-dev libxcb-render-util0-dev libxcb-xinerama0-dev libxkbcommon-dev libxkbcommon-x11-dev libssl-dev libicu-dev libsqlite3-dev libpcre2-dev libzstd-dev libdouble-conversion-dev libharfbuzz-dev libpng-dev libjpeg-dev libglib2.0-dev libdbus-1-dev libatspi2.0-dev libxkbcommon-x11-dev libxcb-xinput-dev libxcb-xkb-dev libxcb-xrm-dev libxcb-util-dev libxcb-keysyms1-dev libxcb-icccm4-dev libxcb-image0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-xkb-dev libxcb-xrm-dev libxcb-xtest0-dev libxcb-xv-dev libxcb-xvmc-dev libxcb-dri3-dev libxcb-present-dev libxcb-sync-dev libxcb-xf86dri-dev libxcb-xinput-dev libxcb-xkb-dev libxcb-xrm-dev libxcb-xtest0-dev libxcb-xv-dev libxcb-xvmc-dev libxcb-dri3-dev libxcb-present-dev libxcb-sync-dev libxcb-xf86dri-dev
+
+
+2. Скачивание исходников Qt
+Перейдите на страницу загрузки Qt.
+
+Найдите версию Qt 6.8.2 и скачайте архив с исходниками (например, qt-everywhere-src-6.8.2.tar.xz).
+
+Распакуйте архив:
+
+tar -xvf qt-everywhere-src-6.8.2.tar.xz
+cd qt-everywhere-src-6.8.2
+3. Настройка сборки с помощью configure
+Создайте директорию для сборки:
+
+bash
+Copy
+mkdir build
+cd build
+Запустите configure с необходимыми параметрами. Например:
+
+
+../configure -prefix /opt/Qt/6.7.3 -opensource -confirm-license  -nomake tests -skip qtwebengine 
+
+../configure -prefix /opt/Qt/6.8.2 -opensource -confirm-license  -nomake tests -skip qtwebengine 
+../configure -prefix /opt/Qt/6.8.2 -opensource -confirm-license  -nomake tests
+export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig
+
+
+//--
+cmake --build . --parallel
+cmake --install .
+
+// -- вручную прописал путь до pkgconfig
+../configure -prefix /usr/local/qt6.8.2 -opensource -confirm-license  -nomake tests -L /usr/lib/x86_64-linux-gnu -I /usr/include/x86_64-linux-gnu
+-L /usr/lib/x86_64-linux-gnu/pkgconfig -I /usr/include/x86_64-linux-gnu/pkgconfig
+
+Параметры:
+-prefix /opt/Qt/6.8.2: Указывает директорию, куда будет установлена Qt.
+-opensource: Указывает, что вы собираете открытую версию Qt.
+-confirm-license: Автоматически подтверждает лицензию.
+-nomake examples: Не собирает примеры (ускоряет сборку).
+-nomake tests: Не собирает тесты (ускоряет сборку).
+
+Вы можете добавить другие модули, например:
+-qt-sqlite: Включает поддержку SQLite.
+-qt-zlib: Включает поддержку zlib.
+-qt-libpng: Включает поддержку libpng.
+-qt-libjpeg: Включает поддержку libjpeg.
+
+Если configure завершится успешно, вы увидите сообщение:
+
+
+
+
+
+../configure -prefix /opt/Qt/6.8.2 -opensource -confirm-license -qt-sqlite -qt-zlib -qt-libpng -qt-libjpeg
+
+
+Qt is now configured for building. Just run 'make'.
+Once everything is built, you must run 'make install'.
+Qt will be installed into /opt/Qt/6.8.2
+
+
+4. Сборка Qt
+Запустите сборку с помощью make. Используйте флаг -j для ускорения сборки (например, -j4 для использования 4 ядер процессора):
+
+
+make -j$(nproc)
+Это может занять значительное время (от 30 минут до нескольких часов в зависимости от вашего оборудования).
+
+После завершения сборки установите Qt:
+
+
+sudo make install
+Qt будет установлена в директорию, указанную в -prefix (в данном случае /opt/Qt/6.8.2).
+
+5. Настройка окружения
+Добавьте пути к Qt в переменные окружения. Откройте файл ~/.bashrc (или ~/.zshrc, если используете Zsh):
+
+
+nano ~/.bashrc
+Добавьте следующие строки в конец файла:
+
+// --
+export PATH="/opt/Qt/6.8.2/bin:$PATH"
+export LD_LIBRARY_PATH="/opt/Qt/6.8.2/lib:$LD_LIBRARY_PATH"
+export QT_PLUGIN_PATH="/opt/Qt/6.8.2/plugins:$QT_PLUGIN_PATH"
+export QML2_IMPORT_PATH="/opt/Qt/6.8.2/qml:$QML2_IMPORT_PATH"
+
+// -- or other path 
+export PATH="/usr/local/qt6.8.2/6.8.2/bin:$PATH"
+export LD_LIBRARY_PATH="/usr/local/qt6.8.2/6.8.2/lib:$LD_LIBRARY_PATH"
+export QT_PLUGIN_PATH="/usr/local/qt6.8.2/6.8.2/plugins:$QT_PLUGIN_PATH"
+export QML2_IMPORT_PATH="/usr/local/qt6.8.2/6.8.2/qml:$QML2_IMPORT_PATH"
+
+
+Сохраните файл и примените изменения:
+source ~/.bashrc
+
+
+6. Проверка установки
+Проверьте версию Qt:
+
+
+qmake --version
+Вы должны увидеть что-то вроде:
+
+QMake version 3.1
+Using Qt version 6.8.2 in /opt/Qt/6.8.2/lib
+Проверьте доступность Qt Creator (если он был установлен):
+
+
+qtcreator --version
+
+//-- итог 
+
+Итог:
+Вы успешно собрали и установили Qt 6.8.2 из исходников.
+Qt установлена в /opt/Qt/6.8.2.
+Окружение настроено для использования новой версии Qt.
+
+//----
+libavcodec.pc
+/usr/lib/x86_64-linux-gnu/pkgconfig/
+
+
+указать путь до pkgconfig
+export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig
+
+
+// ------------------------------------------------------------------------------------
+
+// -- установка опций собрать все
+
+./configure -opensource -confirm-license  \
+    -qt-zlib -qt-libpng -qt-libjpeg -qt-freetype -qt-harfbuzz -qt-pcre \
+    -qt-sqlite -qt-xcb -qt-xkbcommon -qt-wayland -qt-opengl -qt-vulkan \
+    -qt-webengine -qt-multimedia -qt-3d -qt-charts -qt-datavis3d \
+    -qt-gamepad -qt-sensors -qt-serialport -qt-webchannel -qt-websockets \
+    -qt-mqtt -qt-opcua -qt-remoteobjects -qt-quick3d -qt-shadertools \
+    -qt-lottie -qt-quicktimeline -qt-quickcontrols2 -qt-quickwidgets
+
+
+
+// -- 
+Note: Hunspell in Qt Virtual Keyboard is not enabled. Spelling correction will not be available.
+WARNING: QtWebEngine won't be built. node.js version 14 or later is required.
+WARNING: QtPdf won't be built. node.js version 14 or later is required.
+WARNING: SensorFW support currently not enabled with cmake
+
+
+// -- установка node js
+1. Установите Node.js версии 14 или выше
+Для Linux:
+Удалите старую версию Node.js (если она есть):
+
+
+sudo apt remove nodejs
+Установите Node.js версии 14 или выше:
+
+Используйте NodeSource (рекомендуется):
+
+
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt-get install -y nodejs
+Или используйте nvm (Node Version Manager):
+
+
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+source ~/.bashrc
+nvm install 16
+
+//-- 
+
+Что такое gperf?
+gperf — это генератор совершенных хэш-функций, который используется в процессе сборки Qt WebEngine для оптимизации работы с ключевыми словами.
+
+Решение:
+Чтобы исправить эту проблему, установите утилиту gperf. Вот как это сделать для различных операционных систем:
+
+1. Установите gperf
+Для Linux (Ubuntu/Debian):
+
+sudo apt update
+sudo apt install gperf
+Для Linux (Fedora):
+
+sudo dnf install gperf
+Для macOS (с использованием Homebrew):
+
+brew install gperf
+Для Windows:
+Скачайте gperf с официального сайта: https://www.gnu.org/software/gperf/.
+Установите его и добавьте путь к gperf в переменную окружения PATH.
+
+2. Проверьте установку gperf
+После установки убедитесь, что gperf доступен в вашей системе:
+
+gperf --version
+Вывод должен быть примерно таким:
+
+GNU gperf 3.1
+3. Перезапустите ./configure
+После установки gperf перезапустите процесс конфигурации Qt:
+
+./configure -prefix /usr/local/qt -opensource -confirm-license -nomake examples -nomake tests -qt-webengine
+4. Если проблема сохраняется
+Если ошибка всё ещё возникает, убедитесь, что:
+
+gperf доступен в вашем PATH. Проверьте это командой:
+which gperf
+Если команда не возвращает путь, добавьте путь к gperf в переменную окружения PATH.
+Если вы используете нестандартный путь для gperf, укажите его явно в конфигурации Qt:
+./configure -qt-webengine -gperf /path/to/gperf
+
+
+// ------------
+
+2. Установите или обновите NSS
+Для Linux (Ubuntu/Debian):
+Обновите пакеты:
+
+
+sudo apt update
+Установите или обновите NSS:
+
+
+sudo apt install libnss3-dev
+Для Linux (Fedora):
+Установите или обновите NSS:
+
+
+sudo dnf install nss-devel
+Для macOS (с использованием Homebrew):
+Установите NSS:
+
+
+brew install nss
+Для Windows:
+Скачайте и установите NSS с официального сайта: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS.
+
+Убедитесь, что путь к NSS добавлен в переменную окружения PATH.
+
+//-------------
+// --
+При сборке Qt из исходников можно включить поддержку различных библиотек и функций, используя соответствующие опции конфигурации. Вот список некоторых из них:
+
+-qt-zlib — использовать встроенную версию zlib.
+-system-zlib — использовать системную версию zlib.
+-qt-libpng — использовать встроенную версию libpng.
+-system-libpng — использовать системную версию libpng.
+-qt-libjpeg — использовать встроенную версию libjpeg.
+-system-libjpeg — использовать системную версию libjpeg.
+-qt-libtiff — использовать встроенную версию libtiff.
+-system-libtiff — использовать системную версию libtiff.
+-qt-freetype — использовать встроенную версию FreeType.
+-system-freetype — использовать системную версию FreeType.
+-qt-harfbuzz — использовать встроенную версию HarfBuzz.
+-system-harfbuzz — использовать системную версию HarfBuzz.
+-qt-pcre — использовать встроенную версию PCRE.
+-system-pcre — использовать системную версию PCRE.
+-qt-sqlite — использовать встроенную версию SQLite.
+-system-sqlite — использовать системную версию SQLite.
+-qt-doubleconversion — использовать встроенную версию DoubleConversion.
+-system-doubleconversion — использовать системную версию DoubleConversion.
+-qt-pcre2 — использовать встроенную версию PCRE2.
+-system-pcre2 — использовать системную версию PCRE2.
+-qt-xcb — использовать встроенную поддержку XCB (для Linux).
+-system-xcb — использовать системную поддержку XCB.
+-qt-xkbcommon — использовать встроенную поддержку XKBCommon.
+-system-xkbcommon — использовать системную поддержку XKBCommon.
+-qt-opengl — включить поддержку OpenGL.
+-opengl dynamic — использовать динамическую загрузку OpenGL.
+-qt-gif — включить поддержку GIF.
+-qt-ico — включить поддержку ICO.
+-qt-evdev — включить поддержку evdev (для ввода на Linux).
+-qt-libinput — включить поддержку libinput (для ввода на Linux).
+-qt-mtdev — включить поддержку mtdev (для ввода на Linux).
+-qt-xkbcommon-x11 — включить поддержку XKBCommon для X11.
+-qt-xkbcommon-evdev — включить поддержку XKBCommon для evdev.
+-qt-xkbcommon-libinput — включить поддержку XKBCommon для libinput.
+-qt-xkbcommon-wayland — включить поддержку XKBCommon для Wayland.
+-qt-wayland — включить поддержку Wayland.
+-system-wayland — использовать системную поддержку Wayland.
+-qt-eglfs — включить поддержку EGLFS (для встраиваемых систем).
+-qt-linuxfb — включить поддержку LinuxFB (для встраиваемых систем).
+-qt-directfb — включить поддержку DirectFB (для встраиваемых систем).
+-qt-vulkan — включить поддержку Vulkan.
+-qt-webengine — включить поддержку Qt WebEngine.
+-system-webengine — использовать системные зависимости для Qt WebEngine.
+-qt-webchannel — включить поддержку Qt WebChannel.
+-qt-websockets — включить поддержку Qt WebSockets.
+-qt-mqtt — включить поддержку Qt MQTT.
+-qt-opcua — включить поддержку Qt OPC UA.
+-qt-serialport — включить поддержку Qt SerialPort.
+-qt-script — включить поддержку Qt Script (устаревший модуль).
+-qt-3d — включить поддержку Qt 3D.
+-qt-gamepad — включить поддержку Qt Gamepad.
+-qt-sensors — включить поддержку Qt Sensors.
+-qt-charts — включить поддержку Qt Charts.
+-qt-datavis3d — включить поддержку Qt Data Visualization.
+-qt-purchasing — включить поддержку Qt Purchasing.
+-qt-virtualkeyboard — включить поддержку Qt Virtual Keyboard.
+-qt-speech — включить поддержку Qt Speech.
+-qt-multimedia — включить поддержку Qt Multimedia.
+-qt-positioning — включить поддержку Qt Positioning.
+-qt-connectivity — включить поддержку Qt Connectivity.
+-qt-webview — включить поддержку Qt WebView.
+-qt-remoteobjects — включить поддержку Qt Remote Objects.
+-qt-quick3d — включить поддержку Qt Quick 3D.
+-qt-shadertools — включить поддержку Qt Shader Tools.
+-qt-lottie — включить поддержку Qt Lottie.
+-qt-quicktimeline — включить поддержку Qt Quick Timeline.
+-qt-quickcontrols2 — включить поддержку Qt Quick Controls 2.
+-qt-quickwidgets — включить поддержку Qt Quick Widgets.
+-qt-quick3dphysics — включить поддержку Qt Quick 3D Physics.
+-qt-quick3dassetimport — включить поддержку Qt Quick 3D Asset Import.
+-qt-quick3druntimerender — включить поддержку Qt Quick 3D Runtime Render.
+-qt-quick3dparticleeffects — включить поддержку Qt Quick 3D Particle Effects.
+-qt-quick3dhelpers — включить поддержку Qt Quick 3D Helpers.
+-qt-quick3diblbaker — включить поддержку Qt Quick 3D IBL Baker.
+-qt-quick3dutils — включить поддержку Qt Quick 3D Utils.
+-qt-quick3dassetutils — включить поддержку Qt Quick 3D Asset Utils.
+-qt-quick3dphysicshelpers — включить поддержку Qt Quick 3D Physics Helpers.
+-qt-quick3dparticlehelpers — включить поддержку Qt Quick 3D Particle Helpers.
+-qt-quick3druntimerenderhelpers — включить поддержку Qt Quick 3D Runtime Render Helpers.
+-qt-quick3dassetimporthelpers — включить поддержку Qt Quick 3D Asset Import Helpers.
+-qt-quick3diblbakerhelpers — включить поддержку Qt Quick 3D IBL Baker Helpers.
+-qt-quick3dutilshelpers — включить поддержку Qt Quick 3D Utils Helpers.
+-qt-quick3dassetutilshelpers — включить поддержку Qt Quick 3D Asset Utils Helpers.
+-qt-quick3dphysicshelpershelpers — включить поддержку Qt Quick 3D Physics Helpers Helpers.
+-qt-quick3dparticlehelpershelpers — включить поддержку Qt Quick 3D Particle Helpers Helpers.
+-qt-quick3druntimerenderhelpershelpers — включить поддержку Qt Quick 3D Runtime Render Helpers Helpers.
+-qt-quick3dassetimporthelpershelpers — включить поддержку Qt Quick 3D Asset Import Helpers Helpers.
+-qt-quick3diblbakerhelpershelpers — включить поддержку Qt Quick 3D IBL Baker Helpers Helpers.
+-qt-quick3dutilshelpershelpers — включить поддержку Qt Quick 3D Utils Helpers Helpers.
+-qt-quick3dassetutilshelpershelpers — включить поддержку Qt Quick 3D Asset Utils Helpers Helpers.
+-qt-quick3dphysicshelpershelpershelpers — включить поддержку Qt Quick 3D Physics Helpers Helpers Helpers.
+-qt-quick3dparticlehelpershelpershelpers — включить поддержку Qt Quick 3D Particle Helpers Helpers Helpers.
+-qt-quick3druntimerenderhelpershelpershelpers — включить поддержку Qt Quick 3D Runtime Render Helpers Helpers Helpers.
+-qt-quick3dassetimporthelpershelpershelpers — включить поддержку Qt Quick 3D Asset Import Helpers Helpers Helpers.
+-qt-quick3diblbakerhelpershelpershelpers — включить поддержку Qt Quick 3D IBL Baker Helpers Helpers Helpers.
+-qt-quick3dutilshelpershelpershelpers — включить поддержку Qt Quick 3D Utils Helpers Helpers Helpers.
+-qt-quick3dassetutilshelpershelpershelpers — включить поддержку Qt Quick 3D Asset Utils Helpers Helpers Helpers.
+-qt-quick3dphysicshelpershelpershelpershelpers — включить поддержку Qt Quick 3D Physics Helpers Helpers Helpers Helpers.
+-qt-quick3dparticlehelpershelpershelpershelpers — включить поддержку Qt Quick 3D Particle Helpers Helpers Helpers Helpers.
+-qt-quick3druntimerenderhelpershelpershelpershelpers — включить поддержку Qt Quick 3D Runtime Render Helpers Helpers Helpers Helpers.
+-qt-quick3dassetimporthelpershelpershelpershelpers — включить поддержку Qt Quick 3D Asset Import Helpers Helpers Helpers Helpers.
+-qt-quick3diblbakerhelpershelpershelpershelpers — включить поддержку Qt Quick 3D IBL Baker Helpers Helpers Helpers Helpers.
+-qt-quick3dutilshelpershelpershelpershelpers — включить поддержку Qt Quick 3D Utils Helpers Helpers Helpers Helpers.
+-qt-quick3dassetutilshelpershelpershelpershelpers — включить поддержку Qt Quick 3D Asset Utils Helpers Helpers Helpers Helpers.
+
+//--- html5lib
+
+sudo apt install python3-html5lib
+
+// ---
+
+-- Configuring submodule 'qtmultimedia'
+CMake Warning at qtmultimedia/cmake/FindFFmpeg.cmake:293 (message):
+  FFmpeg pc file /usr/lib/x86_64-linux-gnu/../lib/pkgconfig/libavcodec.pc is
+  not found
+Call Stack (most recent call first):
+  qtmultimedia/cmake/FindFFmpeg.cmake:315 (__ffmpeg_internal_set_dependencies)
+  qtbase/cmake/QtFindPackageHelpers.cmake:141 (find_package)
+  qtmultimedia/src/multimedia/configure.cmake:75 (qt_find_package)
+  qtbase/cmake/QtModuleHelpers.cmake:676 (include)
+  qtmultimedia/src/multimedia/CMakeLists.txt:10 (qt_internal_add_module)
+
+
+CMake Warning at qtmultimedia/cmake/FindFFmpeg.cmake:293 (message):
+  FFmpeg pc file /usr/lib/x86_64-linux-gnu/../lib/pkgconfig/libavformat.pc is
+  not found
+Call Stack (most recent call first):
+  qtmultimedia/cmake/FindFFmpeg.cmake:315 (__ffmpeg_internal_set_dependencies)
+  qtbase/cmake/QtFindPackageHelpers.cmake:141 (find_package)
+  qtmultimedia/src/multimedia/configure.cmake:75 (qt_find_package)
+  qtbase/cmake/QtModuleHelpers.cmake:676 (include)
+  qtmultimedia/src/multimedia/CMakeLists.txt:10 (qt_internal_add_module)
+
+
+CMake Warning at qtmultimedia/cmake/FindFFmpeg.cmake:293 (message):
+  FFmpeg pc file /usr/lib/x86_64-linux-gnu/../lib/pkgconfig/libavutil.pc is
+  not found
+Call Stack (most recent call first):
+  qtmultimedia/cmake/FindFFmpeg.cmake:315 (__ffmpeg_internal_set_dependencies)
+  qtbase/cmake/QtFindPackageHelpers.cmake:141 (find_package)
+  qtmultimedia/src/multimedia/configure.cmake:75 (qt_find_package)
+  qtbase/cmake/QtModuleHelpers.cmake:676 (include)
+  qtmultimedia/src/multimedia/CMakeLists.txt:10 (qt_internal_add_module)
+
+
+CMake Warning at qtmultimedia/cmake/FindFFmpeg.cmake:293 (message):
+  FFmpeg pc file /usr/lib/x86_64-linux-gnu/../lib/pkgconfig/libswresample.pc
+  is not found
+Call Stack (most recent call first):
+  qtmultimedia/cmake/FindFFmpeg.cmake:315 (__ffmpeg_internal_set_dependencies)
+  qtbase/cmake/QtFindPackageHelpers.cmake:141 (find_package)
+  qtmultimedia/src/multimedia/configure.cmake:75 (qt_find_package)
+  qtbase/cmake/QtModuleHelpers.cmake:676 (include)
+  qtmultimedia/src/multimedia/CMakeLists.txt:10 (qt_internal_add_module)
+
+
+CMake Warning at qtmultimedia/cmake/FindFFmpeg.cmake:293 (message):
+  FFmpeg pc file /usr/lib/x86_64-linux-gnu/../lib/pkgconfig/libswscale.pc is
+  not found
+Call Stack (most recent call first):
+  qtmultimedia/cmake/FindFFmpeg.cmake:315 (__ffmpeg_internal_set_dependencies)
+  qtbase/cmake/QtFindPackageHelpers.cmake:141 (find_package)
+  qtmultimedia/src/multimedia/configure.cmake:75 (qt_find_package)
+  qtbase/cmake/QtModuleHelpers.cmake:676 (include)
+  qtmultimedia/src/multimedia/CMakeLists.txt:10 (qt_internal_add_module)
+
+
+CMake Warning at qtmultimedia/src/plugins/multimedia/ffmpeg/cmake/QtAddFFmpegStubs.cmake:38 (message):
+  QT_FEATURE_vaapi is ON but FFmpeg includes VAAPI and dynamic symbols
+  resolve is enabled.
+Call Stack (most recent call first):
+  qtmultimedia/src/plugins/multimedia/ffmpeg/cmake/QtAddFFmpegStubs.cmake:182 (qt_internal_multimedia_check_ffmpeg_stubs_configuration)
+  qtmultimedia/src/plugins/multimedia/ffmpeg/CMakeLists.txt:93 (qt_internal_multimedia_add_ffmpeg_stubs)
+
+
+-- Configuring submodule 'qt3d'
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:442 (message):
+  INSTALL_SOURCE_QMLTYPES option is deprecated and should not be used.
+  Please port your module to use declarative type registration.
+Call Stack (most recent call first):
+  qt3d/src/quick3d/imports/extras/CMakeLists.txt:10 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:442 (message):
+  INSTALL_SOURCE_QMLTYPES option is deprecated and should not be used.
+  Please port your module to use declarative type registration.
+Call Stack (most recent call first):
+  qt3d/src/quick3d/imports/logic/CMakeLists.txt:10 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:442 (message):
+  INSTALL_SOURCE_QMLTYPES option is deprecated and should not be used.
+  Please port your module to use declarative type registration.
+Call Stack (most recent call first):
+  qt3d/src/quick3d/imports/animation/CMakeLists.txt:10 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring submodule 'qt5compat'
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:442 (message):
+  INSTALL_SOURCE_QMLTYPES option is deprecated and should not be used.
+  Please port your module to use declarative type registration.
+Call Stack (most recent call first):
+  qt5compat/src/imports/graphicaleffects5/CMakeLists.txt:36 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring submodule 'qtactiveqt'
+Condition "WIN32" is not met, enabling documentation build only.
+-- Configuring submodule 'qtcharts'
+-- Found XKB: /usr/lib/x86_64-linux-gnu/libxkbcommon.so (found suitable version "1.6.0", minimum required is "0.5.0") 
+-- Configuring submodule 'qtcoap'
+-- Configuring submodule 'qtconnectivity'
+-- Configuring submodule 'qtdatavis3d'
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:3353 (message):
+  Qt policy QTP0004 is not set: You need qmldir files for each extra
+  directory that contains .qml files for your module.  Check
+  https://doc.qt.io/qt-6/qt-cmake-policy-qtp0004.html for policy details.
+  Use the qt_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:3486 (__qt_internal_setup_policy)
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:896 (qt6_target_qml_sources)
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:312 (qt6_add_qml_module)
+  qtdatavis3d/src/datavisualizationqml/CMakeLists.txt:27 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring submodule 'qtgraphs'
+-- Configuring submodule 'qtwebsockets'
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:442 (message):
+  INSTALL_SOURCE_QMLTYPES option is deprecated and should not be used.
+  Please port your module to use declarative type registration.
+Call Stack (most recent call first):
+  qtwebsockets/src/imports/qmlwebsockets/CMakeLists.txt:4 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring submodule 'qthttpserver'
+-- Configuring submodule 'qtserialport'
+-- Configuring submodule 'qtpositioning'
+-- Configuring submodule 'qtlocation'
+-- Configuring submodule 'qttools'
+-- Configuring submodule 'qtwebchannel'
+-- Configuring submodule 'qtwebengine'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'html5lib'
+[QtWebEngine] -- Checking 'ulimit -n'
+[QtWebEngine]  -- Open files limit 1024
+[QtWebEngine]  -- Creating linker launcher
+[QtWebEngine] -- Support check for QtWebEngine failed: Python3 html5lib is missing.
+[QtWebEngine] -- Support check for QtPdf failed: Python3 html5lib is missing.
+-- Configuring submodule 'qtdoc'
+-- Configuring submodule 'qtgrpc'
+-- Configuring submodule 'qtlottie'
+-- Configuring submodule 'qtmqtt'
+-- Configuring submodule 'qtnetworkauth'
+-- Configuring submodule 'qtopcua'
+-- Configuring submodule 'qtquick3dphysics'
+-- Configuring submodule 'qtquickeffectmaker'
+Nodes path: qml/QtQuickEffectMaker/defaultnodes
+-- Configuring submodule 'qtremoteobjects'
+-- Configuring submodule 'qtscxml'
+-- Configuring submodule 'qtsensors'
+-- Configuring submodule 'qtserialbus'
+-- Configuring submodule 'qtspeech'
+-- Configuring submodule 'qttranslations'
+-- Configuring submodule 'qtvirtualkeyboard'
+-- Configuring submodule 'qtwayland'
+CMake Warning (dev) at build/qtbase/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:3353 (message):
+  Qt policy QTP0004 is not set: You need qmldir files for each extra
+  directory that contains .qml files for your module.  Check
+  https://doc.qt.io/qt-6/qt-cmake-policy-qtp0004.html for policy details.
+  Use the qt_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:3486 (__qt_internal_setup_policy)
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:896 (qt6_target_qml_sources)
+  build/qtbase/lib/cmake/Qt6Qml/Qt6QmlBuildInternals.cmake:312 (qt6_add_qml_module)
+  qtwayland/src/compositor/CMakeLists.txt:234 (qt_internal_add_qml_module)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring submodule 'qtwebview'
+-- Could NOT find Qt6WebEngineCore (missing: Qt6WebEngineCore_DIR)
+CMake Warning at build/qtbase/lib/cmake/Qt6/Qt6Config.cmake:247 (message):
+  Failed to find optional Qt component "WebEngineCore".
+
+  Expected Config file at
+  "/home/vadim/3rdParty/Qt6.8.2_src/qt-everywhere-src-6.8.2/build/qtbase/lib/cmake/Qt6WebEngineCore/Qt6WebEngineCoreConfig.cmake"
+  does NOT exist
+
+Call Stack (most recent call first):
+  qtwebview/CMakeLists.txt:15 (find_package)
+
+
+-- Could NOT find Qt6WebEngineQuick (missing: Qt6WebEngineQuick_DIR)
+CMake Warning at build/qtbase/lib/cmake/Qt6/Qt6Config.cmake:247 (message):
+  Failed to find optional Qt component "WebEngineQuick".
+
+  Expected Config file at
+  "/home/vadim/3rdParty/Qt6.8.2_src/qt-everywhere-src-6.8.2/build/qtbase/lib/cmake/Qt6WebEngineQuick/Qt6WebEngineQuickConfig.cmake"
+  does NOT exist
+
+Call Stack (most recent call first):
+  qtwebview/CMakeLists.txt:15 (find_package)
+
+
+
+-- Configuration summary has been written to /home/vadim/3rdParty/Qt6.8.2_src/qt-everywhere-src-6.8.2/build/config.summary
+
+Note: Hunspell in Qt Virtual Keyboard is not enabled. Spelling correction will not be available.
+
+WARNING: QtWebEngine won't be built. Python3 html5lib is missing.
+WARNING: QtPdf won't be built. Python3 html5lib is missing.
+WARNING: SensorFW support currently not enabled with cmake
+
+-- 
+
+Qt is now configured for building. Just run 'cmake --build . --parallel'
+
+Once everything is built, you must run 'cmake --install .'
+Qt will be installed into '/opt/Qt/6.8.2'
+
+To configure and build other Qt modules, you can use the following convenience script:
+        /opt/Qt/6.8.2/bin/qt-configure-module
+
+If reconfiguration fails for some reason, try removing 'CMakeCache.txt' from the build directory
+Alternatively, you can add the --fresh flag to your CMake flags.
+
+-- Configuring done (74.1s)
+-- Generating done (2.4s)
+-- Build files have been written to: /home/vadim/3rdParty/Qt6.8.2_src/qt-everywhere-src-6.8.2/build
+
+
+
+mirror : https://mirror.yandex.ru/mirrors/qt.io/official_releases/
+
+// ---------------------------------------------------------
+
+- 
+
+Qt is now configured for building. Just run 'cmake --build . --parallel'
+
+Once everything is built, you must run 'cmake --install .'
+Qt will be installed into '/usr/local/qt6.8.2'
+
+To configure and build other Qt modules, you can use the following convenience script:
+        /usr/local/qt6.8.2/bin/qt-configure-module
+
+If reconfiguration fails for some reason, try removing 'CMakeCache.txt' from the build directory
+Alternatively, you can add the --fresh flag to your CMake flags.
+
+-- Configuring done (78.8s)
+-- Generating done (2.5s)
+-- Build files have been written to: /home/vadim/3rdParty/Qt6.8.2_src/qt-everywhere-src-6.8.2/build
+
+// -- устанвока плагинов для qt
+
+export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/qt5/plugins
+export QT_QPA_PLATFORM_PLUGIN_PATH=/opt/Qt/6.8.2/plugins                
+    
+
+some psw        
+psw:        [76]@[vic0K]
+        

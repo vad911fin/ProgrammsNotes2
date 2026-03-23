@@ -1,0 +1,45 @@
+
+//-----------------------------------------------
+
+
+// устанвока библиотеки fmt для вывода информации вместо iostream
+// https://fmt.dev/latest/index.html
+// https://github.com/fmtlib/fmt
+
+// посмотреть установдленные библиотеки 
+dpkg -l |grep 'ii  lib'
+
+
+// удалить установленную библиотеку  libfmt-vadim
+apt-get --purge remove libfmt-vadim
+
+
+
+//---------------------------------
+lib fmt
+// установить параметры что бы сделать библиотеку fmt динамической 
+{в терминале выбрал версию программы tag: git checkout 7.1.3}
+
+перейти на версию библиотеки: 7.1.3  
+git tag 7.1.3
+
+cmake .. -DBUILD_SHARED_LIBS=TRUE  -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE
+
+make -j8
+
+{в программе checkinstall дал имя программе: fmt}
+sudo checkinstall
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/fmt/build/libfmt-vadim_8.0.1-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libfmt-vadim
+
+**********************************************************************
+

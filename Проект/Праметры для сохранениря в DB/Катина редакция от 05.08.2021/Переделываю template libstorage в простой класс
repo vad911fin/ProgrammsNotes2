@@ -1,0 +1,135 @@
+//============================== Defects ======================================================
+table mandrels_defects
+[-] int         m_id;                          // "id"                 // задается "DEFAULT"
+[+] TimeT       m_last_detected_timestamp;     // "detected_timestamp" // нужен Кате для дебага
+[-] int         m_mandre_id   -                // "mandre_id"          // !!! Вычисляется запросом 
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision 
+[+] ipc::string m_image_url
+
+---- class mandrels_defects ----
+[+] TimeT       m_last_detected_timestamp;     // "detected_timestamp" // нужен Кате для дебага
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision 
+[+] ipc::string m_image_url
+
+
+
+table pipes_defects
+[-] int         m_id;                          // "id"                 // задается "DEFAULT"
+[-] int         m_pipe_id   -                  // "mandre_id"          // !!! Вычисляется запросом 
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision 
+[+] ipc::string m_image_url
+
+---- class pipes_defects ----
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision 
+[+] ipc::string m_image_url
+
+
+---- class general defects  ----
+[+] TimeT       m_last_detected_timestamp;     // "detected_timestamp" // нужен Кате для дебага
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision 
+[+] ipc::string m_image_url
+
+//=============================FRAMEDATA ========================================================
+table billets
+[-] int m_id                         // "id"                 // задается "DEFAULT"
+[-] int m_object_id                  // "object_id"          // получаем запросом из таблицы objects из колонки id, которая формируется автоматически
+[+] double m_lenght                  // "lenght" 
+[+] double m_diameter1               // "diameter1"
+[+] double m_diameter2               // "diameter2"
+[+] double m_diameter3               // "diameter3"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+--- class framedata_billets ----
+[+] double m_lenght                  // "lenght" 
+[+] double m_diameter1               // "diameter1"
+[+] double m_diameter2               // "diameter2"
+[+] double m_diameter3               // "diameter3"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+table mandrels
+[-] int m_id                         // "id"                 // задается "DEFAULT"
+[-] int m_object_id                  // "object_id"          // получаем запросом из таблицы objects из колонки id, которая формируется автоматически
+[+] double m_diameter                // "diameter"
+[+] bool m_condition                 // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+
+--- class framedata_mandrels----
+[+] double m_diameter                // "diameter"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"float
+
+
+table pipes
+[-] int m_id                         // "id"                 // задается "DEFAULT"
+[-] int m_object_id                  // "object_id"          // получаем запросом из таблицы objects из колонки id, которая формируется автоматически
+[+] double m_diameter                // "diameter"
+[+] bool   m_condition                 // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+--- class framedata_pipes----
+[+] double m_diameter                // "diameter"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+--- class framedata general ----
+[+] double m_lenght                  // "lenght" 
+[+] double m_diameter1               // "diameter1"
+[+] double m_diameter2               // "diameter2"
+[+] double m_diameter3               // "diameter3"
+[+] double m_diameter                // "diameter"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+// итог компиляции выделил общие переменные получил два общих класса : class defects, class framedata
+
+
+---- class defects  ----
+[+] int         m_defect_id                    // "defect_id"          // !!!  - берется из словаря дефектов
+[+] double      m_position                     // "position"
+[+] double      m_size                         // "size" 
+[+] double      m_depth                        // "depth"
+[+] double      m_precision                    // "precision"
+[+] TimeT       m_last_detection;              // "detected_timestamp" // нужен Кате для дебага
+[+] ipc::string m_image_url                    // "image_url"
+
+
+
+--- class framedata ----
+[+] double m_lenght                  // "lenght" 
+[+] double m_diameter1               // "diameter1"
+[+] double m_diameter2               // "diameter2"
+[+] double m_diameter3               // "diameter3"
+[+] double m_diameter                // "diameter"
+[+] bool   m_condition               // "condition"
+[+] TimeT  m_last_detection          // "last_detection"
+
+
+

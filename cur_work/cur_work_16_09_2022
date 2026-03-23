@@ -1,0 +1,94 @@
+cur_work_13_09_2022
+
+//---- ---
+План работ на спринт: 12/09/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+
+
+
+//------
+работаю над 781
+признак корректнотности данных - 
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum. 
+TMKDCL-781_add_inStructResult_base_classMember_enum_hasError
+
+git checkout -b TMKDCL-781_add_inStructResult_base_classMember_enum_hasError
+
+
+781 - сделать перечисление enum hasErrors {NOT_DEFINED, NOT_INIT, GOOD, BAD, PROBLEMS...};
+
+tmk::types::Has_Errors   _hasErrors;
+
+CONSOLE("_hasErrors      :        %s",    HasErrors2String(_hasErrors)  );
+
+tmk::types::Has_Errors
+
+
+enum Has_Errors : int32_t { 
+                            NOT_DEFINED = -2,
+                            NOT_INIT,
+                            GOOD,
+                            BAD,
+                            PROBLEMS,
+                            CRITICAL_ERROR,
+                            NOT_CRITICAL_ERROR,
+                            DATA_CRITICAL_ERROR,
+                            DATA_NOT_CRITICAL_ERROR,
+                            SYSTEM_CRITICAL_ERROR,
+                            SYSTEM_NOT_CRITICAL_ERROR
+                          };
+
+//------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

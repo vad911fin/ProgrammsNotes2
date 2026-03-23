@@ -1,0 +1,160 @@
+
+//---- ---
+План работ на спринт: 06/10/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (+, ?)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+
+
+#include <storage/RingBuffer_Leaser.h>
+
+
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+
+
+
+1. случай 
+   datasenderDB не успел запуститься
+   решение: сделать попытку подождать в цикле пока не запуститься    datasenderDB
+   
+2 случай
+  datasenderDB вообще не запустился
+  решение: сделать запись в log и просто не посылать эту информацию по Winnum
+  //---------------------------------------------------
+  
+  
+// --- manual CMake ---
+https://itnan.ru/post.php?c=1&p=432096
+  
+
+
+
+tmk::remoting
+
+RemotingException
+
+
+tmk::remoting::RemotingException
+
+
+Error generating
+third-party/colmap/lib/PBA/CMakeFiles/pba.dir//./pba_generated_ProgramCU.cu.o
+
+
+// --- установим binary package для cmake
+1. скачаем установочный файл  cmake-3.25.0-rc2-linux-x86_64.sh   с сайта
+2. установим его, запустим его на выполнение в терминале
+
+
+
+
+// --- добавим путь до bin с файлом cmake ---
+
+echo $PATH
+
+export PATH=$PATH:/home/vadim/Program/cmake-3.25.0-rc2-linux-x86_64/bin
+
+
+// --- добавим наш путь до bin с файлом cmake навечно в систему через редактирования файла ---
+sudo gedit /etc/environment
+
+
+
+//------ VS code выдает ошибку после установки бинарного cmake файла ---
+Bad CMake executable: "". Check to make sure it is installed or the value of the "cmake.cmakePath" setting contains the correct path
+
+//------
+
+
+I had the same problem when I updated VSCode. In the project setting I put the full path of Cmake like:
+
+"cmake.cmakePath": "/usr/local/bin/cmake"
+
+"cmake.cmakePath":  "/home/vadim/Program/cmake-3.25.0-rc2-linux-x86_64/bin"
+
+echo $PATH
+/usr/local/cuda-11.8/bin:/home/vadim/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+
+export PATH=:
+export PATH=$PATH:/usr/local/cuda-11.8/bin:/home/vadim/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+
+"cmake.cmakePath": "cmake"
+
+[53/778   6% :: 58.473] Building C object libcapture/GenTL/CMakeFiles/gen-api-utils.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o
+[build] FAILED: libcapture/GenTL/CMakeFiles/gen-api-utils.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o 
+[build] /usr/bin/c89-gcc
+        -DBOOST_ATOMIC_DYN_LINK
+        -DBOOST_ATOMIC_NO_LIB
+        -DBOOST_PROGRAM_OPTIONS_DYN_LINK
+        -DBOOST_PROGRAM_OPTIONS_NO_LIB
+        -DBOOST_RANDOM_DYN_LINK
+        -DBOOST_RANDOM_NO_LIB
+        -DGFLAGS_IS_A_DLL=0
+        -DGIT_VERSION=\"4575fce9\"
+        -DGIT_VERSION_TAG=\"0.0\"
+        -DGLOG_CUSTOM_PREFIX_SUPPORT
+        -DHAS_BUILT_IN_VER_INFO
+        -DJSON_USE_IMPLICIT_CONVERSIONS=1
+        -DRPCLIB_MSGPACK=clmdep_msgpack
+        -Dgen_api_utils_EXPORTS
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcapture/GenTL/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcapture/GenTL/SYSTEM
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcommon/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcommon/SYSTEM
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcommon/log/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcommon/log/SYSTEM
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libstorage/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcustomcompression/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libcustomcompression/SYSTEM
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/../common/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/image/../image/sys
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../common/include
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../image/sys
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../jxrgluelib 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/../jxrtestlib 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libinfrastructure/include 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libinfrastructure/SYSTEM 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/fruit/src/../include 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/build/third-party/fruit/src/../include 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libremoting/include 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/libremoting/SYSTEM 
+        -I/home/vadim/Projects/task/task_780/TMK-DCL2/third-party/rpclib/include 
+        -isystem /home/vadim/Projects/task/task_780/TMK-DCL2/libcapture/GenTL/standard_GenICam/library/CPP/include
+        -isystem /usr/local/include/opencv4
+        -Wall
+        -Werror
+        -pedantic
+        -g
+        -fPIC 
+        -MD 
+        -MT libcapture/GenTL/CMakeFiles/gen-api-utils.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o
+        -MF libcapture/GenTL/CMakeFiles/gen-api-utils.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o.d 
+        -o libcapture/GenTL/CMakeFiles/gen-api-utils.dir/__/__/third-party/libjpegxr/jxrgluelib/JXRGlue.c.o 
+        -c /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/JXRGlue.c
+[build] /home/vadim/Projects/task/task_780/TMK-DCL2/third-party/libjpegxr/jxrgluelib/JXRGlue.c:1:1: error: expected identifier or ‘(’ before ‘/’ token
+[build]     1 | //*@@@+++@@@@******************************************************************
+
+
+
+
+
+
+
+
+

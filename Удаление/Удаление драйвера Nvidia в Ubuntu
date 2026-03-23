@@ -1,0 +1,18 @@
+Удаление драйвера Nvidia в Ubuntu
+
+
+
+-- помощью утилиты nvidia-settings удалите из системы всю оставшуюся конфигурацию:
+sudo nvidia-settings --uninstall
+
+
+-- Удаление драйвера
+dpkg -l | grep -i nvidia
+
+
+-- Теперь удалите их все, кроме пакета nvidia-common. Просто перечислите их в этой команде, разделяя имена пакетов пробелами:
+
+
+sudo apt remove --purge пакет1 пакет2
+-- пример
+sudo apt remove --purge nvidia-current

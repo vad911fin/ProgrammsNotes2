@@ -1,0 +1,4 @@
+
+# --- https://habr.com/ru/post/683204/ --- важно по работе с CMAKE!!!
+# --- https://manpages.ubuntu.com/manpages/bionic/man7/cmake-variables.7.html ---
+# --- https://otus.ru/nest/post/329/ ---

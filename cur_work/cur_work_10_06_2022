@@ -1,0 +1,130 @@
+v2/feature/TMKDCL-718_fix_application_storage_client_saveToDB_removeStaticInit_ConfigJSON
+
+TMKDCL-718
+
+
+                                         Откуда взял, не удалять по этим путям!!!
+class_DBWorker.h                 <--- /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h
+class_DBWorker.cpp               <--- /home/vadim/Temp/TMK-DCL2/dbpg/src/class_DBWorker.cpp
+
+middle_taskSaveToDB_options.h    <---  /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.h
+middle_taskSaveToDB_options.cpp  <---  /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.cpp
+
+// --- ---
+
+class_DBWorker.h
+
+095afdebc5425ed3a8880233b6fbc7af3a7acdf4  TMKDCL-624 intermediate result (compiled version)                                                  /home/vadim/Temp/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/class_DBWorker.h
+de4c02e3be4718590fd315307391f6eaddfb89bb  TMKDCL-624 made lib dataSender for application DataSender_to_Winnum_Postgresql (compile and build)      /home/vadim/Temp/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/include/libdataSender/class_DBWorker.h
+3e6ac8dda2d7b7073e1d95d7631d098e4533bbe0  TMKDCL-624 buld and compile version, move DataSender_to_Winnum_Postgresql in new folder dataprocessing  /home/vadim/Temp/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include/class_DBWorker.h
+3d1d1cd93111f457c79bf46b61b5a2f2981b67bc  TMKDCL-624 [lib dbpg] deleted all other namespaces, exclude tmk::dbpg                            /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h  
+d41f392b2adcbbf99d03873ebdcb1550197a6f2c  TMKDCL-624 made iniform in namespace, now used only namespace tmk::dbpg
+aad76070695e8477becd9093fa63427d8c4d3e40  TMKDCL-624 refectoring saver change 2 spaces on 4 spaces                                         /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h
+
+83b0e0ebe3198b9910cd4d3701829eca8aff53fa  TMKDCL-624 refactoring in dbpg, formating code                                                   /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h
+d21751310726ed20bbe3cae36ccda9935cc06606  TMKDCL-624 change cout, fmt::print on CONSOLE()
+e18a7a1da3b8f2b2a21eca4a10e37c0f06bb5c8e  TMKDCL-624 change in lib dbpg all cout, fmt::print на CONSOLE()                                  /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h
+b757a0178d4f95a70e031d831d735c38617a39bf  fix error duble write in table_service in application storage_client_saveRAWData
+86e2aa8f0b4144806ed998d2e3cc2aaf47c14dc0  TMKDCL-469 massive cleaning up extra semicolons
+2b4f9c2d3ddc8f63468af06c9d8a3db8e65fed2c  change lib dbpg                                                                                  /home/vadim/Temp/TMK-DCL2/dbpg/include/dbpg/class_DBWorker.h
+8a2ed3339db51b17657cbcef2ced6bead4ecd39c  this branch after merge v2/demo and delete some warnings for work compile version
+
+// --- ---
+
+class_DBWorker.cpp
+
+095afdebc5425ed3a8880233b6fbc7af3a7acdf4  TMKDCL-624 intermediate result (compiled version) 
+de4c02e3be4718590fd315307391f6eaddfb89bb  TMKDCL-624 made lib dataSender for application DataSender_to_Winnum_Postgresql (compile and build)   /home/vadim/Temp/TMK-DCL2/dataprocessing/libdatasources/libdataSender_to_Winnum_Postgresql/src/class_DBWorker.cpp
+3e6ac8dda2d7b7073e1d95d7631d098e4533bbe0  TMKDCL-624 buld and compile version, move DataSender_to_Winnum_Postgresql in new folder dataprocessing
+
+e3428d72bfde3407b4c0bd1282d868ab8aa5afa9  Merge remote-tracking branch 'origin/v2/demo' into v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG
+4972227f488a63fc1d8a8a16f8cc7d57b1499335  TMKDCL-676 implement _connectionToDB as property of class WriterDB_abstract       /home/vadim/Temp/TMK-DCL2/dbpg/src/class_DBWorker.cpp
+a0886f722c72ff463bb74d66b6bbe8db1f5ba9a3  TMKDCL-624 implement func save class Result in DB Postgresql
+b8b353f6c50acb6acfb3b413a3a93893f1288ada  TMKDCL-624 implement func save class Result in DB Postgresql
+
+3d1d1cd93111f457c79bf46b61b5a2f2981b67bc  TMKDCL -624 [lib dbpg] deleted all other namespaces, exclude tmk::dbpg           /home/vadim/Temp/TMK-DCL2/dbpg/src/class_DBWorker.cpp
+d41f392b2adcbbf99d03873ebdcb1550197a6f2c  TMKDCL-624 made iniform in namespace, now used only namespace tmk::dbpg
+aad76070695e8477becd9093fa63427d8c4d3e40  TMKDCL-624 refectoring saver change 2 spaces on 4 spaces
+
+83b0e0ebe3198b9910cd4d3701829eca8aff53fa  TMKDCL-624 refactoring in dbpg, formating code                                   /home/vadim/Temp/TMK-DCL2/dbpg/src/class_DBWorker.cpp
+d21751310726ed20bbe3cae36ccda9935cc06606  TMKDCL-624 change cout, fmt::print on CONSOLE() 
+bc6bb2126d6ae2b8766dbd69af291702a6b2104c  TMKDCL-624 del commented #include 
+2b4f9c2d3ddc8f63468af06c9d8a3db8e65fed2c  change lib dbpg
+
+a0886f722c72ff463bb74d66b6bbe8db1f5ba9a3   TMKDCL-624 implement func save class Result in DB Postgresql
+// --- ---
+
+
+middle_taskSaveToDB_options.h  
+
+de4c02e3be4718590fd315307391f6eaddfb89bb   TMKDCL-624 made lib dataSender for application DataSender_to_Winnum_Postgresql (compile and build)
+3e6ac8dda2d7b7073e1d95d7631d098e4533bbe0   TMKDCL-624 buld and compile version, move DataSender_to_Winnum_Postgresql in new folder dataprocessing       ПЕРЕНЕС ФАЙЛЫ   /home/vadim/Temp/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include/middle_taskSaveToDB_options.h
+e3428d72bfde3407b4c0bd1282d868ab8aa5afa9   Merge remote-tracking branch 'origin/v2/demo' into v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG
+
+
+828536b66f7779e8bfa7eddaa5daf93918898ebd   TMKDCL-676 compile version, not tested!                                                /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.h
+
+
+83b0e0ebe3198b9910cd4d3701829eca8aff53fa   TMKDCL-624 refactoring in dbpg, formating code                                         /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.h
+2b4f9c2d3ddc8f63468af06c9d8a3db8e65fed2c   change lib dbpg
+8a2ed3339db51b17657cbcef2ced6bead4ecd39c   this branch after merge v2/demo and delete some warnings for work compile version
+
+
+// --- ---
+          
+middle_taskSaveToDB_options.cpp
+
+095afdebc5425ed3a8880233b6fbc7af3a7acdf4    TMKDCL-624 intermediate result (compiled version)
+de4c02e3be4718590fd315307391f6eaddfb89bb    TMKDCL-624 made lib dataSender for application DataSender_to_Winnum_Postgresql (compile and build)
+3e6ac8dda2d7b7073e1d95d7631d098e4533bbe0    TMKDCL-624 buld and compile version, move DataSender_to_Winnum_Postgresql in new folder dataprocessing   ПЕРЕНЕС ФАЙЛЫ    /home/vadim/Temp/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src/middle_taskSaveToDB_options.cpp
+e3428d72bfde3407b4c0bd1282d868ab8aa5afa9    Merge remote-tracking branch 'origin/v2/demo' into v2/feature/TMKDCL-624_refactoring_moveSQLITE_from_DBPG  /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.cpp
+828536b66f7779e8bfa7eddaa5daf93918898ebd    TMKDCL-676 compile version, not tested!                                                                    /home/vadim/Temp/TMK-DCL2/dbpg/tests/examples/middle_taskSaveToDB_options.h
+02312d5f90e613be2117d498a8934435dd01609b    fix create framedataset inside object "obj_demo"           
+aad76070695e8477becd9093fa63427d8c4d3e40    TMKDCL-624 refectoring saver change 2 spaces on 4 spaces   
+83b0e0ebe3198b9910cd4d3701829eca8aff53fa    TMKDCL-624 refactoring in dbpg, formating code                                                              
+d21751310726ed20bbe3cae36ccda9935cc06606    TMKDCL-624 change cout, fmt::print on CONSOLE()
+983f1d54a6143f36a16b81e97e6fb60ce1809582    TMKDCL-625 fix some part in middle blocks of Postgresql: first, middle, middle_savetoDB 
+2b4f9c2d3ddc8f63468af06c9d8a3db8e65fed2c    change lib dbpg
+8a2ed3339db51b17657cbcef2ced6bead4ecd39c    this branch after merge v2/demo and delete some warnings for work compile version
+
+
+
+
+//----------------------------
+
+
+
+
+
+
+удалить из папки 
+git rm class_DBWorker.h
+git rm class_DBWorker.cpp
+
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/tests/examples/class_DBWorker.cpp
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/tests/examples/class_DBWorker.h
+
+middle_taskSaveToDB_options.h     /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/middle_taskSaveToDB_options.h
+middle_taskSaveToDB_options.cpp   /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/middle_taskSaveToDB_options.cpp
+
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/middle_taskSaveToDB_options.h
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/middle_taskSaveToDB_options.cpp
+
+
+
+//------ 
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/tests/examples/class_DBWorker.cpp
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/tests/examples/class_DBWorker.h
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/include/dbpg/middle_taskSaveToDB_options.h
+git rm /home/vadim/Project/TASK/TMK-DCL2/dbpg/src/middle_taskSaveToDB_options.cpp
+
+
+                               
+class_DBWorker.h, class_DBWorker.cpp, middle_taskSaveToDB_options.h, middle_taskSaveToDB_options.cpp 
+
+
+
+
+
+
+

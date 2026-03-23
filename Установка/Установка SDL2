@@ -1,0 +1,22 @@
+Установка SDL2
+
+//----------------------------------------------
+из репозитория
+
+sudo apt install libsdl2-2.0-0
+
+sudo apt-get install libsdl2-dev
+//----------------------------------------------
+
+
+
+//----------------------------------------------------------
+
+Done. The new package has been installed and saved to
+
+ /home/vadim/3rdparty/SDL2/SDL/build/libsdl2-vad-v2-0-16_2.0.16-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libsdl2-vad-v2-0-16
+//----------------------------------------------------------

@@ -1,0 +1,39 @@
+Все задачи на текущий момент:
+
+TMKDCL-398 Использование JSON конфигуратора из задачи TMKDCL-274 для передачи параметров подключения к базе данных, и т.п.
+TMKDCL-404 Подготовить middle block для записи данных в бд через Stored Procedure
+
+
+Отчет по спринту:
+
+Список задач, решенных в ходе спринта и основные результаты по каждой задаче
+
+TMKDCL-404 Подготовить middle block для записи данных в бд через Stored Procedure() - задача решена на 50% с использованием библиотеки pqxx
+
+-  в рамках подзадачи реализовал функцию write_toMemory для записи данных из unsigned char* buffer в unsigned char* pbufferPNG;
+   
+    // функция для определения будущего сжатого файла
+    unsigned long get_zipMemory(const cv::Mat& image, unsigned char* pBuf);  
+   
+    // cv::Mat  image - для получения типа PNG_COLOR_TYPE_RGB или другого
+    // pbuffer - передается в функцию, память выделяется внутри этой функции, здесь будет храниться сжатый PNG файл - результат в указателе pbuffer
+    // wlength - длина сжатого изображения
+    // pBuf - большой буфер достаточный для хранения несжатого изображения
+    // size_pBuf - размер буфера pBuf
+    int ReaderPNG::write_toMemory(const cv::Mat& image, unsigned char* pbufferPNG, unsigned long &wlength,  unsigned char* pBuf, unsigned long size_pBuf);
+   
+- реализованы хранимые процедуру для записи в objects, mandrels, mandrels_defects, images(запись в bytea реализована путем преобразования изображения в binarystring - строку, что очень меделенно)
+
+
+
+Список нерешенных задач:
+
+TMKDCL-404 Подготовить middle block для записи данных в бд через Stored Procedure() - решено на 50%
+TMKDCL-398 Использование JSON конфигуратора из задачи TMKDCL-274 для передачи параметров подключения к базе данных, и т.п. - пока не реализована
+
+Список выясненных проблем при решении задач:
+- библиотека libpqxx позволяет передать в хранимую процедуру данные только преобразованные в строку
+  см:  http://www.pqxx.org/development/libpqxx/faq/#general-questions
+       Data is transferred in text form. Can I make it work directly in binary?
+  
+- вариант перейти на использование libpq для передачи указателя на буфер при передачи аргумента для bytea

@@ -1,0 +1,148 @@
+{
+    "SQLiteConnection_Config": {
+        "data_folder": "/home/vadim/pic",
+        "max_db_size": 100000000,
+        "name_DBSQLite": "filtered_billets.db",
+        "name_table_data": "table_data",
+        "name_table_service": "table_service",
+        "object_name": "default",
+        "serialized_as": "SQLiteConnection_Config"
+    },
+    "Saver_SQLiteDB_settings": {
+        "SharedQueueCapacity": 100,
+        "UsedCameras": [],
+        "object_name": "default",
+        "saver_camera_00": {
+            "id": 0,
+            "name_RingBuffer": "ringBuffer_cam00",
+            "nodeName": "saver_camera_00",
+            "type": "RINGBUFFER_FORIMAGE",
+            "use_thread": 4
+        },
+        "serialized_as": "Saver_SQLiteDB_settings"
+    },
+    "camera_0_settings": {
+        "address": "127.0.0.1",
+        "cameraID": 0,
+        "fakecamera_mode": "MODE_GETIMAGE_FROM_HDD_ENDLESS",
+        "fakecamera_name": "camera0",
+        "image_bits_per_pixel": 8,
+        "image_channels": 1,
+        "image_height": 2048,
+        "image_type_data": "PNG",
+        "image_width": 2448,
+        "images_path": "/home/vadim/img_client00",
+        "images_pixel_format": "GRAY8",
+        "object_name": "camera_0_settings",
+        "port": 60000,
+        "portion": 16,
+        "serialized_as": "fake_camera_settings",
+        "time": "1s"
+    },
+    "capture_service_settings": {
+        "cameras": [
+            {
+                "bpp": 1,
+                "deviceConfig": {},
+                "height": 2048,
+                "interface": "",
+                "ip": "10.0.1.1",
+                "master": true,
+                "ringBufferName": "ringBuffer_cam00",
+                "validateAcquisitionStart": true,
+                "width": 2448
+            }
+        ],
+        "object_name": "default",
+        "provider": "",
+        "serialized_as": "capture_service_settings"
+    },
+    "channel_settings": {
+        "object_name": "default",
+        "ring_buffer_settings": {
+            "ringBuffer_cam00": {
+                "instanceName": "ringBuffer_cam00",
+                "maxFrameSize": 5300000,
+                "max_readers": 10,
+                "max_writers": 10,
+                "poolSize": 128,
+                "sharedMemorySegment": "segment_0"
+            }
+        },
+        "serialized_as": "channel_settings",
+        "shared_memory_settings": {
+            "segment_0": {
+                "segmentName": "segment_0",
+                "segmentSize": 1500000000
+            }
+        }
+    },
+    "graph_settings": {
+        "fakecameraClient": {
+            "args": "--config=//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin//config.json --configSection=camera_0_settings --delay=1000",
+            "configNode": "fakecameraClient",
+            "cwd": "//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin",
+            "dependsOn": [
+                "fakecameraServer0"
+            ],
+            "id": 2,
+            "max_memory": 0,
+            "path": "//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin//client_FakeCamera",
+            "restartPolicy": "full"
+        },
+        "fakecameraServer0": {
+            "args": "--config=//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin//config.json --configSection=serverImageCapture00 --work_mode=Infrastructure",
+            "configNode": "fakecameraServer0",
+            "cwd": "//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin",
+            "dependsOn": [],
+            "id": 0,
+            "max_memory": 0,
+            "path": "//home//vadim//Projects//task//task_868//TMK-DCL2//build//bin//server_ImageCapture",
+            "restartPolicy": "full"
+        },
+        "object_name": "default",
+        "restart_delay": "NO_DELAY",
+        "restart_tries": 22016,
+        "serialized_as": "graph_settings",
+        "wrapp": ""
+    },
+    "meta_info": {
+        "comment": "",
+        "creationTime": {
+            "nsec": 16326971,
+            "readable": "05/19/22 16:14:02.16",
+            "sec": 1652976842
+        },
+        "lastModificationTime": {
+            "nsec": 533029928,
+            "readable": "12/14/22 10:35:41.533",
+            "sec": 1671014141
+        },
+        "object_name": "default",
+        "serialized_as": "meta_info"
+    },
+    "serverImageCapture00": {
+        "name_RingBuffer": "ringBuffer_cam00",
+        "object_name": "serverImageCapture00",
+        "path": "/home/vadim/img_server",
+        "port": 60000,
+        "serialized_as": "server_ImageCapture",
+        "serverImageCaptureConfigName": "serverImageCapture00",
+        "server_mode": "MODE_SAVEON_RINGBUFFER",
+        "server_name": "server_ImageCapture_00_forCollectingData"
+    },
+    "server_settings": {
+        "address": "127.0.0.1",
+        "boost_segment_name": "",
+        "command_queue_size": 3,
+        "main_soa_address": "127.0.0.1",
+        "main_soa_concurrency": 2,
+        "main_soa_port": 57930,
+        "minimal_boost_size": 0,
+        "object_name": "default",
+        "port": 0,
+        "serialized_as": "server_settings",
+        "shmem_data_name": "",
+        "shmem_data_size": 0
+    }
+}

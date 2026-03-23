@@ -1,0 +1,21 @@
+// сайт 
+
+http://www.libtiff.org/
+
+// репозитирий
+http://download.osgeo.org/libtiff/
+
+
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/tiff-4.3.0/build/libtiff-vadim_4.3.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libtiff-vadim
+
+**********************************************************************
+

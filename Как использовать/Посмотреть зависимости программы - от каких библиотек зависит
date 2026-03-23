@@ -1,0 +1,42 @@
+
+--- Проверка зависимостей ---
+
+// вариант 1
+// Посмотреть от каких библиотек зависит программа 
+ldd -d path/to/the/programm
+ldd path/to/the/programm
+
+ldd -d /home/vadim/Project/TASK/TMK-DCL2/build/bin/storage_client_saveRAWData
+ldd /home/vadim/Project/TASK/TMK-DCL2/build/bin/storage_client_saveRAWData
+
+
+// вариант 2
+в mc midnigth commander навести на файл и нажать F3
+
+
+// в apt посмотреть библиотеку
+sudo apt list liblzma
+
+// еще посмотреть зависимости
+apt-cache rdepends liblzma
+
+// еще посмотреть пакет
+dpkg -l |grep 'ii  lib'
+
+
+// посмотреть для библиотеки liblzma
+dpkg -l |grep 'ii  liblzma'
+
+
+
+// удалить установленную библиотеку  libfmt-vadim
+apt-get --purge remove libfmt-vadim
+apt-get --purge remove liblzma
+
+// удалить библиотеку libfmt-v801-vadim
+for remove 
+dpkg -r libfmt-v801-vadim
+
+
+
+

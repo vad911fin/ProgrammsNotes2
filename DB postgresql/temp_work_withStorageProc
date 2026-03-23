@@ -1,0 +1,141 @@
+CREATE OR REPLACE FUNCTION insertintoboosted(valuesforinsert TEXT) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO tableforperftestproof(column1, column2) VALUES (' || valuesforinsert || ')';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+CREATE OR REPLACE FUNCTION insert_inSAMPLE( m_id INTEGER,  m_name TEXT, m_address TEXT, m_salary INTEGER) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO sample(id, name, address, salary) VALUES ( ' ||m_id||, ||m_name||, ||m_address||, ||m_salary||' )';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+CREATE OR REPLACE FUNCTION insert2(valuesforinsert TEXT) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO sam2(id_person, salary) VALUES (' || valuesforinsert || ')';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+
+CREATE OR REPLACE FUNCTION insert3(valuesforinsert TEXT) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO picdata(p_path, p_result) VALUES (' || valuesforinsert || ')';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+
+
+CREATE OR REPLACE FUNCTION insert_inSAMPLE( m_id INTEGER,  m_name TEXT, m_address TEXT, m_salary INTEGER) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO sample(name) VALUES (  m_name)';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+
+CREATE OR REPLACE FUNCTION insert_inSAM( m_name TEXT) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO sam(name) VALUES ('||m_name||')';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+
+CREATE OR REPLACE FUNCTION public.insert2(valuesforinsert text)
+ RETURNS void
+ LANGUAGE plpgsql
+AS $function$ 
+BEGIN
+     EXECUTE 'INSERT INTO sam2(id_person, salary) VALUES (' || valuesforinsert || ')';
+END;
+$function$
+;
+
+
+
+
+CREATE OR REPLACE FUNCTION picdata( m_name TEXT) RETURNS VOID AS
+$$ 
+BEGIN
+     EXECUTE 'INSERT INTO sam(name) VALUES ('||m_name||')';
+END;
+$$
+LANGUAGE plpgsql;
+
+
+
+
+
+
+
+
+-- SELECT insert_inSAMPLE( 1, 'Cheff'::TEXT, 'SPB Nevsky 21'::TEXT, 120000::INTEGER);
+
+SELECT insert_inSAMPLE( 1, 'Cheff'::TEXT, 'SPB Nevsky 21'::TEXT, 120000::INTEGER);
+
+SELECT insert_inSAMPLE('Cheff'::TEXT);
+
+
+SELECT insert_inSAM('Cheff'::TEXT);
+
+
+CREATE OR REPLACE FUNCTION insert_picdata(valuesforinsert text)
+ RETURNS void
+ LANGUAGE plpgsql
+AS $function$ 
+BEGIN
+     EXECUTE 'INSERT INTO picdata(p_path, p_result) VALUES (' || valuesforinsert || ')';
+END;
+$function$
+;
+
+
+
+CALL insert_inPicdata( 'hello'::TEXT, '\\071'::BYTEA);
+SELECT insert_inPicdata( 'hello'::TEXT, '\\071'::BYTEA);
+
+
+
+CREATE TABLE "sample" (
+  "id" SERIAL PRIMARY KEY NOT NULL,
+  "name" TEXT NOT NULL DEFAULT '----',
+  "address"  TEXT NOT NULL DEFAULT 'pic00',
+  "salary" DOUBLE PRECISION NOT NULL
+
+);
+
+
+CREATE TABLE "sam2" (
+  "id_person" INTEGER NOT NULL,
+  "salary" DOUBLE PRECISION NOT NULL
+);
+
+
+
+
+CREATE TABLE "sam" (
+  "name" TEXT NOT NULL DEFAULT '----',
+);
+

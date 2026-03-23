@@ -1,0 +1,74 @@
+ /usr/bin/ld: third-party/libjpegxr/image/CMakeFiles/jpegxr.dir/encode/strenc.c.o: in function `StrIOEncInit':
+[build] /home/vadim/Project/TASK/TMK-DCL2/third-party/libjpegxr/image/encode/strenc.c:485: warning: the use of `tmpnam' is dangerous, better use `mkstemp'
+ 
+ 
+ /usr/bin/ld: warning: libglog.so.0, needed by lib/libdclalgo.so.0.0.2, may conflict with libglog.so.1
+ 
+ 
+ 
+ /usr/lib/x86_64-linux-gnu   libglog.a      -----                                   Вс 22 мар 2020 18∶42∶49    261,2 kB (261 226 bytes)
+ /usr/lib/x86_64-linux-gnu   libglog.so      libglog.so.0.0.0                       Вс 22 мар 2020 18∶42∶49    138,4 kB (138 440 bytes)
+ 
+ 
+ /usr/lib/x86_64-linux-gnu   libglog.so.0    libglog.so.0.0.0                       Вс 22 мар 2020 18∶42∶49  138,4 kB (138 440 bytes)
+ 
+ 
+ 
+ /usr/lib/x86_64-linux-gnu   libglog.so.0.0.0   ----                       Вс 22 мар 2020 18∶42∶49 138,4 kB (138 440 bytes)
+ 
+
+//--------------------------------------------- 
+ // --- собирал сам в папке /home/vadim/3rdParty/glog/build
+
+ ldd  libglog.so.1
+ 
+ ldd  libglog.so.1
+	linux-vdso.so.1 (0x00007ffcc2de3000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007faf22ef6000)
+	libgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007faf22ecb000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007faf22cb1000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007faf22c96000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007faf22aa4000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007faf22f7b000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007faf22955000)
+//---------------------------------------------
+ 
+ 
+ 
+ 
+ 
+ libgoogle-glog-dev
+ libgoogle-glog0v5
+ 
+ 
+  ldd  libglog.so.0.0.0
+   
+ sudo dpkg -i libglog-byvadim_0.5.0-1_amd64.deb
+ 
+ //-----------------------------
+ 
+  ldd libglog.so
+	linux-vdso.so.1 (0x00007fff80b1e000)
+	libgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007f3585121000)
+	libunwind.so.8 => /lib/x86_64-linux-gnu/libunwind.so.8 (0x00007f3585104000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f35850e1000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3584ec7000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3584cd5000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f3584cba000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f35851a1000)
+	liblzma.so.5 => /usr/local/lib/liblzma.so.5 (0x00007f3584c7e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3584b2f000)
+	
+// -------------
+
+ldd  libglog.so.0.0.0
+	linux-vdso.so.1 (0x00007ffeeabf4000)
+	libgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007f8eaa21c000)
+	libunwind.so.8 => /lib/x86_64-linux-gnu/libunwind.so.8 (0x00007f8eaa1ff000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f8eaa1dc000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f8ea9fc2000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f8ea9dd0000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f8ea9db5000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f8eaa29c000)
+	liblzma.so.5 => /usr/local/lib/liblzma.so.5 (0x00007f8ea9d79000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f8ea9c2a000)

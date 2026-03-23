@@ -1,0 +1,53 @@
+//------------------------------
+// --- Починка detached HEAD ---
+//------------------------------
+//--- Клонировал репозиторий ---
+git clone  --recurse-submodule  git@github.com:tmk-org/TMK-DCL2.git // work
+
+
+
+
+//--- добавил все изменения ---
+git add .
+
+//--- создал коммит для сохранения изменений ---
+git commit -m "save changes in a331d69 TMKDCL-538 typo"
+
+
+
+
+//--- создал ветку fix_detachedHEAD_v2_demo ---
+git branch origin/v2/fix_detachedHEAD_v2_demo
+
+// ---  создал ветку origin/v2/features/TMKDCL-504_Server_ImageCapture--- 
+git branch  origin/v2/feature/TMKDCL-504_Server_ImageCapture
+
+// --- перешел на ветку origin/v2/feature/TMKDCL-504_Server_ImageCapture ---
+git checkout origin/v2/feature/TMKDCL-504_Server_ImageCapture
+
+git merge origin/v2/demo
+
+
+
+// --- посмотреть все коммиты на ветке ---
+
+
+
+
+
+//--------------------------------
+see history
+
+git reflog
+a331d69 (HEAD, origin/v2/demo) HEAD@{0}: checkout: moving from main to origin/v2/demo
+bb0195c (origin/main, origin/HEAD, main) HEAD@{1}: clone: from github.com:tmk-org/TMK-DCL2.git
+
+// --- 1 посмотреть коммит по hash---
+git show a331d69 
+git show bb0195c
+// --- посмотреть коммиты по ветке---
+git log mybranch
+git log origin/v2/demo
+
+
+//--------------------------------

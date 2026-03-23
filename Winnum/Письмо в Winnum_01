@@ -1,0 +1,52 @@
+email: support@winnum.io (Поддержка клиентов)
+
+
+
+Здравствуйте!
+Я занимаюсь рефакторингом по доступу в Winnum, мне передали дела по доступу Winnum  Олег Жаворонков и Елена Смирнова.
+Для тестовой работы Вы выдали тестовый UUID: http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3
+
+Если посылать тестовые данные по штучно: 
+
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS&type=0&value=1                               // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1&type=3&value=0                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.1&type=13&value=0                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.2&type=25&value=64                        // "success" key:  "93274154861906983" 
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.3&type=28&value=2021-10-25 08:56:05.533   // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.4&type=11&value=0                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5&type=13&value=1                         // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.1&type=13&value=5                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.2&type=25&value=64                      // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.3&type=28&value=2021-10-25 08:56:05.533 // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.4&type=13&value=0                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.5&type=13&value=286                     // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.6&type=13&value=11                      // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.7&type=13&value=13531                   // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.10&type=25&value=reflow                 // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.8&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels                                                                                                                                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.11&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels                                                                                                                                            // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.5.9&type=11&value=0                       // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.6&type=13&value=13549                     // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.CR&type=11&value=1                        // "success" key:  "93274154861906983"
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/url/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS.D1.ERR&type=11&value=0                       // "success" key:  "93274154861906983"
+
+Все посылается, результат отправки: "success" key:  "93274154861906983"
+
+Если те же данные отправить одним пакетом с параметром array:
+
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/array/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS&type=0&value=1&id=CVS.D1&type=3&value=0&id=CVS.D1.1&type=13&value=0&id=CVS.D1.2&type=25&value=64&id=CVS.D1.3&type=28&value=2021-10-25 08:56:05.533&id=CVS.D1.4&type=11&value=0&id=CVS.D1.5&type=13&value=1&id=CVS.D1.5.1&type=13&value=5&id=CVS.D1.5.2&type=25&value=64&id=CVS.D1.5.3&type=28&value=2021-10-25 08:56:05.533&id=CVS.D1.5.4&type=13&value=0&id=CVS.D1.5.5&type=13&value=286&id=CVS.D1.5.6&type=13&value=11&id=CVS.D1.5.7&type=13&value=13531&id=CVS.D1.5.10&type=25&value=reflow&id=CVS.D1.5.8&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels&id=CVS.D1.5.11&type=25&value=http://79.173.96.138:5080/media/fsdb/templates/mandrels&id=CVS.D1.5.9&type=11&value=0&id=CVS.D1.6&type=13&value=13549&id=CVS.D1.CR&type=11&value=1&id=CVS.D1.ERR&type=11&value=0 
+
+служба в Wiinum зависает. 
+
+если отправить только 2 параметра из этого пакета
+http://online.winnum.io:81/WinnumCloud/rest/unauth/put/array/F93ED274-BF15-4BFC-B8E6-1B906DF98FE3?id=CVS&type=0&value=1&id=CVS.D1&type=3&value=0
+также зависание до The connection has timed out.
+
+Возможно у меня есть несоотвествие тому, что ожидает Ваш сервер. Подскажите пожалуйста в чем у меня возможны проблемы.
+Вопросы:
+    1) Верно ли я отправляю запрос?
+    2) Если верно, то почему работает медленно/некорректно?
+    3) Если проблема известна, то когда будет решена? 
+
+С уважением, Вадим Ярмушов, программист ООО"СКЗ".
+

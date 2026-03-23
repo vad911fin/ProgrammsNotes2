@@ -1,0 +1,169 @@
+       
+        
+//-------------------------------
+работал над 707 задачей, WinnumWriter mandrel, WinnumWriter pipe
+
+Result_pipe&  object_res = static_cast<Result_pipe&>(ref_object_res);        
+
+
+//------------------------------
+
+проверка рефакторинг 624
+
+        
+        
+новая задача 735 Добавить к urlencoded строке посылки в виннум таймстэмп ивента       
+        
+        
+        
+TRACE_N_CONSOLE(ERROR, "[CLIENT] Exception: %s", e.what() );
+TRACE_N_CONSOLE(ERROR, "%s : Read error: %s", inname, strerror(errno) );    
+        
+       #include <log/trace.h> 
+        
+
+CONSOLE("");
+CONSOLE("\n");
+
+
+TRACE_N_CONSOLE(ERROR, "Error initializing the encoder: ", msg, static_cast<int>(ret) );
+TRACE_N_CONSOLE(ERROR, ": Decoder error: %s (error code : %d)", msg, static_cast<int>(ret)  );
+
+
+TRACE_N_CONSOLE(WARNING, "");
+
+
+TRACE_N_CONSOLE(ERROR, "");
+TRACE_N_CONSOLE(ERROR, "%s, %s", typeid(e).name(), e.what() );
+TRACE_N_CONSOLE(ERROR, "%s", err.what());
+TRACE_N_CONSOLE(INFO,  "%s", err.what());
+
+
+TRACE_N_CONSOLE(ERROR,"PQexecPrepared failed: %s", name_prepare_2);
+TRACE_N_CONSOLE(ERROR,"PQexecPrepared failed: %s", PQresultErrorMessage(res));
+TRACE_N_CONSOLE(WARNING, "Frameset id: %ld already belongs to object : %ld",ref()._id,  this->_id) ;
+TRACE_N_CONSOLE(ERROR, "[CLIENT] Something wrong in func: find_numberWith_ms() with regex... func: %s", __PRETTY_FUNCTION__);
+
+CONSOLE("result of quare max_objectID = %d", v_maxID_objects);
+CONSOLE("result of quare max_billetsID = %d", v_maxID_billets);
+
+CONSOLE("[Test Compress:  %s ] start test  ... ", test_name);
+
+CONSOLE("getCameraCommandString: input is not a file name. Try to parse it as JSON file: %s, line: %d", __FILE__ , __LINE__);
+CONSOLE("[Test Compress %s ] can't load file with filename : %s ", test_name, path_for_load.string());
+
+TRACE_N_CONSOLE(ERROR, "file: %s is not exist", filename );
+CONSOLE("file: %s is exist", filename);
+
+//--------------------------------------
+                Тип       используемый символ
+format printf   double         %f
+                size_t         %zu
+                time_t         %lld, %llu
+
+                int            %d
+                std::string    %s
+                char           %c
+                pointer        %p
+                uint64_t      %ld
+                unsigned long  %lu
+                
+//-----------------------
+configFile_types
+
+git mv configFile_types.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/ReaderConfig/src/source/configFile_types.cpp
+
+
+
+//----------------------------------------
+перемещаю из трех папок в одну
+libfakecamera
+
+
+//=== libserver_ImageCapture===
+libserver_ImageCapture/include/libserver_ImageCapture
+
+//--- include ---   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netCommon.h                   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netCommon.h              +
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netDataPacket_Header.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netDataPacket_Header.h   +
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netDataPacket.h               /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netDataPacket.h          +
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer_option.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netServer_option.h        +
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer_RingBuffer.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netServer_RingBuffer.h    + 
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer.h                   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netServer.h               +
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netSession.h                  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netSession.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/searchSettings_in_config.h    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/searchSettings_in_config.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/sysLoadCPU.h                  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/sysLoadCPU.h
+
+//--- src ---      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src   
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netCommon.cpp                            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netCommon.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netDataPacket_Header.cpp                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netDataPacket_Header.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netDataPacket.cpp                        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netDataPacket.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer_option.cpp                     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netServer_option.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer_RingBuffer.cpp                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netServer_RingBuffer.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer.cpp                            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netServer.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netSession.cpp                           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netSession.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/searchSettings_in_config.cpp             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/searchSettings_in_config.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/sysLoadCPU.cpp                           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/sysLoadCPU.cpp
+
+
+//===  libclient_FakeCamera ===
+libclient_FakeCamera/include/libclient_FakeCamera 
+
+//--- include ---
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/CreatorDataLoader.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/CreatorDataLoader.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader_fromHDD.h       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/DataLoader_fromHDD.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader_fromSQLiteDB.h  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/DataLoader_fromSQLiteDB.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader.h               /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/DataLoader.h 
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_jpegXR.h      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/Decompressor_jpegXR.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_lzma.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/Decompressor_lzma.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_off.h         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/Decompressor_off.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_png.h         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/Decompressor_png.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor.h             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/Decompressor.h 
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DecompressorCreator.h      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/DecompressorCreator.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netClient_FakeCamera.h     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netClient_FakeCamera.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netClient_option.h         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netClient_option.h
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netData_Regex.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/include/libfakecamera/netData_Regex.h 
+
+
+//--- src ---
+
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/CreatorDataLoader.cpp            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/CreatorDataLoader.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader_fromHDD.cpp           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/DataLoader_fromHDD.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader_fromSQLiteDB.cpp      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/DataLoader_fromSQLiteDB.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader.cpp                   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/DataLoader.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_jpegXR.cpp          /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/Decompressor_jpegXR.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_lzma.cpp            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/Decompressor_lzma.cpp 
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_off.cpp             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/Decompressor_off.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_png.cpp             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/Decompressor_png.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DecompressorCreator.cpp          /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/DecompressorCreator.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netClient_FakeCamera.cpp         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netClient_FakeCamera.cpp 
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netClient_option.cpp             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netClient_option.cpp
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netData_Regex.cpp                /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/src/netData_Regex.cpp
+
+
+//--- cmakelists.txt
+
+git mv /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/CMakeLists.txt    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libfakecamera/CMakeLists.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

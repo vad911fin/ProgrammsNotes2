@@ -1,0 +1,59 @@
+--- работал над этим и 26.05.2022 ---
+
+
+перемещение приложения Reader_Result в dataprocessing/dataprocessing_blocks
+
+
+git mv app_readerResult.cpp /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Reader_Result/src
+
+
+// --- перенести simpleReader_threadSafe в lib storage ---
+
+git mv simpleReader_threadSafe.h             /home/vadim/Project/TASK/TMK-DCL2/libstorage/include/storage  
+git mv simpleReader_threadSafe.cpp           /home/vadim/Project/TASK/TMK-DCL2/libstorage/src
+
+
+
+// ----
+
+
+
+git mv app_creatorResult.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Creator_Result/src
+git mv app_creatorResult.h     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Creator_Result/include
+
+
+git mv include    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Creator_Result/src/app_creatorResult.h
+
+git mv a.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Creator_Result/include/app_creatorResult.h
+
+
+
+//-------------------------------------------------------------
+datasender_to_Winnum_Postgresql
+
+
+git mv middle_taskSaveToDB.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include
+git mv middle_taskSaveToDB.cpp          /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+
+git mv middle_taskSaveToDB_options.h    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include
+git mv middle_taskSaveToDB_options.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+
+
+git mv first.h              /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include
+git mv first.cpp            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+git mv mock_first.cpp       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+
+git mv middle.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/include
+git mv middle.cpp          /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+git mv mock_middle.cpp     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+
+git mv mock_last.cpp       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/DataSender_to_Winnum_Postgresql/src
+
+
+
+
+
+git mv  class_DBWorker.cpp  class_DBWorker_FORDELETE.cpp
+git mv  class_DBWorker.h    class_DBWorker_FORDELETE.h
+
+//------------------------------------------------------------

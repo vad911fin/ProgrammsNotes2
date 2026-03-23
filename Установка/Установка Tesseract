@@ -1,0 +1,81 @@
+// variant 1
+
+
+$ ./autogen.sh
+$ ./configure
+$ make
+$ sudo make install
+$ sudo ldconfig
+$ make training
+$ sudo make training-install
+
+
+
+
+
+//=================================================
+// variant 2
+
+sudo apt install tesseract-ocr
+sudo apt install libtesseract-dev
+
+
+
+
+//=================================================
+
+// variant 3
+Linux
+
+To install Tesseract 4.x you can simply run the following command on your Ubuntu 18.xx bionic:
+
+sudo apt install tesseract-ocr
+
+If you wish to install the Developer Tools which can be used for training, run the following command:
+
+sudo apt install libtesseract-dev 
+
+The following instructions are for building on Linux, which also can be applied to other UNIX like operating systems.
+Dependencies
+
+    A compiler for C and C++: GCC or Clang
+    GNU Autotools: autoconf, automake, libtool
+    pkg-config
+    Leptonica
+    libpng, libjpeg, libtiff
+
+Ubuntu
+
+If they are not already installed, you need the following libraries (Ubuntu 16.04/14.04):
+
+sudo apt-get install g++ # or clang++ (presumably)
+sudo apt-get install autoconf automake libtool
+sudo apt-get install pkg-config
+sudo apt-get install libpng-dev
+sudo apt-get install libjpeg8-dev
+sudo apt-get install libtiff5-dev
+sudo apt-get install zlib1g-dev
+
+if you plan to install the training tools, you also need the following libraries:
+
+sudo apt-get install libicu-dev
+sudo apt-get install libpango1.0-dev
+sudo apt-get install libcairo2-dev
+
+Leptonica
+
+You also need to install Leptonica. Ensure that the development headers for Leptonica are installed before compiling Tesseract.
+
+Tesseract versions and the minimum version of Leptonica required:
+Tesseract 	Leptonica 	Ubuntu
+4.00 	1.74.2 	Ubuntu 18.04
+3.05 	1.74.0 	Must build from source
+3.04 	1.71 	Ubuntu 16.04
+3.03 	1.70 	Ubuntu 14.04
+3.02 	1.69 	Ubuntu 12.04
+3.01 	1.67 	 
+
+One option is to install the distro’s Leptonica package:
+
+sudo apt-get install libleptonica-dev
+

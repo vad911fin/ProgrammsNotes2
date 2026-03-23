@@ -1,0 +1,85 @@
+Сайт
+http://www.leptonica.org/
+
+возможный репозиторий: - да это он
+git clone https://github.com/DanBloomberg/leptonica
+
+      dpkg -r libleptonica-vadim
+
+
+
+//----------------------------------
+при  конфигурировании добавить fPic
+
+cmake .. -DCMAKE_POSITION_INDEPENDENT_CODE=ON  -DBUILD_SHARED_LIBS=ON
+make -j8
+sudo checkinstall
+
+
+//--------------------------------
+
+
+sudo apt-get update -y
+sudo apt-get install -y leptonica-progs
+
+//==================================
+
+**********************************************************************
+
+ Done. The new package has been installed and saved to
+
+ /home/vadim/3rdParty/leptonica/build/libleptonica-vadim_1.83.0-1_amd64.deb
+
+ You can remove it from your system anytime using: 
+
+      dpkg -r libleptonica-vadim
+
+**********************************************************************
+
+
+# установить для jpeg2k
+sudo apt install libopenjp2-tools
+sudo apt install libopenjp2-7-dev
+sudo apt-get install libjpeg8-dev
+
+#для webp
+sudo apt install libwebp-dev
+
+#для TIFF
+sudo apt install libtiff-dev
+sudo apt-get install libtiff5-dev
+
+# для GIF
+sudo apt install libgif-dev
+
+# для ZLIB
+sudo apt install zlib1g-dev
+
+#для PNG
+sudo apt install libpng-dev
+
+
+// для SW надо установить Install clang
+sudo apt install clang
+
+
+// SW 
+https://software-network.org/client/.
+
+# Я так понимаю, что SW -- это зависимость. Тебе её нужно установить и добавить в # CMAKE_PREFIX_PATH путь к её родительскому каталогу (т.е. к каталогу, где будет лежать каталог # SW) 
+
+
+#Build the latest library (using Software Network client)
+ #   Download the latest SW (Software Network https://software-network.org/) client from
+ #  https://software-network.org/client/.
+ #   Run sw setup (may require administrator access)
+ #   Run sw build org.sw.demo.google.tesseract.tesseract-master.
+ 
+ // добавим путь до программы sw client
+ # export PATH=$PATH:/home/vadim/3rdparty/SW_client_for_building_Leptonica
+ 
+ // если не получается то указываем полный путь до программы см ниже и добавляем слова sw build -static
+ см ниже пример строки : 
+ /home/vadim/3rdparty/SW_client_for_building_Leptonica/sw build -static
+
+

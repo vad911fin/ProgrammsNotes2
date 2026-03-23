@@ -1,0 +1,112 @@
+//------ Ошибка лечиться ---
+https://github.com/colmap/colmap/issues/1418
+
+This fixed it: в Colmap проекте:
+
+
+  CMakeLists.txt
+       set(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS} --std c++17")
+    
+src/CMakeLists.txt
+       set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+//--------------------------------
+Ошибка от CGal
+CGAL_DATA_DIR cannot be deduced, set the variable CGAL_DATA_DIR to set the
+  default value of CGAL::data_file_path()
+
+Лечение
+Установить переменную в CMake
+set(CGAL_DATA_DIR ".")
+
+//-----------------------------------------------
+ошибка Error at colmap_cuda_generated_patch_match_cuda.cu.o.Release.cmake:280 (message): Error generating file
+
+попробовать прописать:
+
+cmake -DCUDA_NVCC_FLAGS="--std c++14" .
+
+
+if(CUDA_FOUND)
+    if(CUDA_ENABLED)
+        add_definitions("-DCUDA_ENABLED")
+
+        include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/SelectCudaComputeArch.cmake)
+
+        CUDA_SELECT_NVCC_ARCH_FLAGS(CUDA_ARCH_FLAGS ${CUDA_ARCHS})
+
+        set(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS} ${CUDA_ARCH_FLAGS}")
+
+        # Fix for some combinations of CUDA and GCC (e.g. under Ubuntu 16.04).
+        set(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS} -D_FORCE_INLINES")
+        # Do not show warnings if the architectures are deprecated.
+        set(CUDA_NVCC_FLAGS "${CUDA_NVCC_FLAGS} -Wno-deprecated-gpu-targets")
+        ### !!! here write this:   ---  cmake -DCUDA_NVCC_FLAGS="--std c++14" . ---
+        cmake -DCUDA_NVCC_FLAGS="--std c++14" .
+        
+//------------------------------------------------
+второй вариант решения ошибка 
+ошибка Error at colmap_cuda_generated_patch_match_cuda.cu.o.Release.cmake:280 (message): Error generating file
+
+
+
+CMake Error at colmap_cuda_generated_patch_match_cuda.cu.o.Release.cmake:280 (message):
+  Error generating file
+  /media/vadim/sys/3rdparty/install/Colmap_3_8_0/colmap/build/src/CMakeFiles/colmap_cuda.dir/mvs/./colmap_cuda_generated_patch_match_cuda.cu.o
+        
+
+
+
+//----------------------------------------------
+Dependencies from the default Ubuntu repositories:
+
+
+sudo apt-get install    git 
+sudo apt-get install    cmake 
+sudo apt-get install    build-essential 
+sudo apt-get install    libboost-program-options-dev 
+sudo apt-get install    libboost-filesystem-dev 
+sudo apt-get install    libboost-graph-dev 
+sudo apt-get install    libboost-system-dev 
+sudo apt-get install    libboost-test-dev 
+sudo apt-get install    libeigen3-dev 
+sudo apt-get install    libsuitesparse-dev 
+sudo apt-get install    libfreeimage-dev 
+sudo apt-get install    libmetis-dev 
+sudo apt-get install    libgoogle-glog-dev 
+sudo apt-get install    libgflags-dev 
+sudo apt-get install    libglew-dev 
+sudo apt-get install    qtbase5-dev 
+sudo apt-get install    libqt5opengl5-dev 
+sudo apt-get install    libcgal-dev
+    
+    
+    
+    Install Ceres Solver:
+
+sudo apt-get install libatlas-base-dev libsuitesparse-dev
+git clone https://ceres-solver.googlesource.com/ceres-solver
+cd ceres-solver
+git checkout $(git describe --tags) # Checkout the latest release
+mkdir build
+cd build
+cmake .. -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF
+make -j
+sudo make install
+
+
+Configure and compile COLMAP:
+
+git clone https://github.com/colmap/colmap.git
+cd colmap
+git checkout dev
+mkdir build
+cd build
+cmake ..
+make -j
+sudo make install
+
+
+Run COLMAP:
+
+colmap -h
+colmap gui

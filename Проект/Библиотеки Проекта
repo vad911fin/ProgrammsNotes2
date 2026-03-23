@@ -1,0 +1,29 @@
+Boost
+pqxx
+pq
+OpenCV
+fmt
+
+sudo apt install libprocps-dev
+sudo apt install libpugixml-dev
+sudo apt install xsdcxx
+sudo apt install ncurses
+sudo apt install dialog
+sudo apt install libcurlpp-dev
+sudo apt install libsqlite3-dev
+sudo apt install libxerces-c-dev
+sudo apt install postgresql-server-dev-all
+sudo apt install libmetis-dev
+sudo apt install libnlopt-cxx-dev
+sudo apt install libmkl-full-dev
+sudo apt install Qt5:Core Qt5:Gui Qt5:Widgets
+sudo apt install libfreeimage-dev
+sudo apt install libglew-dev
+
+
+
+// --- проблема с qt библиотекой ---
+https://github.com/ros-industrial/ros_qtc_plugin/issues/117
+
+
+/libQt5OpenGL.so.5: undefined reference to `QBezier::f

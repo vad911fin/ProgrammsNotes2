@@ -1,0 +1,120 @@
+// изучение хранимых процедур
+// 
+
+// создадим таблицу numbers
+CREATE TABLE numbers(val FLOAT);
+
+// создадим или заменим существующую хранимую процедуру fill
+CREATE OR REPLACE PROCEDURE fill()
+AS $$ 
+   TRUNCATE numbers;
+   INSERT INTO numbers  SELECT random() FROM generate_series(1,10);
+   $$ LANGUAGE sql;
+   
+   
+   // вызов процедуры
+   CALL fill();
+   
+   
+   
+   // создадим хранимую процедуру fill_avg
+   
+   CREATE FUNCTION fill_avg() RETURNS float
+   AS $$ CREATE PROCEDURE fill(in nrows integer)
+   AS $$ 
+         TRUNCATE numbers
+         INSERT INTO numbers SELECT random() FROM generate_series(1, nrows);
+         $$ LANGUAGE sql;
+          TRUNCATE numbers;
+          INSERT INTO numbers SELECT random() from generate_series(1,3);
+          SELECT avg(val) FROM numbers;
+  $$ LANGUAGE sql;        
+           // вызов функции
+   CALL fill_avg();  -- не сработает надо 
+   SELECT fill_avg();
+   
+   
+   
+   // удалим процедуру fill()
+   DROP PROCEDURE fill();
+   
+   
+   // создадим процедуру с параметрами
+   // in  - значит входной параметр
+   // out - выходной параметр
+   // будем добавлять то количество параметров которое передадим в процедуру 
+   CREATE PROCEDURE fill(in nrows integer)
+   AS $$ 
+         TRUNCATE numbers;
+         INSERT INTO numbers SELECT random() FROM generate_series(1, nrows);
+         $$ LANGUAGE sql;
+   
+   
+   
+   // вызовем процедуру fill()
+   CALL fill(nrows=>4);
+   
+   
+   
+   // вернем результат из процедуры fill()
+   CREATE PROCEDURE fill(IN nrows integer, INOUT average float )
+   AS $$ 
+         TRUNCATE numbers;
+         INSERT INTO numbers SELECT random() FROM generate_series(1, nrows);
+         SELECT avg(val) FROM numbers;  -- как в функции
+         $$ LANGUAGE sql;
+         
+         
+   // вызовем процедуру         
+      CALL fill(7, NULL);
+      
+   // подключимся  к существующей базе данных 
+   \c tmk_local
+   
+   // в pslq можно посмотреть список функций и список процедур
+   \df
+   
+   // ----существует полиморфный тип anyelement
+   
+   CREATE FUNCTION maximum(IN val_a anyelement, IN val_b anyelement )
+   RETURNS anyelement
+   AS $$ 
+   
+         SELECT CASE WHEN val_a > val_b THEN val_a ELSE val_b END;
+         $$ LANGUAGE sql;
+   
+   
+   
+   // создадим с именем max2
+    CREATE FUNCTION max2(IN val_a anyelement, IN val_b anyelement )
+   RETURNS anyelement
+   AS $$ 
+   
+         SELECT CASE WHEN val_a > val_b THEN val_a ELSE val_b END;
+         $$ LANGUAGE sql;
+   
+   //вызов функции для символов, необходимо уточнить тип
+   SELECT maximum ('A'::text, 'B'::text);
+   //  сделаем функцию с 3 параметрами, третий параметр необязательный
+   CREATE OR REPLACE FUNCTION maximum(IN val_a anyelement, IN val_b anyelement, IN val_c anyelement DEFAULT NULL)
+   RETURNS anyelement
+   AS $$ 
+      SELECT CASE
+                 WHEN val_c IS NULL THEN
+                  x
+                 ELSE
+                      CASE WHEN x > val_c THEN x ELSE val_c END
+             END            
+      FROM (SELECT CASE WHEN val_a > val_b THEN val_a ELSE val_b END)
+      max2(x);
+      
+      $$LANGUAGE sql;
+      
+      // используем функцию maximum()
+      SELECT maximum (1,2,89);
+   
+   
+   
+   
+   
+   

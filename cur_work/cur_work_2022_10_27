@@ -1,0 +1,136 @@
+
+//---- ---
+План работ на спринт: 06/10/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (+, ?)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+новые задачи 
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+
+
+#include <storage/RingBuffer_Leaser.h>
+
+
+task 824  - SourceHolder при определенных условиях может попытаться дважды создать один и тот же RingBuffer
+task 788  - Создать placeholder'ы для конфигурации графа
+
+
+
+//---------------------------------
+начала делать
+// ---task 788 ---
+Создать placeholder'ы для конфигурации графа
+
+git checkout -b  v2/feature/TMKDCL-788_placeholders_for_configure_graph
+
+
+//---------------------------------
+
+1. случай 
+   datasenderDB не успел запуститься
+   решение: сделать попытку подождать в цикле пока не запуститься    datasenderDB
+   
+2 случай
+  datasenderDB вообще не запустился
+  решение: сделать запись в log и просто не посылать эту информацию по Winnum
+  //---------------------------------------------------
+  
+  
+// --- manual CMake ---
+https://itnan.ru/post.php?c=1&p=432096
+  
+
+
+
+tmk::remoting
+
+RemotingException
+
+
+tmk::remoting::RemotingException
+
+
+Error generating
+third-party/colmap/lib/PBA/CMakeFiles/pba.dir//./pba_generated_ProgramCU.cu.o
+
+
+// --- установим binary package для cmake
+1. скачаем установочный файл  cmake-3.25.0-rc2-linux-x86_64.sh   с сайта
+2. установим его, запустим его на выполнение в терминале
+
+
+
+
+// --- добавим путь до bin с файлом cmake ---
+
+echo $PATH
+
+export PATH=$PATH:/home/vadim/Program/cmake-3.25.0-rc2-linux-x86_64/bin
+
+
+// --- добавим наш путь до bin с файлом cmake навечно в систему через редактирования файла ---
+sudo gedit /etc/environment
+
+
+
+//------ VS code выдает ошибку после установки бинарного cmake файла ---
+Bad CMake executable: "". Check to make sure it is installed or the value of the "cmake.cmakePath" setting contains the correct path
+
+//------
+  какие исключения выкидывает rpc:
+  rpc::system_error
+  
+  rpc::system_error
+  
+  // Only enable this test on linux
+// It seems like the connection error is not detected on windows
+TEST_F(client_test, bad_ip) {
+    rpc::client client("127.0.0.2", test_port);
+    client.set_timeout(1000);
+#ifdef __linux__
+    EXPECT_THROW(client.call("dummy_void_zeroarg"), rpc::system_error);
+    // We expect a connection refused, not a timeout
+#else
+    EXPECT_ANY_THROW(client.call("dummy_void_zeroarg"));
+    // throw is enough for windows
+#endif
+}
+
+
+
+
+class RemotingException : public tmk::common::error::RuntimeError
+{
+public:
+    RemotingException(const std::string& msg);
+protected:
+};
+
+class FactoryException : public RemotingException
+{
+public:
+    FactoryException(const std::string& msg);
+};
+
+class MethodInvokationException : public RemotingException
+{
+public:
+    MethodInvokationException(const std::string& msg);
+protected:
+};
+
+
+

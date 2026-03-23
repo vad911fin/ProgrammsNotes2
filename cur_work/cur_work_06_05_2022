@@ -1,0 +1,134 @@
+
+
+set( SOURCE_COMMON_FILES
+                  src/source/common_files/netDataPacket.cpp                     # define packet of data for reciving/sending
+                  src/source/common_files/netDataPacket_Header.cpp              # describe header of the sended packet
+                  src/source/common_files/netCommon.cpp                         # describe Common types, enums and ect
+                  src/source/common_files/sysLoadCPU.cpp                        # to get mark of work
+   )
+
+set(
+     HEADERS_COMMON_FILES 
+                  src/include/common_files/netDataPacket.h                      # define packet of data for reciving/sending
+                  src/include/common_files/netDataPacket_Header.h               # describe header of the sended packet
+                  src/include/common_files/netCommon.h                          # define common types of msg
+                  src/include/common_files/sysLoadCPU.h                         # to get mark of work
+   )
+
+
+
+
+
+// lib common_net
+src ---
+                git mv  netDataPacket.cpp              /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/src/netDataPacket.cpp
+                git mv  netDataPacket_Header.cpp       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/src/netDataPacket_Header.cpp
+                git mv  netCommon.cpp                  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/src/netCommon.cpp
+                git mv  sysLoadCPU.cpp                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/src/sysLoadCPU.cpp
+                  
+                  
+headers ---               
+               git mv   netDataPacket.h             /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/include/libcommon_net/netDataPacket.h
+               git mv   netDataPacket_Header.h      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/include/libcommon_net/netDataPacket_Header.h
+               git mv   netCommon.h                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/include/libcommon_net/netCommon.h
+               git mv   sysLoadCPU.h                /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libcommon_net/include/libcommon_net/sysLoadCPU.h
+               
+
+
+add_library(${LIBRARY_NAME} SHARED
+
+$(SOURCE_COMMON_NET_FILES)
+$(HEADERS_COMMON_NET_FILES)
+    )
+    
+    
+    
+set (APP_CREATE         storage_server_create      )
+set (APP_ADD            storage_client_add         )
+set (APP_SAVEDB         storage_client_saveToDB    )
+#set (APP_SAVE_RAWDATA   storage_client_saveRAWData )
+set  (APP_SAVE_RAWDATA   SQLite_exporter            )
+
+//--------------------------------- server_ImageCapture --------------------
+
+        git mv     netServer.h                  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer.h
+        git mv     netSession.h                 /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netSession.h
+        git mv     netServer_option.h           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer_option.h  
+        git mv     netServer_RingBuffer.h       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/netServer_RingBuffer.h 
+        git mv     searchSettings_in_config.h   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/include/libserver_ImageCapture/searchSettings_in_config.h
+        
+        
+
+        
+        git mv    netServer.cpp                       /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer.cpp 
+        git mv    netSession.cpp                      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netSession.cpp
+        git mv    netServer_option.cpp                /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer_option.cpp 
+        git mv    netServer_RingBuffer.cpp            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/netServer_RingBuffer.cpp   
+        git mv    searchSettings_in_config.cpp        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libserver_ImageCapture/src/searchSettings_in_config.cpp
+        
+//--------------------------------  client_FakeCamera ---------------------------
+
+
+          
+//--- copy sources ---
+
+git mv  netClient_FakeCamera.cpp  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netClient_FakeCamera.cpp
+git mv  netClient_option.cpp      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netClient_option.cpp
+git mv  netData_Regex.cpp         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/netData_Regex.cpp
+git mv  DataLoader.cpp            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader.cpp
+git mv  DataLoader_fromHDD.cpp    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader_fromHDD.cpp
+git mv  DataLoader_fromSQLiteDB.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DataLoader_fromSQLiteDB.cpp
+git mv  CreatorDataLoader.cpp     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/CreatorDataLoader.cpp
+git mv  Decompressor_off.cpp      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_off.cpp
+git mv  Decompressor_png.cpp      /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_png.cpp
+git mv  Decompressor_lzma.cpp     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_lzma.cpp
+git mv  Decompressor_jpegXR.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/Decompressor_jpegXR.cpp
+git mv  DecompressorCreator.cpp   /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/src/DecompressorCreator.cpp
+
+
+
+
+// --- copy headers ---
+git mv netClient_FakeCamera.h        /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netClient_FakeCamera.h                
+git mv netClient_option.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netClient_option.h
+git mv netData_Regex.h               /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/netData_Regex.h
+git mv DataLoader.h                  /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader.h
+git mv DataLoader_fromHDD.h          /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader_fromHDD.h
+git mv DataLoader_fromSQLiteDB.h     /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DataLoader_fromSQLiteDB.h
+git mv CreatorDataLoader.h           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/CreatorDataLoader.h
+git mv Decompressor.h                /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor.h
+git mv Decompressor_off.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_off.h
+git mv Decompressor_png.h            /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_png.h
+git mv Decompressor_lzma.h           /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_lzma.h
+git mv Decompressor_jpegXR.h         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/Decompressor_jpegXR.h
+git mv DecompressorCreator.h         /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/libdatasources/libclient_FakeCamera/include/libclient_FakeCamera/DecompressorCreator.h
+
+ //--------------------------------------------------------------------------
+ 
+ 
+ 
+ searchSettings_in_config.h
+ searchSettings_in_config.cpp
+                  
+                  
+//---------------------------------------------------------------------------
+
+
+git rm -r common_files
+
+Client_FakeCamera
+
+git mv  app_client_FakeCamera.cpp    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/app_client_FakeCamera.cpp
+
+git mv  app_client_FakeCamera.cpp    src/app_client_FakeCamera.cpp
+
+
+
+git mv  CMakeLists.txt    /home/vadim/Project/TASK/TMK-DCL2/dataprocessing/dataprocessing_blocks/Client_FakeCamera/CMakeLists.txt
+
+
+
+
+
+                  
+

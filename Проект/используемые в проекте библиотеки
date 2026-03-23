@@ -1,0 +1,74 @@
+name(25)              |  ver(10) | description  
+Avis                     0.8.7     
+                                   // Aravis-это библиотека по адресу: 
+                                   // https://github.com/AravisProject/aravis 
+                                   // https://github.com/AravisProject/aravis/releases
+                                   // на основе glib/gobject для сбора видео 
+                                   // с помощью камер Genicam. В настоящее время 
+                                   // он реализует протоколы gigabit ethernet 
+                                   // и USB3, используемые промышленными камерами.
+                                   // Он также предоставляет базовый симулятор 
+                                   // камеры ethernet и простой просмотрщик видео.
+                                   // Для разработки: ???
+                                   // Для работы ПО: ???
+
+
+Boost 		         1.75.0	   // https://www.boost.org/users/history/version_1_76_0.html
+                                   // https://github.com/boostorg/boost
+                                   // https://github.com/boostorg
+                                   // Собрание библиотек классов, использующих
+                                   // функциональность языка C++ и предоставляющих
+                                   // удобный кроссплатформенный высокоуровневый
+                                   // интерфейс для лаконичного кодирования различных
+                                   // повседневных подзадач 
+                                   // программирования.		
+
+
+OpenCV                    4.5.1    
+                                   // алгоритмы работы с изображениями и видео-данными
+                                   // https://github.com/opencv/
+                                   // Для разработки: libopencv-dev
+                                   // Для работы ПО: libopencv-core, libopencv-highgui, 
+                                   // libopencv-imgproc, ???
+                                   // Какие флаги сборки нужны? Нужна ли нам поддержка CUDA
+                                   // для вычислений на видеокартах? 
+                                   // NB: для сборки opencv, при установке dev-пакета и для его
+                                   // полноценной работы требуется установить большое количество
+                                   // пакетов по зависимостям.
+
+
+gtest                              // GoogleTest: 
+                                   // Использование:  создание Unit-тестов
+                                   // Для разработки: googletest googletest-tools googletest-dev
+                                   // Для работы ПО: – 
+
+Git                        any     // контроль версий
+                                   // Для разработки: git, cmake
+                                   // Для работы ПО: –
+
+сmake                      3.17    // система сборки
+                                   // Для разработки: git, cmake
+                                   // Для работы ПО: –
+
+PostgreSQL                 13      //  База данных : сервер баз данных и клиенты к нему
+                                   // : https://github.com/postgres/postgres
+                                   // Для разработки: postgresql-all postgresql-server-dev-all libpqxx-dev
+                                   // На стороне сервера:  postgresql-server
+                                   // На стороне клиента:  ??? 
+
+Glog                   0.5.0 (в wiki не указано)            
+                                   // Google Logging Library:   логирование в С++-коде
+                                   // https://github.com/google/glog
+                                   // Для разработки: libgoogle-glog-dev
+                                   // Для работы ПО: libgoogle-glog0v5
+
+nlohmann                   3.9   
+                                   // создание/чтение конфигурационных файлов в формате JSON
+                                   // https://github.com/nlohmann/json
+                                   // Для разработки: nlohmann-json3-dev
+                                   // Для работы ПО: ???
+
+
+
+
+

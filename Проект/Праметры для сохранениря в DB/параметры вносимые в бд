@@ -1,0 +1,121 @@
+
+//===== pipes ==========
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+detect_location   (+) - (int) место нахождения дефекта (номер камеры, источника изображений)
+condition        * (+) - (boolean[20])  - свойство удовлетворяет ли техническим требованиям (точно ли массив признаков?)
+
+
+//=====  pipe_defects ===== описание дефекта на трубе  - в цифрах
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+detect_location   (+) - ((int) место нахождения дефекта (номер камеры, источника изображений)
+length            (+) - (float) длина дефекта
+depth             (+) - (float) глубина дефекта
+position          (+) - (float) позиция дефекта (длина от начала трубы)
+image_url         (+) - (std::string) - полный путь до фото дефекта
+
+====== pipe_defect_description ===== описание дефекта на трубе - текстовое
+name              (+) - (std::string) наименование дефекта
+description_url   (+) - (std::string) указание на описание дефекта (? в этой папке будет лежать текстовое описание дефекта?)
+
+
+
+//===== mandrels ======= оправка
+number            (+) - (std::string) номер оправки, отсканированный и распознанный в middle block  
+diameter          (+) - (float) диаметер оправки
+last_detection    (+) - (timestamp) - время последнего обнаружения 
+condition        * (+) - (boolean[20])  - свойство удовлетворяет ли техническим требованиям (точно ли массив признаков?)
+
+
+====== mandrel_defects ===== описание дефекта на оправке - в цифре
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+position          (+) - (float) позиция дефекта (длина от начала трубы)
+depth             (+) - (float) глубина дефекта
+size              (+) - (float) размер дефекта
+length            (+) - (float) длина дефекта
+image_url         (+) - (std::string) - полный путь до фото дефекта
+
+====== mandrel_defect_description ===== - описание дефектов на оправке - текстовое
+name              (+) - (std::string) наименование дефекта
+description_url   (+) - (std::string) указание на описание дефекта (? в этой папке будет лежать текстовое описание дефекта?)
+
+===== billets ===== гильзы 
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null) время обнаружения гильзы
+diameter1         (+) - (float) диаметр гильзы 01
+diameter2         (+) - (float) диаметр гильзы 02
+diameter3         (+) - (float) диаметр гильзы 03
+length            (+) - (float) длина гильзы
+condition        * (+) - (boolean[20])  - свойство удовлетворяет ли техническим требованиям (точно ли массив признаков?)
+image_url         (+) - (std::string)  - полный путь до фото гильзы
+
+
+====== billet_defect_description ==== - описание дефектов на гильзе
+name              (+) - (std::string) наименование дефекта на гильзе
+description_url   (+) - (std::string) указание на описание дефекта (? в этой папке будет лежать текстовое описание дефекта?)   
+======
+
+====== bars ===== - надписи (на оправках?)
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null) время обнаружения
+order             (+) - (std::string) заказано, порядок, приказ (?) 
+steel_grade       (+) - (std::string) марка стали
+mass              (+) - (float) масса
+======
+
+
+
+
+
+
+
+из этого можно вывести суммарную таблицу для pipes - mandrels - billets:
+// ==================================== Суммарная таблица pipes - mandrels - billets ================================
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+detect_location   (+) - (int) место нахождения дефекта (номер камеры, источника изображений)
+number            (+) - (std::string) номер оправки, отсканированный и распознанный в middle block  
+diameter          (+) - (float) диаметер оправки
+diameter1         (+) - (float) диаметр гильзы 01
+diameter2         (+) - (float) диаметр гильзы 02
+diameter3         (+) - (float) диаметр гильзы 03
+length            (+) - (float) длина гильзы
+last_detection    (+) - (timestamp) - время последнего обнаружения 
+condition         (+) - (boolean[20])  - свойство удовлетворяет ли техническим требованиям (точно ли массив признаков?)
+image_url         (+) - (std::string)  - полный путь до фото гильзы
+
+
+из этого можно вывести суммарную таблицу для pipes_defects - mandrels_defects - billets_defects:
+// ==================================== Суммарная таблица pipes_defects - mandrels_defects - billets_defects ================================
+
+
+Эти данные буду хранить в векторе std::vector<Defect>  vec_defects: 
+
+
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null)
+detect_location   (+) - ((int) место нахождения дефекта (номер камеры, источника изображений)
+length            (+) - (float) длина дефекта
+depth             (+) - (float) глубина дефекта
+size              (+) - (float) размер дефекта
+length            (+) - (float) длина дефекта
+position          (+) - (float) позиция дефекта (длина от начала трубы)
+image_url         (+) - (std::string) - полный путь до фото дефекта
+
+name              (+) - (std::string) наименование дефекта                                                                     <- из таб  ..._defect_description
+description_url   (+) - (std::string) указание на описание дефекта (? в этой папке будет лежать текстовое описание дефекта?)   <- из таб  ..._defect_description
+
+detected          (+) - (timestamp) 2021-08-31 08:59:54.148 (not null) время обнаружения    <- из таблицы bars (надписи)
+order             (+) - (std::string) заказано, порядок, приказ (?)                         <- из таблицы bars
+steel_grade       (+) - (std::string) марка стали                                           <- из таблицы bars
+mass              (+) - (float) масса                                                       <- из таблицы bars
+
+
+из этого можно вывести суммарную таблицу для pipes_defect_description - mandrels_defect_description - billets_defect_description:
+// ==================================== Суммарная таблица pipes_defect_description - mandrels_defect_description - billets_defect_description ================================
+
+это буду хранить там же где и дефекты в векторе std::vector<Defect>  vec_defects, так как это их текстовое описание
+name              (+) - (std::string) наименование дефекта
+description_url   (+) - (std::string) указание на описание дефекта (? в этой папке будет лежать текстовое описание дефекта?)
+
+
+
+
+
+
+

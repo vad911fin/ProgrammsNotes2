@@ -1,0 +1,474 @@
+// настройка выполнена по инструкции с сайта:
+// https://kuzevanov.ru/linux/ustanovka-i-ispolzovanie-postgresql-na-ubuntu-20-04.html
+
+// установка Postgresql на Ubuntu 20.04
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+
+
+
+
+// По умолчанию Postgres использует концепцию «ролей» для выполнения аутентификации и авторизации. В некоторых аспектах они напоминают обычные учетные записи в Unix, однако Postgres не делает различий между пользователями и группами и предпочитает использовать более гибкий термин “роль”.
+
+// После установки Postgres настроена на использование аутентификации ident, что значит, что выполняется привязка ролей Postgres с соответствующей системной учетной записью Unix/Linux. Если роль существует внутри Postgres, пользователь Unix/Linux с тем же именем может выполнить вход в качестве этой роли.
+
+// В ходе установки была создана учетную запись пользователя postgres, которая связана с используемой по умолчанию ролью Postgres. Чтобы использовать Postgres, вы можете войти в эту учетную запись.
+
+// Вся работа с PostgreSQL осуществляется под пользователем postgres.
+ sudo su postgres   
+// или второй вариант переключиться на пользователя postgres
+sudo -i -u postgres  // переключимся на пользователя postgres
+
+// теперь зайдем вPostgresql
+psql
+
+
+//создадим нового пользователя с помощью следующей команды:
+createuser --interactive    // все в интерактивном режиме
+
+// в процессе создадим пользователя с именем: vadim 
+
+//Еще одно предположение, которое система аутентификации Postgres использует по умолчанию, состоит в том, что для любой роли, используемой для входа, существует база данных с тем же именем, к которой роль может получить доступ.
+
+// поэтому необходимо создать базу данных с тем же именем: vadim
+createdb  vadim
+
+
+// Если нужно добавить нового пользователя в Ubuntu то см ниже
+// Если у вас нет соответствующего пользователя Linux, то вы можете создать его с помощью команды adduser. Вы должны воспользоваться учетной записью без прав root с привилегиями sudo (т. е. не выполняя вход в качестве пользователя postgres):
+
+sudo adduser sammy // создадим нового пользователя в ubuntu с именем sammy
+sudo adduser tmk   // создадим нового пользователя в ubuntu с именем sammy
+
+// установим  пароль "1234" пользователю vadim если забыл
+ALTER USER vadim WITH PASSWORD '1234';
+
+// установим  пароль "tmkdb" пользователю tmk если забыл
+ALTER USER tmk WITH PASSWORD 'tmkdb';
+
+// создадим таблицу pipes
+ CREATE TABLE pipes ( pipes_id SERIAL PRIMARY KEY, frameName TEXT NOT NULL, timeStamp_Date DATE NOT NULL, timeStamp_time TIME NOT NULL, storageType TEXT NOT NULL, camera_id INTEGER NOT NULL, velocity INTEGER NOT NULL, width INTEGER NOT NULL );
+ 
+// or 2 variant:
+
+ CREATE TABLE pipes (
+   pipes_id SERIAL PRIMARY KEY
+ , frameName TEXT NOT NULL
+ , timeStamp_Date DATE NOT NULL
+ , timeStamp_time TIME NOT NULL
+ , storageType TEXT NOT NULL
+ , camera_id INTEGER NOT NULL
+ , velocity INTEGER NOT NULL
+ , width INTEGER NOT NULL
+ );
+
+// удалить таблицу 
+DROP TABLE pipes;
+
+// создать новую базу данных
+CREATE DATABASE test;
+
+// подключимся к базе данных test
+\c test
+
+
+
+// ===== end this section =====
+//==================================================================================
+
+
+
+
+// устноавка pg4admin: https://www.pgadmin.org/download/pgadmin-4-apt/
+
+
+// Установка Postgresql
+// https://www.itzgeek.com/post/how-to-install-postgresql-on-ubuntu-20-04/
+// https://www.youtube.com/watch?v=gl91tlwqA9Y
+
+// https://www.youtube.com/watch?v=wWJAE3gZIvM
+// https://www.youtube.com/watch?v=lX9uMCSqqko&t=922s
+// https://www.youtube.com/watch?v=MJFehjGn5SU
+
+
+// подключение Postgresql к c++
+https://www.youtube.com/watch?v=O0MxPv33Bfw
+http://www.pqxx.org/development/libpqxx/
+
+
+
+
+
+
+// переключиться на другого пользователя vadim
+su - vadim
+
+
+lsb_release -a
+
+
+
+sudo apt install postgresql
+
+
+
+// Вся работа с PostgreSQL осуществляется под пользователем postgres.
+// sudo su postgres
+// 1
+// переключимся на пользователя postgres
+su -postgres
+// запустим утилиту  psql
+psql
+// зададим пароль для пользователя postgres
+\password postgres
+
+
+// либо
+ sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
+ 
+// либо 
+sudo -s
+su - postgres
+ 
+
+// создадим нового пользователя, работать от имени postgres не рекомендуется
+create user vadim with password '1234';
+
+
+// сбросить пароль пользователю если забыл
+ALTER USER vadim WITH PASSWORD '1234';
+CREATE USER vadim WITH SUPERUSER LOGIN PASSWORD '1234';
+
+
+// удалить пользователя vadim
+DROP USER vadim;
+
+// создадим базу данных test_db
+create database test_db;
+create database tmk_db;
+
+// дадим права на управления нашей базой данных новому пользователю
+grant all privileges on database test_db to vadim;
+grant all privileges on database tmk_db to vadim;
+
+//  выходим из консоли
+\q
+
+
+// пееключимся на другого пользователя в postgresql
+psql -h localhost test_db vadim;			// пароль: 1234
+
+
+
+
+
+
+sudo -u postgres psql
+
+
+
+ // ALTER USER postgres PASSWORD 'root'
+ 
+ //=========================== Работа с сервером Postgres =======================
+ // https://guruadmin.ru/page/15-practical-postgresql-database-administration-commands
+ // Как запустить, остановить, перезапустить PostgreSQL?
+ 
+ service postgresql stop  // остановить
+ service postgresql start  // запустить
+ 
+ // Получаем список всех баз в Postgresql?
+ psql
+\l
+ Как получить список всех таблиц в базе данный в Postgresql?
+ psql
+\d
+ // Как посмотреть какая версия PostgreSQL запущена?
+ /usr/local/pgsql/bin/psql test
+
+// Проверяем состояние сервера
+ /etc/init.d/postgresql status
+ 
+ // Как изменить root пароль в PostgreSQL?
+ /usr/local/pgsql/bin/psql postgres postgres
+ 
+ Password: (oldpassword)
+# ALTER USER postgres WITH PASSWORD ‘tmppassword’;
+$ /usr/local/pgsql/bin/psql postgres postgres
+Password: (tmppassword)
+
+// Изменение пароля для обычного пользователя происходит таким же образом. Пользователь root может поменять пароль любому пользователю.
+ALTER USER username WITH PASSWORD ‘tmppassword’;
+
+
+
+
+
+// редактирование файла pg_hba.conf  изменить peer на trust, затем обратно на peer
+sudo gedit /etc/postgresql/12/main/pg_hba.conf
+
+//====================================================================
+// удаление GUI Postgresql
+// удаление DBeaver
+sudo dpkg --purge dbeaver-ce
+
+// удаление phppgadmin
+sudo apt-get purge phppgadmin*
+
+// удалить postgresql ubuntu 20.04
+sudo apt-get --purge remove postgresql
+
+//====================================================================
+
+
+// путь к файлу tmk_db
+
+/home/Tools/tmk_db/tmk_db.sql
+
+
+//========================= Изменить владельца ======================
+// изменить владельца таблицы test на vadim
+ALTER TABLE test OWNER TO vadim;
+
+// изменить владельца базы данных с postgres  на vadim
+REASSIGN OWNED BY old_name TO new_name;
+REASSIGN OWNED BY postgres TO vadim;
+
+// изменить владельца базы данных test  на vadim
+ALTER DATABASE test OWNER TO vadim;
+
+// список всех бд
+\list  
+
+
+\\ показать таблицы
+\dt
+
+\\ подключиться к базе test
+\c test
+
+\\ посмотреть содержание таблицы pipes
+   SELECT * FROM TABLE pipes;
+   
+\\================= Подключение к Базе данных ========================   
+   
+ // запустим утилиту  psql
+psql
+
+\\ подключиться к базе test
+\c test  
+   
+   
+\\================= Создание первичного ключа ========================
+ALTER TABLE table_name
+
+  ADD CONSTRAINT [ constraint_name ]
+
+    PRIMARY KEY (index_col1, index_col2,... index_col_n)
+    
+    
+Table_name                              -  Имя таблицы для изменения.
+constraint_name                         -  Название первичного ключа.
+index_col1, index_col2,... index_col_n  - Столбцы, составляющие первичный ключ.
+    
+    
+\\ Создание первичного ключа в таблице pipes
+    
+ALTER TABLE pipes
+
+  ADD CONSTRAINT key_id
+
+    PRIMARY KEY (id);
+    
+//============================== Создание колонок =======================================  
+// создание столбца FrameName в таблице Pipes с типом TEXT , NULL, то есть столбец допускает отсутствие значения
+
+ALTER TABLE Pipes
+ADD FrameName TEXT NULL;   
+   
+// создание столбца pipes_id в таблице Pipes с типом integer , NULL, то есть столбец не допускаем отсутствие значения
+ALTER TABLE Pipes
+ADD pipes_id INTEGER;   
+
+   
+// создание столбца frameName в таблице Pipes с типом TEXT , NULL, то есть столбец не допускаем отсутствие значения
+ALTER TABLE Pipes
+ADD frameName TEXT;   
+   
+   
+// создание столбца timeStamp_Date в таблице Pipes с типом Date
+ALTER TABLE Pipes
+ADD timeStamp_Date DATE;   
+   
+// создание столбца timeStamp_time в таблице Pipes с типом time
+ALTER TABLE Pipes
+ADD timeStamp_time TIME;      
+
+// создание столбца storageType в таблице Pipes с типом time
+ALTER TABLE Pipes
+ADD storageType TEXT;
+
+
+// создание столбца camera_id в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD camera_id INTEGER;
+     
+
+// создание столбца velocity в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD velocity INTEGER;
+
+
+// создание столбца width в таблице Pipes с типом integer
+ALTER TABLE Pipes
+ADD width INTEGER;
+
+// !!! создание всех столбцов width в таблице Pipes 
+pipes_id  - поле первичного ключа с автоинкрементом
+
+ALTER TABLE Pipes
+ADD pipes_id SERIAL PRIMARY KEY,
+ADD frameName TEXT, 
+ADD timeStamp_Date DATE,
+ADD timeStamp_time TIME,
+ADD storageType TEXT,
+ADD camera_id INTEGER,
+ADD velocity INTEGER,
+ADD width INTEGER;
+
+
+//=====================================================================
+// посмотреть структуру таблицы pipes
+SELECT column_name, column_default, data_type 
+FROM INFORMATION_SCHEMA.COLUMNS 
+WHERE table_name = 'pipes';
+
+
+//
+//=========================== Удалить Колонки =========================
+// удалить колонки  col1 и col2 в таблице table
+ALTER TABLE table DROP COLUMN col1, DROP COLUMN col2;
+
+
+
+// удалить колонку  FrameName в таблице pipes
+ALTER TABLE pipes DROP COLUMN FrameName;
+
+
+// удалить все колонки 
+ALTER TABLE pipes DROP COLUMN pipes_id, DROP COLUMN frameName, DROP COLUMN timeStamp_Date, DROP COLUMN timeStamp_time, DROP COLUMN storageType, DROP COLUMN camera_id, DROP COLUMN velocity, DROP COLUMN width;
+
+
+
+//=========================== Посмотреть данные в таблице =========================
+
+SELECT * 
+FROM pipes;
+
+
+
+//========================= Установить вывод времяни с миллисекундами в DBeaver =====================
+
+Мне помогло использование HH:mm:ss.SSS   в метке времени в разделе (для mac :: Preferences -> Редакторы -> Редактор данных -> Форматы данных  ->Time). - добавляет .SSS - миллисекунды
+
+
+//========================= Создание индекса ========================================================
+
+
+// создание  первичного ключа в таблице Pipes
+ALTER TABLE Pipes
+ADD PRIMARY KEY (pipes_id);
+
+
+
+
+
+CREATE INDEX index_name
+ON table_name (column_name_1, column_name_2,....)
+
+
+// создание уникального индекса  [index_name] в таблице [table_name]  
+CREATE UNIQUE INDEX index_name ON table_name (column_name);
+
+// ===================== Как установить автоинкрементный первичный ключ PostgreSQL? ==============================
+
+
+// создание таблицы table_name с полем id  - первичного ключа с автоинкрементом,  оно увеличивает свое значение автоматом
+CREATE TABLE table_name ( id SERIAL ); 
+
+// создание таблицы Test с полем id  - первичного ключа с автоинкрементом,
+// текстовое поле - name
+CREATE TABLE Test( id SERIAL PRIMARY KEY, name TEXT NOT NULL);
+
+//===========================  Удалить ключ ===========================================================
+
+// удаляем в таблице  table  колонку  column
+ALTER TABLE table DROP COLUMN column;
+
+// удаляем в таблице  table  колонку pipes_id
+ALTER TABLE pipes DROP COLUMN pipes_id;
+
+
+
+// ========================== Подключение к БД на сервере 85.26.137.119 ===============================
+
+psql -U tmk -d test_db -h 85.26.137.119 -p 5432 -W
+
+
+psql -U tmk -d test_db -h 79.173.96.139 -p 5432 -W
+
+-U имя_пользователя: tmk
+-d имя_бд:           test_db
+-h адрес_компьютера: 85.26.137.119
+-p порт:             5432
+-W - Принудительно запрашивать пароль перед подключением к базе данных
+
+имя пользователя:  tmk
+имя базы данных: test_db
+имя компьютера, на котором работает сервер: 85.26.137.119
+
+login:    tmk
+password: tmkdb
+
+
+//=======================  Подключение к серверу  79.173.96.139:9922 ======================================
+
+
+
+ssh -p 9922 vad911@79.173.96.139   // текущий адрес
+
+
+ssh -p 9922 vad911@85.26.137.119
+
+Jenkins:  vad911/vad911vad911
+http://85.26.137.119:8888 
+ 
+
+
+
+
+ 
+ ssh vad911@85.26.137.119 -p 42324
+
+//====================================================================================================
+
+// использование уже готового командного файла для создания базы данных : db_renew.sql
+// Формат
+psql -U username -d myDataBase -a -f myInsertFile
+// Пример использования:
+psql -U vadim -d tmk_db -a -f db_renew.sql
+
+psql -U vadim -d tmk_db -a -f db_renew_(date_100821).sql
+
+psql -U vadim -d tmk_local -a -f db_renew_date_100821.sql
+psql -U vadim -d tmk_local -a -f db_renew_date_200821.sql
+
+
+// Создание базы данных tmk_local:
+createdb  tmk_local
+
+// удалить базу данных, удаляет не из облочки psql, а просто из терминала:
+dropdb tmk_local
+
+
+
+

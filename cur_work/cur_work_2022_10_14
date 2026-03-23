@@ -1,0 +1,162 @@
+cur_work_06_10_2022
+
+//---- ---
+План работ на спринт: 06/10/2022 
+
+Удалить структуру 
+- StructResult_Config.h
+- StructResult_Config.cpp
+
+765 влить в v2/demo  добавить парсинг авторизации в конфиге +
+
+ветка: 781 реализовать передачу признака корректности и описание ошибки во все структуры,которые сериализуются в бд и winnum.    (+)  
+ветка: 647                                                                                                                       (-)  
+ветка: 632                                                                                                                       (-)  
+ветка: 780 Реализовать "слабую" связь между блоками работающими с БД с результатами и с Winnum'ом                                (-)  
+ветка: 785 Добавить свич командной строки для чтения данных записанных с этим багом.                                             (+ сделано)
+ветка: 707 
+ветка: 792 (TMKDCL-792) в таблицу billets ординаты измерений пишутся неправильно,вместо них индексы                              (-)
+
+
+
+//------------------------------------------------------------------------------------------------------------------------
+
+
+
+class IRemoteChannelManager 
+{
+    virtual RegisterChannelResult registerChannel(std::string name, pid_t pid, bool reallocate, std::string &out_segment_name) = 0;
+    virtual UnregisterChannelResult unregisterChannel(std::string name, pid_t pid, bool force) = 0; 
+}
+
+
+
+RemoteChannelManagerImpl
+
+
+
+DECLARE_COCLASS(RemoteChannelManagerImpl,tmk::remoting::IRemoteChannelManager)
+{
+public:
+    RegisterChannelResult registerChannel(std::string name, pid_t pid, bool reallocate, std::string &out_segment_name) override;
+    UnregisterChannelResult unregisterChannel(std::string name, pid_t pid, bool force) override;
+private:
+    
+};
+
+//-------------------------------------------------------------------------------------------------------------------------
+
+//-----------------------------------------------
+
+RemoteChannelManagerImpl
+
+
+DEFINE_REMOTING_INTERFACE    
+                          - ISoaInternal
+                          - IRemoteChannelManager     (+)
+                          - ICreateObject
+                          - ISimpleInterfaceWOLvalue   BOOST_DESCRIBE_STRUCT(ISimpleInterfaceWOLvalue,(),(method1,method2))
+                          - ISimpleInterfaceWLvalue    BOOST_DESCRIBE_STRUCT(ISimpleInterfaceWLvalue,(),(method3,method4))
+                          - ITestInterface             *
+                          - IRingBufferInitialization
+                          - IRemotingTest
+                          
+
+//-----------------------------------------------
+IRemoteDatasender
+
+IRemoteDatasender.cpp
+IRemoteDatasender.h
+
+
+--- examples for sql console : ---
+--- for billets ---
+--- SELECT COUNT(id)
+--- FROM billets
+--- WHERE  (DATE(last_detection) = '2022-08-25');
+
+
+--- select number records  with selected myobject_type  objects from table billets, or pipe or mandrels for selected Date---
+--- myobj_type_str - is a text 'mandrel', 'pipe' or 'billet'
+PROCEDURE find_number_mandrels_atDate( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+PROCEDURE find_number_pipes_atDate( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+PROCEDURE find_number_billets_atDate( IN  selected_date timestamp, INOUT number_objects_on_date integer)
+
+
+// --- select max  myobject_type  objects from table with name 'objects'---
+// --- myobj_type_str - is a text 'mandrel', 'pipe' or 'billet'
+PROCEDURE find_max_object_id_by_myobj_type(IN myobj_type_str text, INOUT max_id_for_selected_object_type integer)
+
+// ---  find id by  field "obj_generated_id" from table objects   get value IN  like 'pipe_2022-08-24 16:47:01' and get back v_id_object = like  id = 754054--
+PROCEDURE find_id_object_by_obj_generated_id(IN v_obj_generated_id_str text, INOUT v_id_object integer)
+
+//----------------------------------------------------------------------------------------------------------------------------------
+
+        virtual void find_number_mandrels_atDate(const std::string& selected_date, size_t& number_objects_on_date, int& result_operation) = 0;
+        virtual void find_number_pipes_atDate(const    std::string& selected_date, size_t& number_objects_on_date, int& result_operation) = 0;
+        virtual void find_number_billets_atDate(const  std::string& selected_date, size_t& number_objects_on_date, int& result_operation) = 0;
+        virtual void find_max_object_id_by_myobj_type(const std::string& myobj_type_str, size_t& max_id_for_selected_object_type, int& result_operation) = 0;
+        virtual void find_id_object_by_obj_generated_id(const  std::string& v_obj_generated_id_str, size_t& v_id_object, int& result_operation) = 0;
+        virtual void connection_toDB_isOK(bool& connection_OK) = 0;
+        
+//----------------------------------------------------------------------------------------------------------------------------------        
+
+
+
+BOOST_DESCRIBE_STRUCT(IRemotingTest,(),(sleep, sleepBlocking, selfAddress))
+
+
+BOOST_DESCRIBE_STRUCT(IRemoteDatasender,(),(find_number_mandrels_atDate, find_number_pipes_atDate, find_number_billets_atDate, find_max_object_id_by_myobj_type, find_id_object_by_obj_generated_id, connection_toDB_isOK)
+
+DECLARE_COCLASS(RemoteChannelManagerImpl,tmk::remoting::IRemoteChannelManager)
+{
+public:
+    RegisterChannelResult registerChannel(std::string name, pid_t pid, bool reallocate, std::string &out_segment_name) override;
+    UnregisterChannelResult unregisterChannel(std::string name, pid_t pid, bool force) override;
+private:
+    
+};
+
+
+tmk::dbpg::Connection_toDB& t_connection_toDB
+
+//-------------------------------------------------------------
+
+#include <libcommon/DBconnection_Config.h>
+tmk::common::configuration::DBconnection_Config configDB;
+
+
+
+
+
+
+
+DEFINE_REMOTING_INTERFACE(ITestInterface,"2cc82722-b0f5-11ec-a09e-9360301c408e")
+    {
+        virtual std::ptrdiff_t Subscribe(obj_handle handle)=0;
+        virtual std::ptrdiff_t UnSubscribe(obj_handle handle)=0;
+        virtual void SendMessage(const std::string& message)=0;
+        virtual void GetMessage(std::string& message,size_t idx)=0;
+        virtual std::ptrdiff_t RefCnt(obj_handle handle)=0;
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

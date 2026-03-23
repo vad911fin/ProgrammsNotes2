@@ -1,0 +1,64 @@
+-- insert data in table mandrels_defects_dictionary
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'scratch', 'long', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'nick', 'tiny size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'wear_out', 'big size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'abrasion', 'little size', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'reflow', 'with rounded edges', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+INSERT INTO mandrels_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'crack', 'wide area', 'http://79.173.96.138:5080/media/fsdb/templates/mandrels');
+
+
+-- insert data in table pipes_defects_dictionary
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'scratch', 'long', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'nick', 'tiny size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'wear_out', 'big size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'abrasion', 'little size', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'reflow', 'with rounded edges', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+INSERT INTO pipes_defects_dictionary (id, name, payload, template_url) VALUES (DEFAULT, 'crack', 'wide area', 'http://79.173.96.138:5080/media/fsdb/templates/pipes');
+
+
+-- insert data in table images_type
+
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PNG');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'BMP');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'TGA');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'JPG');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'JPEG');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'JPEG2000');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'JPEGXR');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'WEBP');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'GIF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'TIFF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'RAW');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PSD');
+
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'AVIF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'HEIF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PCX');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PNM');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PPM');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PGM');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PBM');
+
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'DJVU');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'PDF');
+
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'XCF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'AI');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'WMF');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'CDR');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'SVG');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'ODG');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'FLA');
+INSERT INTO image_type (id, type) VALUES (DEFAULT, 'EPS');
